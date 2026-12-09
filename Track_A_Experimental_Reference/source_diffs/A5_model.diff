@@ -1,0 +1,98 @@
+diff --git a/runs/pilot_10m_a5_summary/source_before_a5/model.py b/model.py
+index d736a81..3344423 100644
+--- a/runs/pilot_10m_a5_summary/source_before_a5/model.py
++++ b/model.py
+@@ -64,6 +64,9 @@ class MiniPLEConfig:
+     ce_chunk_size: int = 2048
+ 
+     gradient_checkpointing: bool = False
++    # Auxiliary two-ahead prediction objective.
++    # Zero preserves the original architecture and loss.
++    mtp_weight: float = 0.0
+ 
+     @classmethod
+     def from_checkpoint(cls, config: dict) -> "MiniPLEConfig":
+@@ -98,7 +101,11 @@ class MiniPLEConfig:
+             raise ValueError("attn_backend must be one of: auto, flash, sdpa")
+         if self.loss_backend not in {"auto", "torch", "liger", "chunked"}:
+             raise ValueError("loss_backend must be one of: auto, torch, liger, chunked")
+-
++         # Validate multi-token prediction configuration
++        if not math.isfinite(self.mtp_weight) or self.mtp_weight < 0:
++            raise ValueError("mtp_weight must be finite and nonnegative")
++        if self.mtp_weight > 0 and self.max_seq_len < 2:
++            raise ValueError("MTP requires at least two token positions")
+ 
+ class RotaryEmbedding(nn.Module):
+     """Precomputed RoPE cache. Input layout is [B, T, H, D]."""
+@@ -319,6 +326,23 @@ class MiniPLE(nn.Module):
+ 
+         self.apply(self._init_weights)
+         self._zero_init_residual_projections()
++        # Construct the auxiliary head only when MTP is enabled.
++        self.mtp_proj = None
++
++        if cfg.mtp_weight > 0:
++
++            # The trainer constructs models on CPU before
++            # transferring them to the training device.
++            # Preserve the surrounding CPU RNG state.
++            with torch.random.fork_rng(devices=[]):
++
++                self.mtp_proj = nn.Linear(
++                    cfg.d_model,
++                    cfg.d_model,
++                    bias=False,
++                )
++
++                self._init_weights(self.mtp_proj)
+ 
+     @staticmethod
+     def _init_weights(module: nn.Module) -> None:
+@@ -484,6 +508,28 @@ class MiniPLE(nn.Module):
+         # Liger already runs fused CUDA kernels. Keep its Python dispatch outside
+         # Dynamo: some supported torch/Liger versions fail tracing that dispatch.
+         return self._liger_ce(weight, hidden, targets)
++    def _mtp_loss(
++        self,
++        hidden: torch.Tensor,
++        targets: torch.Tensor,
++    ) -> torch.Tensor:
++
++        if self.mtp_proj is None:
++            raise RuntimeError("MTP projection is disabled")
++
++        if hidden.size(1) < 2:
++            raise ValueError("MTP requires at least two token positions")
++
++        aux_hidden = self.mtp_proj(
++            hidden[:, :-1, :]
++        )
++
++        aux_targets = targets[:, 1:]
++
++        return self._linear_ce(
++            aux_hidden.reshape(-1, self.cfg.d_model),
++            aux_targets.reshape(-1),
++        )
+ 
+     def forward(
+         self,
+@@ -517,6 +563,17 @@ class MiniPLE(nn.Module):
+             else:
+                 flat_y = targets.reshape(-1)
+                 loss = self._linear_ce(flat_h, flat_y)
++
++            # Add auxiliary prediction only during training.
++            if self.training and self.mtp_proj is not None:
++
++                auxiliary_loss = self._mtp_loss(
++                    hidden,
++                    targets,
++                )
++
++                loss = loss + self.cfg.mtp_weight * auxiliary_loss
++
+             if not return_logits:
+                 return loss
+ 

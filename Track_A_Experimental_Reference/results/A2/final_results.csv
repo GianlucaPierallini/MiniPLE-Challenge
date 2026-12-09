@@ -1,0 +1,3 @@
+Experiment,Muon peak LR,Validation CE,Perplexity,Training targets
+Linear control,0.0008,5.04816097766161,155.73579936148982,10240000
+A2 reduced Muon LR,0.0006,5.053539387881756,156.57566692797937,10240000

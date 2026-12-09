@@ -1,0 +1,327 @@
+diff --git a/model.py b/model.py
+index d736a81..3344423 100644
+--- a/model.py
++++ b/model.py
+@@ -64,6 +64,9 @@ class MiniPLEConfig:
+     ce_chunk_size: int = 2048
+ 
+     gradient_checkpointing: bool = False
++    # Auxiliary two-ahead prediction objective.
++    # Zero preserves the original architecture and loss.
++    mtp_weight: float = 0.0
+ 
+     @classmethod
+     def from_checkpoint(cls, config: dict) -> "MiniPLEConfig":
+@@ -98,7 +101,11 @@ class MiniPLEConfig:
+             raise ValueError("attn_backend must be one of: auto, flash, sdpa")
+         if self.loss_backend not in {"auto", "torch", "liger", "chunked"}:
+             raise ValueError("loss_backend must be one of: auto, torch, liger, chunked")
+-
++         # Validate multi-token prediction configuration
++        if not math.isfinite(self.mtp_weight) or self.mtp_weight < 0:
++            raise ValueError("mtp_weight must be finite and nonnegative")
++        if self.mtp_weight > 0 and self.max_seq_len < 2:
++            raise ValueError("MTP requires at least two token positions")
+ 
+ class RotaryEmbedding(nn.Module):
+     """Precomputed RoPE cache. Input layout is [B, T, H, D]."""
+@@ -319,6 +326,23 @@ class MiniPLE(nn.Module):
+ 
+         self.apply(self._init_weights)
+         self._zero_init_residual_projections()
++        # Construct the auxiliary head only when MTP is enabled.
++        self.mtp_proj = None
++
++        if cfg.mtp_weight > 0:
++
++            # The trainer constructs models on CPU before
++            # transferring them to the training device.
++            # Preserve the surrounding CPU RNG state.
++            with torch.random.fork_rng(devices=[]):
++
++                self.mtp_proj = nn.Linear(
++                    cfg.d_model,
++                    cfg.d_model,
++                    bias=False,
++                )
++
++                self._init_weights(self.mtp_proj)
+ 
+     @staticmethod
+     def _init_weights(module: nn.Module) -> None:
+@@ -484,6 +508,28 @@ class MiniPLE(nn.Module):
+         # Liger already runs fused CUDA kernels. Keep its Python dispatch outside
+         # Dynamo: some supported torch/Liger versions fail tracing that dispatch.
+         return self._liger_ce(weight, hidden, targets)
++    def _mtp_loss(
++        self,
++        hidden: torch.Tensor,
++        targets: torch.Tensor,
++    ) -> torch.Tensor:
++
++        if self.mtp_proj is None:
++            raise RuntimeError("MTP projection is disabled")
++
++        if hidden.size(1) < 2:
++            raise ValueError("MTP requires at least two token positions")
++
++        aux_hidden = self.mtp_proj(
++            hidden[:, :-1, :]
++        )
++
++        aux_targets = targets[:, 1:]
++
++        return self._linear_ce(
++            aux_hidden.reshape(-1, self.cfg.d_model),
++            aux_targets.reshape(-1),
++        )
+ 
+     def forward(
+         self,
+@@ -517,6 +563,17 @@ class MiniPLE(nn.Module):
+             else:
+                 flat_y = targets.reshape(-1)
+                 loss = self._linear_ce(flat_h, flat_y)
++
++            # Add auxiliary prediction only during training.
++            if self.training and self.mtp_proj is not None:
++
++                auxiliary_loss = self._mtp_loss(
++                    hidden,
++                    targets,
++                )
++
++                loss = loss + self.cfg.mtp_weight * auxiliary_loss
++
+             if not return_logits:
+                 return loss
+ 
+diff --git a/scripts/train.sh b/scripts/train.sh
+index f0a215a..53b28af 100644
+--- a/scripts/train.sh
++++ b/scripts/train.sh
+@@ -10,6 +10,7 @@ stage1_tokens="${STAGE1_TOKENS:-2100000000}"
+ decay_tokens="${DECAY_TOKENS:-900000000}"
+ mix_start_tokens="${MIX_START_TOKENS:-1500000000}"
+ warmup_tokens="${WARMUP_TOKENS:-10000000}"
++cooldown_shape="${COOLDOWN_SHAPE:-linear}"
+ export OMP_NUM_THREADS="${OMP_NUM_THREADS:-4}"
+ export TORCHINDUCTOR_COMPILE_THREADS="${TORCHINDUCTOR_COMPILE_THREADS:-4}"
+ export PYTHONUNBUFFERED=1
+@@ -64,6 +65,7 @@ printf '%s\n' training >"$out_dir/status"
+   --mix-start-tokens "$mix_start_tokens" \
+   --micro-batch 20 --grad-accum 4 --seq-len 2048 \
+   --lr 6e-4 --muon-lr 8e-4 --warmup-tokens "$warmup_tokens" \
++  --cooldown-shape "$cooldown_shape" \
+   --attn flash --loss-backend liger --dtype bf16 \
+   --sampled-softmax pr360 --full-softmax-at-decay \
+   --compile --compile-mode max-autotune-no-cudagraphs \
+diff --git a/train.py b/train.py
+index 25751f6..f3af1af 100644
+--- a/train.py
++++ b/train.py
+@@ -145,6 +145,12 @@ def parse_args():
+     p = argparse.ArgumentParser(
+         description="Train MiniPLE PLE64 (146.5M with learned sinks) with Ultra-FineWeb L2 -> L3 decay curriculum"
+     )
++    p.add_argument(
++        "--mtp-weight",
++        type=float,
++        default=0.0,
++        help="Weight of the auxiliary two-ahead prediction loss",
++    )
+     p.add_argument("--data-dir", type=Path, required=True)
+     p.add_argument("--out-dir", type=Path, default=Path("runs/baseline_3b"))
+     p.add_argument("--validate-data-only", action="store_true",
+@@ -157,6 +163,12 @@ def parse_args():
+     p.add_argument("--micro-batch", type=int, default=20)
+     p.add_argument("--grad-accum", type=int, default=4)
+     p.add_argument("--seq-len", type=int, default=2048)
++    p.add_argument(
++        "--local-window",
++        type=int,
++        default=MiniPLEConfig.local_window,
++        help="Local causal attention window in tokens",
++    )
+ 
+     # Muon hidden matrices and auxiliary AdamW use independent peak rates.
+     p.add_argument("--lr", type=float, default=6e-4)
+@@ -170,6 +182,12 @@ def parse_args():
+         default=10_000_000,
+         help="Warm up linearly for this many predicted tokens before holding the peak LR stable",
+     )
++    p.add_argument(
++        "--cooldown-shape",
++        choices=("linear", "sqrt"),
++        default="linear",
++        help="Shape of the WSD cooldown; linear preserves the baseline",
++    )
+     p.add_argument("--weight-decay", type=float, default=0.1)
+     p.add_argument("--beta1", type=float, default=0.9)
+     p.add_argument("--beta2", type=float, default=0.95)
+@@ -265,32 +283,50 @@ def make_optimizer(model: nn.Module, args, device: torch.device):
+               f"parameters; peak_lr={group['initial_lr']}; decay={group['weight_decay']}")
+     return opt
+ 
+-
+ def wsd_lr(
+     step: int,
+     total_steps: int,
+     stage1_steps: int,
+     base_lr: float,
+     warmup_steps: int,
++    cooldown_shape: str = "linear",
+ ) -> float:
+-    """Warmup -> Stable -> linear Decay to zero."""
++
++    """Warmup -> Stable -> selected decay to zero."""
++
++    if cooldown_shape not in {"linear", "sqrt"}:
++        raise ValueError(
++            f"Unknown cooldown shape: {cooldown_shape}"
++        )
++
+     warmup_steps = max(1, int(warmup_steps))
+ 
++    # Warmup phase
+     if step < warmup_steps:
+         return base_lr * (step + 1) / warmup_steps
+ 
++    # Stable phase
+     if step < stage1_steps:
+         return base_lr
+ 
++    # Cooldown phase
+     decay_steps = max(1, total_steps - stage1_steps)
++
+     decay_index = step - stage1_steps
+-    # First decay step is close to base_lr; final step reaches zero.
++
+     if decay_steps == 1:
+         return 0.0
++
+     frac = min(1.0, decay_index / (decay_steps - 1))
++
++    # Experiment A1: square-root cooldown
++    if cooldown_shape == "sqrt":
++        frac = math.sqrt(frac)
++
+     return base_lr * (1.0 - frac)
+ 
+ 
++
+ def save_checkpoint(
+     path: Path,
+     model: nn.Module,
+@@ -472,10 +508,16 @@ def main():
+     if args.validate_data_only:
+         print(f"Prepared data and frozen validation/tokenizer verified: {args.data_dir}")
+         return
+-    for name in ("micro_batch", "grad_accum", "seq_len", "eval_sequences",
++    for name in ("micro_batch", "grad_accum", "seq_len", "local_window", "eval_sequences",
+                  "log_interval", "ce_chunk_size"):
+         if getattr(args, name) <= 0:
+             raise ValueError(f"--{name.replace('_', '-')} must be positive")
++    # Validate multi-token prediction arguments
++    if not math.isfinite(args.mtp_weight) or args.mtp_weight < 0:
++        raise ValueError("--mtp-weight must be finite and nonnegative")
++
++    if args.mtp_weight > 0 and args.seq_len < 2:
++        raise ValueError("MTP requires --seq-len >= 2")
+     args.out_dir.mkdir(parents=True, exist_ok=True)
+ 
+     random.seed(args.seed)
+@@ -502,15 +544,37 @@ def main():
+ 
+     prepared_files = meta.get("files", {})
+     ckpt = None
++
+     if args.resume is not None:
+         ckpt = torch.load(args.resume, map_location="cpu", weights_only=False)
++        saved_shape = (
++            ckpt.get("schedule") or {}
++        ).get("cooldown_shape", "linear")
++
++        # Verify cooldown compatibility
++        if saved_shape != args.cooldown_shape:
++            raise ValueError(
++                f"Resume cooldown mismatch: "
++                f"{saved_shape} vs {args.cooldown_shape}"
++            )
++         # Existing checkpoint checks
+         if ckpt.get("optimizer", {}).get("muon_version") != 1:
+             raise ValueError("Resume requires a MuonAdamW v1 checkpoint")
+         cfg = MiniPLEConfig.from_checkpoint(ckpt["model_config"])
++        if cfg.local_window != args.local_window:
++            raise ValueError(
++                f"Resume local-window mismatch: "
++                f"{cfg.local_window} vs {args.local_window}"
++            )
+         if cfg.vocab_size != vocab_size or cfg.max_seq_len != args.seq_len:
+             raise ValueError("Resume vocabulary/context mismatch; keep data and --seq-len unchanged")
++        if cfg.mtp_weight != args.mtp_weight:
++            raise ValueError(
++                f"Resume MTP weight mismatch: "
++                f"{cfg.mtp_weight} vs {args.mtp_weight}"
++            )
+     else:
+-        cfg = MiniPLEConfig(vocab_size=vocab_size, max_seq_len=args.seq_len)
++        cfg = MiniPLEConfig(vocab_size=vocab_size, max_seq_len=args.seq_len, local_window=args.local_window, mtp_weight=args.mtp_weight)
+     cfg.attn_backend = args.attn
+     cfg.loss_backend = args.loss_backend
+     cfg.gradient_checkpointing = args.grad_checkpointing
+@@ -634,6 +698,7 @@ def main():
+         "warmup_tokens_requested": args.warmup_tokens,
+         "warmup_steps": warmup_steps,
+         "warmup_scheduled_tokens": warmup_scheduled_tokens,
++        "cooldown_shape": args.cooldown_shape,
+         "lr": args.lr,
+         "sampled_softmax": args.sampled_softmax,
+         "full_softmax_at_decay": args.full_softmax_at_decay,
+@@ -645,7 +710,38 @@ def main():
+         "decay_required_tokens": required_tokens,
+         "dtype": str(dtype),
+     }
++    if cfg.mtp_weight > 0:
+ 
++        auxiliary_targets_per_step = (
++            args.micro_batch
++            * args.grad_accum
++            * (args.seq_len - 1)
++        )
++
++        schedule.update({
++            "mtp_weight": cfg.mtp_weight,
++
++            "auxiliary_targets_per_step": (
++                auxiliary_targets_per_step
++            ),
++
++            "total_auxiliary_targets": (
++                total_steps * auxiliary_targets_per_step
++            ),
++        })
++
++        print(f"MTP auxiliary weight: {cfg.mtp_weight}")
++
++        print(
++            "Auxiliary targets per update: "
++            f"{auxiliary_targets_per_step:,}"
++        )
++
++        print(
++            "Total auxiliary targets: "
++            f"{schedule['total_auxiliary_targets']:,}"
++        )
++    print(f"Cooldown shape: {args.cooldown_shape}")
+     print(f"effective tokens/update: {tokens_per_step:,}")
+     print(
+         f"stable LR: {stage1_steps:,} steps ({stage1_scheduled_tokens:,} predicted tokens; "
+@@ -795,6 +891,7 @@ def main():
+             stage1_steps,
+             1.0,
+             warmup_steps,
++            cooldown_shape=args.cooldown_shape,
+         )
+         lr = args.lr * lr_factor
+         for group in optimizer.param_groups:

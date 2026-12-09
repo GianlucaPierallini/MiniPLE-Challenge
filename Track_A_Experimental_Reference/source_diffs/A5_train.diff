@@ -1,0 +1,83 @@
+diff --git a/runs/pilot_10m_a5_summary/source_before_a5/train.py b/train.py
+index 0763da3..f3af1af 100644
+--- a/runs/pilot_10m_a5_summary/source_before_a5/train.py
++++ b/train.py
+@@ -145,6 +145,12 @@ def parse_args():
+     p = argparse.ArgumentParser(
+         description="Train MiniPLE PLE64 (146.5M with learned sinks) with Ultra-FineWeb L2 -> L3 decay curriculum"
+     )
++    p.add_argument(
++        "--mtp-weight",
++        type=float,
++        default=0.0,
++        help="Weight of the auxiliary two-ahead prediction loss",
++    )
+     p.add_argument("--data-dir", type=Path, required=True)
+     p.add_argument("--out-dir", type=Path, default=Path("runs/baseline_3b"))
+     p.add_argument("--validate-data-only", action="store_true",
+@@ -506,6 +512,12 @@ def main():
+                  "log_interval", "ce_chunk_size"):
+         if getattr(args, name) <= 0:
+             raise ValueError(f"--{name.replace('_', '-')} must be positive")
++    # Validate multi-token prediction arguments
++    if not math.isfinite(args.mtp_weight) or args.mtp_weight < 0:
++        raise ValueError("--mtp-weight must be finite and nonnegative")
++
++    if args.mtp_weight > 0 and args.seq_len < 2:
++        raise ValueError("MTP requires --seq-len >= 2")
+     args.out_dir.mkdir(parents=True, exist_ok=True)
+ 
+     random.seed(args.seed)
+@@ -556,8 +568,13 @@ def main():
+             )
+         if cfg.vocab_size != vocab_size or cfg.max_seq_len != args.seq_len:
+             raise ValueError("Resume vocabulary/context mismatch; keep data and --seq-len unchanged")
++        if cfg.mtp_weight != args.mtp_weight:
++            raise ValueError(
++                f"Resume MTP weight mismatch: "
++                f"{cfg.mtp_weight} vs {args.mtp_weight}"
++            )
+     else:
+-        cfg = MiniPLEConfig(vocab_size=vocab_size, max_seq_len=args.seq_len, local_window=args.local_window)
++        cfg = MiniPLEConfig(vocab_size=vocab_size, max_seq_len=args.seq_len, local_window=args.local_window, mtp_weight=args.mtp_weight)
+     cfg.attn_backend = args.attn
+     cfg.loss_backend = args.loss_backend
+     cfg.gradient_checkpointing = args.grad_checkpointing
+@@ -693,6 +710,37 @@ def main():
+         "decay_required_tokens": required_tokens,
+         "dtype": str(dtype),
+     }
++    if cfg.mtp_weight > 0:
++
++        auxiliary_targets_per_step = (
++            args.micro_batch
++            * args.grad_accum
++            * (args.seq_len - 1)
++        )
++
++        schedule.update({
++            "mtp_weight": cfg.mtp_weight,
++
++            "auxiliary_targets_per_step": (
++                auxiliary_targets_per_step
++            ),
++
++            "total_auxiliary_targets": (
++                total_steps * auxiliary_targets_per_step
++            ),
++        })
++
++        print(f"MTP auxiliary weight: {cfg.mtp_weight}")
++
++        print(
++            "Auxiliary targets per update: "
++            f"{auxiliary_targets_per_step:,}"
++        )
++
++        print(
++            "Total auxiliary targets: "
++            f"{schedule['total_auxiliary_targets']:,}"
++        )
+     print(f"Cooldown shape: {args.cooldown_shape}")
+     print(f"effective tokens/update: {tokens_per_step:,}")
+     print(

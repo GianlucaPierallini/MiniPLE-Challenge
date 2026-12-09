@@ -1,0 +1,137 @@
+diff --git a/scripts/train.sh b/scripts/train.sh
+index f0a215a..53b28af 100644
+--- a/scripts/train.sh
++++ b/scripts/train.sh
+@@ -10,6 +10,7 @@ stage1_tokens="${STAGE1_TOKENS:-2100000000}"
+ decay_tokens="${DECAY_TOKENS:-900000000}"
+ mix_start_tokens="${MIX_START_TOKENS:-1500000000}"
+ warmup_tokens="${WARMUP_TOKENS:-10000000}"
++cooldown_shape="${COOLDOWN_SHAPE:-linear}"
+ export OMP_NUM_THREADS="${OMP_NUM_THREADS:-4}"
+ export TORCHINDUCTOR_COMPILE_THREADS="${TORCHINDUCTOR_COMPILE_THREADS:-4}"
+ export PYTHONUNBUFFERED=1
+@@ -64,6 +65,7 @@ printf '%s\n' training >"$out_dir/status"
+   --mix-start-tokens "$mix_start_tokens" \
+   --micro-batch 20 --grad-accum 4 --seq-len 2048 \
+   --lr 6e-4 --muon-lr 8e-4 --warmup-tokens "$warmup_tokens" \
++  --cooldown-shape "$cooldown_shape" \
+   --attn flash --loss-backend liger --dtype bf16 \
+   --sampled-softmax pr360 --full-softmax-at-decay \
+   --compile --compile-mode max-autotune-no-cudagraphs \
+diff --git a/train.py b/train.py
+index 25751f6..02e5d47 100644
+--- a/train.py
++++ b/train.py
+@@ -170,6 +170,12 @@ def parse_args():
+         default=10_000_000,
+         help="Warm up linearly for this many predicted tokens before holding the peak LR stable",
+     )
++    p.add_argument(
++        "--cooldown-shape",
++        choices=("linear", "sqrt"),
++        default="linear",
++        help="Shape of the WSD cooldown; linear preserves the baseline",
++    )
+     p.add_argument("--weight-decay", type=float, default=0.1)
+     p.add_argument("--beta1", type=float, default=0.9)
+     p.add_argument("--beta2", type=float, default=0.95)
+@@ -265,32 +271,50 @@ def make_optimizer(model: nn.Module, args, device: torch.device):
+               f"parameters; peak_lr={group['initial_lr']}; decay={group['weight_decay']}")
+     return opt
+ 
+-
+ def wsd_lr(
+     step: int,
+     total_steps: int,
+     stage1_steps: int,
+     base_lr: float,
+     warmup_steps: int,
++    cooldown_shape: str = "linear",
+ ) -> float:
+-    """Warmup -> Stable -> linear Decay to zero."""
++
++    """Warmup -> Stable -> selected decay to zero."""
++
++    if cooldown_shape not in {"linear", "sqrt"}:
++        raise ValueError(
++            f"Unknown cooldown shape: {cooldown_shape}"
++        )
++
+     warmup_steps = max(1, int(warmup_steps))
+ 
++    # Warmup phase
+     if step < warmup_steps:
+         return base_lr * (step + 1) / warmup_steps
+ 
++    # Stable phase
+     if step < stage1_steps:
+         return base_lr
+ 
++    # Cooldown phase
+     decay_steps = max(1, total_steps - stage1_steps)
++
+     decay_index = step - stage1_steps
+-    # First decay step is close to base_lr; final step reaches zero.
++
+     if decay_steps == 1:
+         return 0.0
++
+     frac = min(1.0, decay_index / (decay_steps - 1))
++
++    # Experiment A1: square-root cooldown
++    if cooldown_shape == "sqrt":
++        frac = math.sqrt(frac)
++
+     return base_lr * (1.0 - frac)
+ 
+ 
++
+ def save_checkpoint(
+     path: Path,
+     model: nn.Module,
+@@ -502,8 +526,20 @@ def main():
+ 
+     prepared_files = meta.get("files", {})
+     ckpt = None
++
+     if args.resume is not None:
+         ckpt = torch.load(args.resume, map_location="cpu", weights_only=False)
++        saved_shape = (
++            ckpt.get("schedule") or {}
++        ).get("cooldown_shape", "linear")
++
++        # Verify cooldown compatibility
++        if saved_shape != args.cooldown_shape:
++            raise ValueError(
++                f"Resume cooldown mismatch: "
++                f"{saved_shape} vs {args.cooldown_shape}"
++            )
++         # Existing checkpoint checks
+         if ckpt.get("optimizer", {}).get("muon_version") != 1:
+             raise ValueError("Resume requires a MuonAdamW v1 checkpoint")
+         cfg = MiniPLEConfig.from_checkpoint(ckpt["model_config"])
+@@ -634,6 +670,7 @@ def main():
+         "warmup_tokens_requested": args.warmup_tokens,
+         "warmup_steps": warmup_steps,
+         "warmup_scheduled_tokens": warmup_scheduled_tokens,
++        "cooldown_shape": args.cooldown_shape,
+         "lr": args.lr,
+         "sampled_softmax": args.sampled_softmax,
+         "full_softmax_at_decay": args.full_softmax_at_decay,
+@@ -645,7 +682,7 @@ def main():
+         "decay_required_tokens": required_tokens,
+         "dtype": str(dtype),
+     }
+-
++    print(f"Cooldown shape: {args.cooldown_shape}")
+     print(f"effective tokens/update: {tokens_per_step:,}")
+     print(
+         f"stable LR: {stage1_steps:,} steps ({stage1_scheduled_tokens:,} predicted tokens; "
+@@ -795,6 +832,7 @@ def main():
+             stage1_steps,
+             1.0,
+             warmup_steps,
++            cooldown_shape=args.cooldown_shape,
+         )
+         lr = args.lr * lr_factor
+         for group in optimizer.param_groups:

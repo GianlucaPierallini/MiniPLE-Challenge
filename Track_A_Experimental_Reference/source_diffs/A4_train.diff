@@ -1,0 +1,43 @@
+diff --git a/runs/pilot_10m_a4_summary/train_before_a4.py b/runs/pilot_10m_a5_summary/source_before_a5/train.py
+index 02e5d47..0763da3 100644
+--- a/runs/pilot_10m_a4_summary/train_before_a4.py
++++ b/runs/pilot_10m_a5_summary/source_before_a5/train.py
+@@ -157,6 +157,12 @@ def parse_args():
+     p.add_argument("--micro-batch", type=int, default=20)
+     p.add_argument("--grad-accum", type=int, default=4)
+     p.add_argument("--seq-len", type=int, default=2048)
++    p.add_argument(
++        "--local-window",
++        type=int,
++        default=MiniPLEConfig.local_window,
++        help="Local causal attention window in tokens",
++    )
+ 
+     # Muon hidden matrices and auxiliary AdamW use independent peak rates.
+     p.add_argument("--lr", type=float, default=6e-4)
+@@ -496,7 +502,7 @@ def main():
+     if args.validate_data_only:
+         print(f"Prepared data and frozen validation/tokenizer verified: {args.data_dir}")
+         return
+-    for name in ("micro_batch", "grad_accum", "seq_len", "eval_sequences",
++    for name in ("micro_batch", "grad_accum", "seq_len", "local_window", "eval_sequences",
+                  "log_interval", "ce_chunk_size"):
+         if getattr(args, name) <= 0:
+             raise ValueError(f"--{name.replace('_', '-')} must be positive")
+@@ -543,10 +549,15 @@ def main():
+         if ckpt.get("optimizer", {}).get("muon_version") != 1:
+             raise ValueError("Resume requires a MuonAdamW v1 checkpoint")
+         cfg = MiniPLEConfig.from_checkpoint(ckpt["model_config"])
++        if cfg.local_window != args.local_window:
++            raise ValueError(
++                f"Resume local-window mismatch: "
++                f"{cfg.local_window} vs {args.local_window}"
++            )
+         if cfg.vocab_size != vocab_size or cfg.max_seq_len != args.seq_len:
+             raise ValueError("Resume vocabulary/context mismatch; keep data and --seq-len unchanged")
+     else:
+-        cfg = MiniPLEConfig(vocab_size=vocab_size, max_seq_len=args.seq_len)
++        cfg = MiniPLEConfig(vocab_size=vocab_size, max_seq_len=args.seq_len, local_window=args.local_window)
+     cfg.attn_backend = args.attn
+     cfg.loss_backend = args.loss_backend
+     cfg.gradient_checkpointing = args.grad_checkpointing

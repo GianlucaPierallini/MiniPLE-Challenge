@@ -1,0 +1,5 @@
+Quantity,Control,A3
+Warmup updates,17.0,34.0
+Total normalized LR exposure,4242.0,4233.5
+Cumulative Muon LR,3.3936000000000006,3.386800000000001
+Cumulative AdamW LR,2.5451999999999995,2.5401

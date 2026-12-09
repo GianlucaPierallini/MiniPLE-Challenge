@@ -1,0 +1,17 @@
+{
+  "experiment": "A1 extended local screening",
+  "official_track_a_result": false,
+  "git_commit_at_analysis": "720d8f21d3789d43d50dd032cb5f17a6a28c5e32",
+  "git_status_at_analysis": "?? notebooks/07_experiment_a1_sqrt_cooldown.ipynb\n?? notebooks/07a_local_a1_screening.ipynb\n?? notebooks/07b_local_a1_extended_screening.ipynb",
+  "trainer_sha256_at_analysis": "7ba2434b13580011765cbb483095f6c5940d2a4bcd0fcbd366925b9983b6be70",
+  "dataset_metadata_sha256": "4d15d4cc620587240275ebfb5361ad0017bfbf611186bf8927058849e7838023",
+  "training_targets_per_model": 10240000,
+  "optimizer_updates": 5000,
+  "linear_final_ce": 5.04816097766161,
+  "sqrt_final_ce": 5.04766820371151,
+  "delta_ce": 0.0004927739500999451,
+  "gpu": "NVIDIA RTX 3000 Ada Generation Laptop GPU",
+  "pytorch_version": "2.8.0+cu128",
+  "cuda_version": "12.8",
+  "seed": 1337
+}
