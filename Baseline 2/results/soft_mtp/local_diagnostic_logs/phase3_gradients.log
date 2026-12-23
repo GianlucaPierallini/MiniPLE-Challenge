@@ -1,0 +1,71 @@
+test_cpu (__main__.IslandTests.test_cpu) ... cpu/chunked/torch.float32/sdpa gc=False candidates=128 lambda=0.4 soft=False relative_L2=1.228943e-07 projection_relative_L2=1.358021e-07
+cpu/chunked/torch.float32/sdpa gc=False candidates=128 lambda=0.4 soft=True relative_L2=1.413351e-07 projection_relative_L2=1.249623e-05
+cpu/chunked/torch.float32/sdpa gc=False candidates=128 lambda=0.1 soft=False relative_L2=1.610214e-07 projection_relative_L2=1.358021e-07
+cpu/chunked/torch.float32/sdpa gc=False candidates=128 lambda=0.1 soft=True relative_L2=1.180665e-07 projection_relative_L2=1.249623e-05
+cpu/chunked/torch.float32/sdpa gc=False candidates=80 lambda=0.4 soft=False relative_L2=1.204049e-07 projection_relative_L2=1.358021e-07
+cpu/chunked/torch.float32/sdpa gc=False candidates=80 lambda=0.4 soft=True relative_L2=1.52682e-07 projection_relative_L2=1.278635e-05
+cpu/chunked/torch.float32/sdpa gc=False candidates=80 lambda=0.1 soft=False relative_L2=1.335561e-07 projection_relative_L2=1.358021e-07
+cpu/chunked/torch.float32/sdpa gc=False candidates=80 lambda=0.1 soft=True relative_L2=1.265402e-07 projection_relative_L2=1.278635e-05
+cpu/chunked/torch.bfloat16/sdpa gc=False candidates=128 lambda=0.4 soft=False relative_L2=2.047588e-08 projection_relative_L2=1.40992e-07
+cpu/chunked/torch.bfloat16/sdpa gc=False candidates=128 lambda=0.4 soft=True relative_L2=2.204891e-08 projection_relative_L2=1.337701e-05
+cpu/chunked/torch.bfloat16/sdpa gc=False candidates=128 lambda=0.1 soft=False relative_L2=1.82175e-08 projection_relative_L2=1.40992e-07
+cpu/chunked/torch.bfloat16/sdpa gc=False candidates=128 lambda=0.1 soft=True relative_L2=1.833087e-08 projection_relative_L2=1.337701e-05
+cpu/chunked/torch.bfloat16/sdpa gc=False candidates=80 lambda=0.4 soft=False relative_L2=2.050881e-08 projection_relative_L2=1.40992e-07
+cpu/chunked/torch.bfloat16/sdpa gc=False candidates=80 lambda=0.4 soft=True relative_L2=2.182856e-08 projection_relative_L2=1.264125e-05
+cpu/chunked/torch.bfloat16/sdpa gc=False candidates=80 lambda=0.1 soft=False relative_L2=2.063715e-08 projection_relative_L2=1.40992e-07
+cpu/chunked/torch.bfloat16/sdpa gc=False candidates=80 lambda=0.1 soft=True relative_L2=2.089087e-08 projection_relative_L2=1.264125e-05
+cpu/chunked/torch.float32/sdpa gc=True candidates=128 lambda=0.4 soft=False relative_L2=1.228943e-07 projection_relative_L2=1.358021e-07
+cpu/chunked/torch.float32/sdpa gc=True candidates=128 lambda=0.4 soft=True relative_L2=1.413351e-07 projection_relative_L2=1.249623e-05
+cpu/chunked/torch.float32/sdpa gc=True candidates=128 lambda=0.1 soft=False relative_L2=1.610214e-07 projection_relative_L2=1.358021e-07
+cpu/chunked/torch.float32/sdpa gc=True candidates=128 lambda=0.1 soft=True relative_L2=1.180665e-07 projection_relative_L2=1.249623e-05
+cpu/chunked/torch.float32/sdpa gc=True candidates=80 lambda=0.4 soft=False relative_L2=1.204049e-07 projection_relative_L2=1.358021e-07
+cpu/chunked/torch.float32/sdpa gc=True candidates=80 lambda=0.4 soft=True relative_L2=1.52682e-07 projection_relative_L2=1.278635e-05
+cpu/chunked/torch.float32/sdpa gc=True candidates=80 lambda=0.1 soft=False relative_L2=1.335561e-07 projection_relative_L2=1.358021e-07
+cpu/chunked/torch.float32/sdpa gc=True candidates=80 lambda=0.1 soft=True relative_L2=1.265402e-07 projection_relative_L2=1.278635e-05
+cpu/chunked/torch.bfloat16/sdpa gc=True candidates=128 lambda=0.4 soft=False relative_L2=2.047588e-08 projection_relative_L2=1.40992e-07
+cpu/chunked/torch.bfloat16/sdpa gc=True candidates=128 lambda=0.4 soft=True relative_L2=2.204891e-08 projection_relative_L2=1.337701e-05
+cpu/chunked/torch.bfloat16/sdpa gc=True candidates=128 lambda=0.1 soft=False relative_L2=1.82175e-08 projection_relative_L2=1.40992e-07
+cpu/chunked/torch.bfloat16/sdpa gc=True candidates=128 lambda=0.1 soft=True relative_L2=1.833087e-08 projection_relative_L2=1.337701e-05
+cpu/chunked/torch.bfloat16/sdpa gc=True candidates=80 lambda=0.4 soft=False relative_L2=2.050881e-08 projection_relative_L2=1.40992e-07
+cpu/chunked/torch.bfloat16/sdpa gc=True candidates=80 lambda=0.4 soft=True relative_L2=2.182856e-08 projection_relative_L2=1.264125e-05
+cpu/chunked/torch.bfloat16/sdpa gc=True candidates=80 lambda=0.1 soft=False relative_L2=2.063715e-08 projection_relative_L2=1.40992e-07
+cpu/chunked/torch.bfloat16/sdpa gc=True candidates=80 lambda=0.1 soft=True relative_L2=2.089087e-08 projection_relative_L2=1.264125e-05
+ok
+test_cuda (__main__.IslandTests.test_cuda) ... cuda/liger/torch.float32/sdpa gc=True candidates=128 lambda=0.4 soft=False relative_L2=1.615543e-07 projection_relative_L2=1.718593e-07
+cuda/liger/torch.float32/sdpa gc=True candidates=128 lambda=0.4 soft=True relative_L2=1.711067e-07 projection_relative_L2=6.827245e-06
+cuda/liger/torch.float32/sdpa gc=True candidates=128 lambda=0.1 soft=False relative_L2=1.612044e-07 projection_relative_L2=1.718593e-07
+cuda/liger/torch.float32/sdpa gc=True candidates=128 lambda=0.1 soft=True relative_L2=1.502898e-07 projection_relative_L2=6.827245e-06
+cuda/liger/torch.float32/sdpa gc=True candidates=80 lambda=0.4 soft=False relative_L2=1.745737e-07 projection_relative_L2=1.718593e-07
+cuda/liger/torch.float32/sdpa gc=True candidates=80 lambda=0.4 soft=True relative_L2=1.79165e-07 projection_relative_L2=7.042837e-06
+cuda/liger/torch.float32/sdpa gc=True candidates=80 lambda=0.1 soft=False relative_L2=1.683641e-07 projection_relative_L2=1.718593e-07
+cuda/liger/torch.float32/sdpa gc=True candidates=80 lambda=0.1 soft=True relative_L2=1.906303e-07 projection_relative_L2=7.042837e-06
+cuda/liger/torch.bfloat16/sdpa gc=False candidates=128 lambda=0.4 soft=False relative_L2=1.84835e-08 projection_relative_L2=1.760605e-07
+cuda/liger/torch.bfloat16/sdpa gc=False candidates=128 lambda=0.4 soft=True relative_L2=1.871792e-08 projection_relative_L2=6.639829e-06
+cuda/liger/torch.bfloat16/sdpa gc=False candidates=128 lambda=0.1 soft=False relative_L2=1.887066e-08 projection_relative_L2=1.760605e-07
+cuda/liger/torch.bfloat16/sdpa gc=False candidates=128 lambda=0.1 soft=True relative_L2=1.884653e-08 projection_relative_L2=6.639829e-06
+cuda/liger/torch.bfloat16/sdpa gc=False candidates=80 lambda=0.4 soft=False relative_L2=2.691392e-08 projection_relative_L2=1.760605e-07
+cuda/liger/torch.bfloat16/sdpa gc=False candidates=80 lambda=0.4 soft=True relative_L2=2.656027e-08 projection_relative_L2=6.32445e-06
+cuda/liger/torch.bfloat16/sdpa gc=False candidates=80 lambda=0.1 soft=False relative_L2=2.416216e-08 projection_relative_L2=1.760605e-07
+cuda/liger/torch.bfloat16/sdpa gc=False candidates=80 lambda=0.1 soft=True relative_L2=2.406077e-08 projection_relative_L2=6.32445e-06
+cuda/liger/torch.bfloat16/sdpa gc=True candidates=128 lambda=0.4 soft=False relative_L2=1.84835e-08 projection_relative_L2=1.760605e-07
+cuda/liger/torch.bfloat16/sdpa gc=True candidates=128 lambda=0.4 soft=True relative_L2=1.871792e-08 projection_relative_L2=6.639829e-06
+cuda/liger/torch.bfloat16/sdpa gc=True candidates=128 lambda=0.1 soft=False relative_L2=1.887066e-08 projection_relative_L2=1.760605e-07
+cuda/liger/torch.bfloat16/sdpa gc=True candidates=128 lambda=0.1 soft=True relative_L2=1.884653e-08 projection_relative_L2=6.639829e-06
+cuda/liger/torch.bfloat16/sdpa gc=True candidates=80 lambda=0.4 soft=False relative_L2=2.691392e-08 projection_relative_L2=1.760605e-07
+cuda/liger/torch.bfloat16/sdpa gc=True candidates=80 lambda=0.4 soft=True relative_L2=2.656027e-08 projection_relative_L2=6.32445e-06
+cuda/liger/torch.bfloat16/sdpa gc=True candidates=80 lambda=0.1 soft=False relative_L2=2.416216e-08 projection_relative_L2=1.760605e-07
+cuda/liger/torch.bfloat16/sdpa gc=True candidates=80 lambda=0.1 soft=True relative_L2=2.406077e-08 projection_relative_L2=6.32445e-06
+cuda/liger/torch.bfloat16/flash gc=True candidates=128 lambda=0.4 soft=False relative_L2=1.84835e-08 projection_relative_L2=1.760605e-07
+cuda/liger/torch.bfloat16/flash gc=True candidates=128 lambda=0.4 soft=True relative_L2=1.871792e-08 projection_relative_L2=6.639829e-06
+cuda/liger/torch.bfloat16/flash gc=True candidates=128 lambda=0.1 soft=False relative_L2=1.887067e-08 projection_relative_L2=1.760605e-07
+cuda/liger/torch.bfloat16/flash gc=True candidates=128 lambda=0.1 soft=True relative_L2=1.884654e-08 projection_relative_L2=6.639829e-06
+cuda/liger/torch.bfloat16/flash gc=True candidates=80 lambda=0.4 soft=False relative_L2=2.691393e-08 projection_relative_L2=1.760605e-07
+cuda/liger/torch.bfloat16/flash gc=True candidates=80 lambda=0.4 soft=True relative_L2=2.656027e-08 projection_relative_L2=6.32445e-06
+cuda/liger/torch.bfloat16/flash gc=True candidates=80 lambda=0.1 soft=False relative_L2=2.416217e-08 projection_relative_L2=1.760605e-07
+cuda/liger/torch.bfloat16/flash gc=True candidates=80 lambda=0.1 soft=True relative_L2=2.406077e-08 projection_relative_L2=6.32445e-06
+ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 5.013s
+
+OK

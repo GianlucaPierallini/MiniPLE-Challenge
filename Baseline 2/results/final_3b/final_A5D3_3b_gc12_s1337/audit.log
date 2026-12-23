@@ -1,0 +1,2 @@
+PASS runs/track_a/final_A5D3_3b_gc12_s1337: updates=18310, active MTP=18310/18310, auxiliary targets=2998445600, final CE=3.015672430, max composition error=1.34e-06
+PASS: exact official scratch-run schedule and exposures (uninterrupted log)

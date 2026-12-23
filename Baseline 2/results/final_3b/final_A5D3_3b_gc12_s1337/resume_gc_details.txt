@@ -1,0 +1,69 @@
+=== EXISTING AUDIT ===
+exit_status exit=1
+audit.log PASS runs/track_a/diagnostic_gc_resume/reference: updates=6, active MTP=6/6, auxiliary targets=982560, final CE=9.806941509, max composition error=7.63e-07
+PASS runs/track_a/diagnostic_gc_resume/resumed: updates=4, active MTP=6/6, auxiliary targets=982560, final CE=9.806933135, max composition error=1.14e-06
+Max absolute deltas vs reference (reported, not silently accepted):
+  loss: 4.95910645e-05
+  ntp_loss: 5.14984131e-05
+  mtp_loss: 3.14712524e-05
+  grad_norm: 0.00162887573
+  final validation: 8.37445259e-06
+=== COUNTS ===
+reference start 0 end 6 tokens 983040 aux 982560
+resumed start 2 end 6 tokens 983040 aux 982560
+schedule equal: True
+model_config equal: True
+=== ORIGINAL PER-STEP TOLERANCES ===
+step=3 loss ref=12.18996239 resumed=12.18996239 delta=0 limit=0.001218996239 OK
+step=3 ntp_loss ref=9.068698883 resumed=9.068698883 delta=0 limit=0.0009068698883 OK
+step=3 mtp_loss ref=10.40421391 resumed=10.40421391 delta=0 limit=0.001040421391 OK
+step=3 grad_norm ref=1.338278413 resumed=1.338280916 delta=2.503395081e-06 limit=0.0001338280916 OK
+step=4 loss ref=11.00264645 resumed=11.00263977 delta=6.675720215e-06 limit=0.001100264645 OK
+step=4 ntp_loss ref=8.924842834 resumed=8.924842834 delta=0 limit=0.0008924842834 OK
+step=4 mtp_loss ref=10.38901901 resumed=10.3889904 delta=2.861022949e-05 limit=0.001038901901 OK
+step=4 grad_norm ref=0.9965884089 resumed=0.9970305562 delta=0.0004421472549 limit=9.970305562e-05 FAIL
+step=5 loss ref=10.95025635 resumed=10.95026684 delta=1.049041748e-05 limit=0.001095026684 OK
+step=5 ntp_loss ref=9.912788391 resumed=9.912800789 delta=1.239776611e-05 limit=0.0009912800789 OK
+step=5 mtp_loss ref=10.3746767 resumed=10.37466812 delta=8.583068848e-06 limit=0.00103746767 OK
+step=5 grad_norm ref=1.055836201 resumed=1.056942105 delta=0.001105904579 limit=0.0001056942105 FAIL
+step=6 loss ref=10.81490517 resumed=10.81495476 delta=4.959106445e-05 limit=0.001081495476 OK
+step=6 ntp_loss ref=9.777873993 resumed=9.777925491 delta=5.149841309e-05 limit=0.0009777925491 OK
+step=6 mtp_loss ref=10.3703146 resumed=10.37028313 delta=3.147125244e-05 limit=0.00103703146 OK
+step=6 grad_norm ref=1.102632999 resumed=1.101004124 delta=0.001628875732 limit=0.0001102632999 FAIL
+Final CE difference: 8.374452590942383e-06 original limit=0.0001
+Original per-step failures: [(4, 'grad_norm'), (5, 'grad_norm'), (6, 'grad_norm')]
+=== CHECKPOINT COMPARISON (CPU, READ ONLY) ===
+step equal: True
+loader_states equal: True
+schedule equal: True
+model_config equal: True
+scaler equal: True
+torch_rng equal: True
+cuda_rng equal: True
+numpy_rng equal: True
+python_rng equal: True
+model {'tensors': 240, 'unequal': 240, 'nonfinite': 0, 'outside_tol': 113, 'structural': 0, 'max_abs': 0.0015019443817436695}
+model relative L2 delta: 0.0005012555057564923
+worst model/token_embedding.weight max_abs 0.0015019443817436695 within original weight tolerance False
+worst model/ple_embedding.weight max_abs 0.0010630153119564056 within original weight tolerance False
+worst model/blocks.15.attn.qkv_proj.weight max_abs 0.000558316707611084 within original weight tolerance False
+worst model/blocks.11.mlp.fc1.weight max_abs 0.0005520785925909877 within original weight tolerance False
+worst model/blocks.4.mlp.fc1.weight max_abs 0.0005477382801473141 within original weight tolerance False
+worst model/blocks.5.attn.qkv_proj.weight max_abs 0.00042886752635240555 within original weight tolerance False
+worst model/blocks.16.mlp.fc1.weight max_abs 0.0004156623035669327 within original weight tolerance False
+worst model/blocks.17.attn.qkv_proj.weight max_abs 0.0004093572497367859 within original weight tolerance False
+worst model/blocks.3.mlp.fc1.weight max_abs 0.00040161237120628357 within original weight tolerance False
+worst model/blocks.9.attn.qkv_proj.weight max_abs 0.00039823539555072784 within original weight tolerance False
+optimizer {'tensors': 500, 'unequal': 370, 'nonfinite': 0, 'outside_tol': 13, 'structural': 0, 'max_abs': 0.00014956598170101643}
+optimizer relative L2 delta: 2.9550430238342748e-05
+worst optimizer/adamw/state/0/exp_avg max_abs 0.00014956598170101643 within original weight tolerance False
+worst optimizer/state/12/momentum_buffer max_abs 2.220946771558374e-05 within original weight tolerance False
+worst optimizer/state/0/momentum_buffer max_abs 1.790653186617419e-05 within original weight tolerance False
+worst optimizer/state/6/momentum_buffer max_abs 1.6896374290809035e-05 within original weight tolerance False
+worst optimizer/state/41/momentum_buffer max_abs 1.645751399337314e-05 within original weight tolerance False
+worst optimizer/state/95/momentum_buffer max_abs 1.541400524729397e-05 within original weight tolerance False
+worst optimizer/state/18/momentum_buffer max_abs 1.5113575500436127e-05 within original weight tolerance False
+worst optimizer/state/23/momentum_buffer max_abs 1.3503760783351026e-05 within original weight tolerance False
+worst optimizer/state/35/momentum_buffer max_abs 1.298166171181947e-05 within original weight tolerance False
+worst optimizer/state/17/momentum_buffer max_abs 1.2491498637245968e-05 within original weight tolerance False
+=== INSPECTION COMPLETE (not an override of original audit) ===

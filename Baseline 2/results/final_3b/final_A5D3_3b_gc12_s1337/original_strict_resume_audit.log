@@ -1,0 +1,8 @@
+PASS runs/track_a/diagnostic_gc_resume/reference: updates=6, active MTP=6/6, auxiliary targets=982560, final CE=9.806941509, max composition error=7.63e-07
+PASS runs/track_a/diagnostic_gc_resume/resumed: updates=4, active MTP=6/6, auxiliary targets=982560, final CE=9.806933135, max composition error=1.14e-06
+Max absolute deltas vs reference (reported, not silently accepted):
+  loss: 4.95910645e-05
+  ntp_loss: 5.14984131e-05
+  mtp_loss: 3.14712524e-05
+  grad_norm: 0.00162887573
+  final validation: 8.37445259e-06

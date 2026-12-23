@@ -1,0 +1,38 @@
+Head precision policy: fp32_head_ce_no_tf32_v1; TF32 disabled
+MTP objective: hard_fp32_island_v1
+device: cuda; autocast dtype: torch.bfloat16
+trainable parameters: 146,905,616 (146.906M)
+position encoding: local=RoPE; global=NoPE
+attention layout: GGLLLGLLLGLLLGLLLG
+attention windows: local=256; global/context=2048
+learned attention sinks: 144 (one logit per head)
+optimizer muon: 88,145,920 parameters; peak_lr=0.0008; decay=0.1
+optimizer adamw: 58,759,696 parameters; peak_lr=0.0006; decay=0.0
+MTP auxiliary weight: 0.8
+Dynamic MTP schedule: {'kind': 'linear', 'initial': 0.8, 'final': 0.2, 'start_fraction': 0.3, 'end_fraction': 0.7, 'start_update': 3, 'end_update': 7}
+Active auxiliary updates: 10
+Auxiliary targets per update: 163,760
+Total auxiliary targets: 1,637,600
+effective tokens/update: 163,840
+stable LR: 7 steps (1,146,880 predicted tokens; requested 1,146,880)
+data mix starts: step 5 after 819,200 tokens
+decay:   3 steps (491,520 predicted tokens; requested 491,520)
+total:   10 steps (1,638,400 predicted tokens)
+warmup:  1 steps (163,840 predicted tokens; requested 163,840) -> peak LR 6.00e-04
+uniform-prediction NLL baseline: log(V)=10.3972
+sampled softmax (PR #360 schedule): step 0: P=10,240, step 6: P=14,336, step 7: full
+validation loss remains full-vocabulary cross entropy
+step      1/10 | stable-L2          | tokens     0.2M | loss 17.7106 | lr 6.00e-04 | grad 1.37 | softmax P=10,240 | 19,786 tok/s | peak 5.89 GiB
+step      2/10 | stable-L2          | tokens     0.3M | loss 17.5195 | lr 6.00e-04 | grad 1.16 | softmax P=10,240 | 24,827 tok/s | peak 6.67 GiB
+step      3/10 | stable-L2          | tokens     0.5M | loss 17.3766 | lr 6.00e-04 | grad 1.11 | softmax P=10,240 | 24,757 tok/s | peak 6.67 GiB
+step      4/10 | stable-L2          | tokens     0.7M | loss 15.6626 | lr 6.00e-04 | grad 1.02 | softmax P=10,240 | 24,709 tok/s | peak 6.67 GiB
+step      5/10 | stable-L2          | tokens     0.8M | loss 13.9567 | lr 6.00e-04 | grad 0.99 | softmax P=10,240 | 24,469 tok/s | peak 6.67 GiB
+saved data-mixture branch checkpoint: /workspace/miniple-track-a/runs/track_a/a6_geometry_smoke_gc18_s1337_v1/hard_double/mix_start.pt
+step      6/10 | stable-l3_mix_75   | tokens     1.0M | loss 12.3329 | lr 6.00e-04 | grad 1.19 | softmax P=10,240 | 20,698 tok/s | peak 6.67 GiB
+step      7/10 | stable-l3_mix_75   | tokens     1.1M | loss 10.9444 | lr 6.00e-04 | grad 0.93 | softmax P=14,336 | 24,219 tok/s | peak 6.67 GiB
+saved common stage-1 branch checkpoint: /workspace/miniple-track-a/runs/track_a/a6_geometry_smoke_gc18_s1337_v1/hard_double/stage1_end.pt
+step      8/10 | decay-l3_mix_50    | tokens     1.3M | loss 11.5578 | lr 6.00e-04 | grad 1.09 | softmax full | 17,767 tok/s | peak 6.67 GiB
+step      9/10 | decay-l3_mix_50    | tokens     1.5M | loss 11.4364 | lr 3.00e-04 | grad 1.06 | softmax full | 22,036 tok/s | peak 6.67 GiB
+step     10/10 | decay-l3_mix_50    | tokens     1.6M | loss 11.3213 | lr 0.00e+00 | grad 1.07 | softmax full | 21,844 tok/s | peak 6.67 GiB
+  validation L2 loss: 9.3426 | ppl 11413.63
+saved /workspace/miniple-track-a/runs/track_a/a6_geometry_smoke_gc18_s1337_v1/hard_double/final_l3_mix.pt

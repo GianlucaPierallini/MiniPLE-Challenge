@@ -1,0 +1,146 @@
+--- before/model.py
++++ after/model.py
+@@ -540,6 +540,7 @@
+         sampled_candidates: Optional[torch.Tensor] = None,
+         sampled_targets: Optional[torch.Tensor] = None,
+         return_loss_components: bool = False,
++        mtp_weight_override: Optional[float] = None,
+     ):
+         if return_loss_components and (targets is None or return_logits):
+             raise ValueError("Loss components require targets and return_logits=False")
+@@ -569,9 +570,15 @@
+                 loss = self._linear_ce(flat_h, flat_y)
+             ntp_loss = loss
+             auxiliary_loss = None
+-            if self.training and self.mtp_proj is not None:
++            weight = self.cfg.mtp_weight if mtp_weight_override is None else mtp_weight_override
++            if mtp_weight_override is not None:
++                if not math.isfinite(weight) or weight < 0:
++                    raise ValueError("MTP override must be finite and nonnegative")
++                if weight > 0 and self.mtp_proj is None:
++                    raise ValueError("MTP override requires an initialized projection")
++            if self.training and self.mtp_proj is not None and weight > 0:
+                 auxiliary_loss = self._mtp_loss(hidden, targets)
+-                loss = loss + self.cfg.mtp_weight * auxiliary_loss
++                loss = loss + weight * auxiliary_loss
+             if return_loss_components:
+                 return loss, ntp_loss.detach(), (
+                     auxiliary_loss.detach() if auxiliary_loss is not None else None
+--- before/train.py
++++ after/train.py
+@@ -17,6 +17,7 @@
+ import torch.nn as nn
+ 
+ from model import MiniPLE, MiniPLEConfig
++from mtp_schedule import build_weights, validate_dynamic
+ from muon import MuonAdamW
+ from sampled_softmax import CandidateBuilder, pr360_candidate_count, schedule_transitions
+ from data_progress import read_progress, wait_for_tokens
+@@ -149,6 +150,10 @@
+     )
+     p.add_argument("--mtp-weight", type=float, default=0.0,
+                    help="Weight of the auxiliary two-ahead prediction loss")
++    p.add_argument("--mtp-final-weight", type=float, default=None,
++                   help="Enable linear MTP decay to this weight; omitted means constant")
++    p.add_argument("--mtp-decay-start", type=float, default=0.3)
++    p.add_argument("--mtp-decay-end", type=float, default=0.7)
+     p.add_argument("--data-dir", type=Path, required=True)
+     p.add_argument("--out-dir", type=Path, default=Path("runs/baseline_3b"))
+     p.add_argument("--validate-data-only", action="store_true",
+@@ -491,6 +496,11 @@
+         raise ValueError("--mtp-weight must be finite and nonnegative")
+     if args.mtp_weight > 0 and args.seq_len < 2:
+         raise ValueError("MTP requires --seq-len >= 2")
++    validate_dynamic(args.mtp_weight, args.mtp_final_weight,
++                     args.mtp_decay_start, args.mtp_decay_end)
++    dynamic_mtp = args.mtp_final_weight is not None
++    if dynamic_mtp and (args.compile or args.log_interval != 1):
++        raise ValueError("Dynamic MTP requires eager training and --log-interval 1")
+     args.out_dir.mkdir(parents=True, exist_ok=True)
+ 
+     random.seed(args.seed)
+@@ -639,10 +649,19 @@
+     mtp_active = cfg.mtp_weight > 0
+     auxiliary_targets_per_step = (args.micro_batch * args.grad_accum * (args.seq_len - 1)
+                                   if mtp_active else 0)
++    weights, mtp_schedule = build_weights(cfg.mtp_weight, args.mtp_final_weight,
++                                          args.mtp_decay_start, args.mtp_decay_end,
++                                          total_steps)
++    auxiliary_prefix = [0]
++    for weight in weights:
++        auxiliary_prefix.append(auxiliary_prefix[-1] +
++                                (auxiliary_targets_per_step if weight > 0 else 0))
+     schedule = {
+         "mtp_weight": cfg.mtp_weight,
++        "mtp_schedule": mtp_schedule,
++        "active_auxiliary_updates": sum(w > 0 for w in weights),
+         "auxiliary_targets_per_step": auxiliary_targets_per_step,
+-        "total_auxiliary_targets": total_steps * auxiliary_targets_per_step,
++        "total_auxiliary_targets": auxiliary_prefix[-1],
+         "data_fingerprint": data_fingerprint,
+         "micro_batch": args.micro_batch,
+         "grad_accum": args.grad_accum,
+@@ -674,6 +693,9 @@
+     }
+ 
+     print(f"MTP auxiliary weight: {cfg.mtp_weight}")
++    if dynamic_mtp:
++        print(f"Dynamic MTP schedule: {mtp_schedule}")
++        print(f"Active auxiliary updates: {schedule['active_auxiliary_updates']:,}")
+     print(f"Auxiliary targets per update: {auxiliary_targets_per_step:,}")
+     print(f"Total auxiliary targets: {schedule['total_auxiliary_targets']:,}")
+     print(f"effective tokens/update: {tokens_per_step:,}")
+@@ -713,6 +735,8 @@
+         previous_schedule = ckpt.get("schedule") or {}
+         if previous_schedule.get("mtp_weight", 0.0) != cfg.mtp_weight:
+             raise ValueError("Resume MTP schedule mismatch")
++        if previous_schedule.get("mtp_schedule") != mtp_schedule:
++            raise ValueError("Resume dynamic MTP schedule mismatch")
+         for key in ("cooldown_shape", "muon_lr"):
+             if previous_schedule.get(key) != schedule[key]:
+                 raise ValueError(f"Resume missing or mismatched {key}; use a fresh run "
+@@ -818,6 +842,9 @@
+                 model_config=asdict(cfg), schedule=schedule)
+ 
+     for step in range(start_step, total_steps):
++        step_weight = weights[step]
++        if dynamic_mtp:
++            loss_kwargs["mtp_weight_override"] = step_weight
+         lr_stage = "stable" if step < stage1_steps else "decay"
+         if step < mix_start_steps:
+             data_stage = "L2"
+@@ -885,7 +912,8 @@
+             if mtp_active:
+                 loss, ntp, mtp = loss_result
+                 recent_ntp.add_(ntp.float() / args.grad_accum)
+-                recent_mtp.add_(mtp.float() / args.grad_accum)
++                if mtp is not None:
++                    recent_mtp.add_(mtp.float() / args.grad_accum)
+             else:
+                 loss = loss_result
+             loss = loss / args.grad_accum
+@@ -935,10 +963,12 @@
+             )
+             log_metrics(args.out_dir, "train", step=step + 1, tokens=processed,
+                         stage=stage, loss=avg_loss, averaged_steps=recent_steps,
+-                        loss_kind="ntp_plus_mtp" if mtp_active else "ntp",
++                        loss_kind="ntp_plus_mtp" if step_weight > 0 else "ntp",
+                         ntp_loss=avg_ntp, mtp_loss=avg_mtp,
+-                        weighted_mtp_loss=cfg.mtp_weight * avg_mtp,
+-                        auxiliary_targets=(step + 1) * auxiliary_targets_per_step,
++                        mtp_weight_current=step_weight,
++                        weighted_mtp_loss=step_weight * avg_mtp,
++                        auxiliary_targets_this_step=auxiliary_prefix[step + 1] - auxiliary_prefix[step],
++                        auxiliary_targets=auxiliary_prefix[step + 1],
+                         lr=lr, grad_norm=float(grad_norm), tokens_per_second=tok_s,
+                         candidate_min=p_min, candidate_max=p_max,
+                         **memory_metrics,
+@@ -998,7 +1028,7 @@
+     print(f"saved {final_path}")
+     log_metrics(args.out_dir, "complete", step=total_steps,
+                 tokens=total_steps * tokens_per_step,
+-                auxiliary_targets=total_steps * auxiliary_targets_per_step,
++                auxiliary_targets=auxiliary_prefix[-1],
+                 checkpoint=str(final_path))
+ 
+ 

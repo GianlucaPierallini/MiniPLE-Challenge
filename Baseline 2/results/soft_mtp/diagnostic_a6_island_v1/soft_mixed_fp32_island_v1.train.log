@@ -1,0 +1,34 @@
+Head precision policy: fp32_head_ce_no_tf32_v1; TF32 disabled
+MTP objective: soft_mixed_fp32_island_v1
+device: cuda; autocast dtype: torch.bfloat16
+trainable parameters: 146,905,616 (146.906M)
+position encoding: local=RoPE; global=NoPE
+attention layout: GGLLLGLLLGLLLGLLLG
+attention windows: local=256; global/context=128
+learned attention sinks: 144 (one logit per head)
+optimizer muon: 88,145,920 parameters; peak_lr=0.0008; decay=0.1
+optimizer adamw: 58,759,696 parameters; peak_lr=0.0006; decay=0.0
+MTP auxiliary weight: 0.4
+Dynamic MTP schedule: {'kind': 'linear', 'initial': 0.4, 'final': 0.1, 'start_fraction': 0.3, 'end_fraction': 0.7, 'start_update': 2, 'end_update': 5}
+Active auxiliary updates: 6
+Auxiliary targets per update: 508
+Total auxiliary targets: 3,048
+effective tokens/update: 512
+stable LR: 4 steps (2,048 predicted tokens; requested 2,048)
+data mix starts: step 2 after 1,024 tokens
+decay:   2 steps (1,024 predicted tokens; requested 1,024)
+total:   6 steps (3,072 predicted tokens)
+warmup:  1 steps (512 predicted tokens; requested 512) -> peak LR 6.00e-04
+uniform-prediction NLL baseline: log(V)=10.3972
+sampled softmax (PR #360 schedule): step 0: P=10,240, step 4: full
+validation loss remains full-vocabulary cross entropy
+step      1/6 | stable-L2          | tokens     0.0M | loss 13.5856 | lr 6.00e-04 | grad 5.75 | softmax P=10,240 | 262 tok/s | peak 1.98 GiB
+step      2/6 | stable-L2          | tokens     0.0M | loss 13.4975 | lr 6.00e-04 | grad 5.50 | softmax P=10,240 | 561 tok/s | peak 2.42 GiB
+saved data-mixture branch checkpoint: /home/gauss/Projects/miniple-softmtp-lab/runs/diagnostic_a6_island_v1/soft_mixed_fp32_island_v1/mix_start.pt
+step      3/6 | stable-l3_mix_75   | tokens     0.0M | loss 12.4511 | lr 6.00e-04 | grad 6.13 | softmax P=10,240 | 220 tok/s | peak 2.42 GiB
+step      4/6 | stable-l3_mix_75   | tokens     0.0M | loss 11.2284 | lr 6.00e-04 | grad 5.50 | softmax P=10,240 | 514 tok/s | peak 2.42 GiB
+saved common stage-1 branch checkpoint: /home/gauss/Projects/miniple-softmtp-lab/runs/diagnostic_a6_island_v1/soft_mixed_fp32_island_v1/stage1_end.pt
+step      5/6 | decay-l3_mix_50    | tokens     0.0M | loss 11.2268 | lr 6.00e-04 | grad 4.99 | softmax full | 222 tok/s | peak 2.42 GiB
+step      6/6 | decay-l3_mix_50    | tokens     0.0M | loss 11.4408 | lr 0.00e+00 | grad 4.85 | softmax full | 509 tok/s | peak 2.42 GiB
+  validation L2 loss: 10.3912 | ppl 32570.14
+saved /home/gauss/Projects/miniple-softmtp-lab/runs/diagnostic_a6_island_v1/soft_mixed_fp32_island_v1/final_l3_mix.pt

@@ -1,0 +1,3 @@
+soft_half PASS CE 5.252731502056122 PPL 191.0875121778098 Hard minus Soft -0.020166072994470596 D3 Soft minus candidate -0.002942923456430435 extra_teacher_ce 6992552 elapsed 1478
+soft_double PASS CE 5.247718431055546 PPL 190.1319740034205 Hard minus Soft -0.015153001993894577 D3 Soft minus candidate 0.002070147544145584 extra_teacher_ce 6992552 elapsed 1354
+A6 WEIGHT PILOT AUDIT PASS — exploratory same-seed selection, not independent confirmation

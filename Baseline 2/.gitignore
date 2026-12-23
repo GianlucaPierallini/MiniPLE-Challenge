@@ -1,0 +1,23 @@
+# Large assets and local-only files (re-download/restore separately).
+**/.venv/
+**/venv/
+**/__pycache__/
+**/.pytest_cache/
+**/.cache/
+**/.env
+**/.env.*
+**/*.pyc
+**/*.pt
+**/*.pth
+**/*.safetensors
+**/*.bin
+**/*.ckpt
+**/*.gguf
+**/*.tar
+**/*.tar.gz
+**/*.7z
+**/*.zip
+**/data/
+**/checkpoints/
+**/job.lock
+**/.git/

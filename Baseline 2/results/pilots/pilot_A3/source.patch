@@ -1,0 +1,87 @@
+diff --git a/train.py b/train.py
+index 05c24f6..b8e1dca 100644
+--- a/train.py
++++ b/train.py
+@@ -172,6 +172,8 @@ def parse_args():
+         default=10_000_000,
+         help="Warm up linearly for this many predicted tokens before holding the peak LR stable",
+     )
++    p.add_argument("--cooldown-shape", choices=["linear", "sqrt"], default="linear",
++                   help="WSD cooldown: linear (control) or 1-sqrt(progress) (A1)")
+     p.add_argument("--weight-decay", type=float, default=0.1)
+     p.add_argument("--beta1", type=float, default=0.9)
+     p.add_argument("--beta2", type=float, default=0.95)
+@@ -274,8 +276,11 @@ def wsd_lr(
+     stage1_steps: int,
+     base_lr: float,
+     warmup_steps: int,
++    cooldown_shape: str = "linear",
+ ) -> float:
+-    """Warmup -> Stable -> linear Decay to zero."""
++    """Warmup -> Stable -> configurable decay to zero."""
++    if cooldown_shape not in {"linear", "sqrt"}:
++        raise ValueError(f"Unknown cooldown shape: {cooldown_shape}")
+     warmup_steps = max(1, int(warmup_steps))
+ 
+     if step < warmup_steps:
+@@ -290,6 +295,8 @@ def wsd_lr(
+     if decay_steps == 1:
+         return 0.0
+     frac = min(1.0, decay_index / (decay_steps - 1))
++    if cooldown_shape == "sqrt":
++        frac = math.sqrt(frac)
+     return base_lr * (1.0 - frac)
+ 
+ 
+@@ -638,6 +645,8 @@ def main():
+         "warmup_steps": warmup_steps,
+         "warmup_scheduled_tokens": warmup_scheduled_tokens,
+         "lr": args.lr,
++        "muon_lr": args.muon_lr,
++        "cooldown_shape": args.cooldown_shape,
+         "sampled_softmax": args.sampled_softmax,
+         "full_softmax_at_decay": args.full_softmax_at_decay,
+         "data_mix_patterns": {
+@@ -681,6 +690,13 @@ def main():
+ 
+     start_step = 0
+     if ckpt is not None:
++        # Old checkpoints lack explicit cooldown provenance; never silently
++        # resume one into a new experimental treatment.
++        previous_schedule = ckpt.get("schedule") or {}
++        for key in ("cooldown_shape", "muon_lr"):
++            if previous_schedule.get(key) != schedule[key]:
++                raise ValueError(f"Resume missing or mismatched {key}; use a fresh run "
++                                 "or a matching checkpoint from this trainer")
+         raw_model.load_state_dict(ckpt["model"])
+         optimizer.load_state_dict(ckpt["optimizer"])
+         for key in ("weight_decay", "beta1", "beta2", "grad_clip"):
+@@ -798,6 +814,7 @@ def main():
+             stage1_steps,
+             1.0,
+             warmup_steps,
++            args.cooldown_shape,
+         )
+         lr = args.lr * lr_factor
+         for group in optimizer.param_groups:
+@@ -863,8 +880,11 @@ def main():
+             tok_s = window_tokens / max(elapsed, 1e-9)
+             avg_loss = float((recent_loss / max(1, recent_steps)).item())
+             mem = ""
++            memory_metrics = {}
+             if device.type == "cuda":
+-                mem = f" | peak {torch.cuda.max_memory_allocated()/2**30:.2f} GiB"
++                memory_metrics = {"peak_allocated_bytes": torch.cuda.max_memory_allocated(),
++                                  "peak_reserved_bytes": torch.cuda.max_memory_reserved()}
++                mem = f" | peak {memory_metrics['peak_allocated_bytes']/2**30:.2f} GiB"
+                 torch.cuda.reset_peak_memory_stats()
+             processed = (step + 1) * tokens_per_step
+             p_min = min(actual_candidate_counts)
+@@ -883,6 +903,7 @@ def main():
+                         stage=stage, loss=avg_loss, averaged_steps=recent_steps,
+                         lr=lr, grad_norm=float(grad_norm), tokens_per_second=tok_s,
+                         candidate_min=p_min, candidate_max=p_max,
++                        **memory_metrics,
+                         **{"muon_lr": optimizer.param_groups[0]["lr"],
+                            **optimizer.diagnostics()})
+             recent_loss.zero_()

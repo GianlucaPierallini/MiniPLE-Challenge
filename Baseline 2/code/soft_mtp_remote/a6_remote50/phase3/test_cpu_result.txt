@@ -1,0 +1,41 @@
+test_cpu (__main__.IslandTests.test_cpu) ... cpu/chunked/torch.float32/sdpa gc=False candidates=128 lambda=0.4 soft=False relative_L2=2.325742e-08 projection_relative_L2=0
+cpu/chunked/torch.float32/sdpa gc=False candidates=128 lambda=0.4 soft=True relative_L2=1.730455e-07 projection_relative_L2=1.268001e-05
+cpu/chunked/torch.float32/sdpa gc=False candidates=128 lambda=0.1 soft=False relative_L2=2.373372e-08 projection_relative_L2=0
+cpu/chunked/torch.float32/sdpa gc=False candidates=128 lambda=0.1 soft=True relative_L2=9.518954e-08 projection_relative_L2=1.268001e-05
+cpu/chunked/torch.float32/sdpa gc=False candidates=80 lambda=0.4 soft=False relative_L2=2.232259e-08 projection_relative_L2=0
+cpu/chunked/torch.float32/sdpa gc=False candidates=80 lambda=0.4 soft=True relative_L2=1.780712e-07 projection_relative_L2=1.431705e-05
+cpu/chunked/torch.float32/sdpa gc=False candidates=80 lambda=0.1 soft=False relative_L2=2.146838e-08 projection_relative_L2=0
+cpu/chunked/torch.float32/sdpa gc=False candidates=80 lambda=0.1 soft=True relative_L2=1.614706e-07 projection_relative_L2=1.431705e-05
+/opt/pyvenv/lib/python3.13/site-packages/torch/nn/functional.py:2954: UserWarning: Mismatch dtype between input and weight: input dtype = c10::BFloat16, weight dtype = float, Cannot dispatch to fused implementation. (Triggered internally at /pytorch/aten/src/ATen/native/layer_norm.cpp:344.)
+  return torch.rms_norm(input, normalized_shape, weight, eps)
+cpu/chunked/torch.bfloat16/sdpa gc=False candidates=128 lambda=0.4 soft=False relative_L2=2.010568e-08 projection_relative_L2=0
+cpu/chunked/torch.bfloat16/sdpa gc=False candidates=128 lambda=0.4 soft=True relative_L2=2.195623e-08 projection_relative_L2=1.346796e-05
+cpu/chunked/torch.bfloat16/sdpa gc=False candidates=128 lambda=0.1 soft=False relative_L2=1.821592e-08 projection_relative_L2=0
+cpu/chunked/torch.bfloat16/sdpa gc=False candidates=128 lambda=0.1 soft=True relative_L2=1.834924e-08 projection_relative_L2=1.346796e-05
+cpu/chunked/torch.bfloat16/sdpa gc=False candidates=80 lambda=0.4 soft=False relative_L2=2.019338e-08 projection_relative_L2=0
+cpu/chunked/torch.bfloat16/sdpa gc=False candidates=80 lambda=0.4 soft=True relative_L2=2.204649e-08 projection_relative_L2=1.38385e-05
+cpu/chunked/torch.bfloat16/sdpa gc=False candidates=80 lambda=0.1 soft=False relative_L2=2.041067e-08 projection_relative_L2=0
+cpu/chunked/torch.bfloat16/sdpa gc=False candidates=80 lambda=0.1 soft=True relative_L2=2.069921e-08 projection_relative_L2=1.38385e-05
+cpu/chunked/torch.float32/sdpa gc=True candidates=128 lambda=0.4 soft=False relative_L2=2.325742e-08 projection_relative_L2=0
+cpu/chunked/torch.float32/sdpa gc=True candidates=128 lambda=0.4 soft=True relative_L2=1.730455e-07 projection_relative_L2=1.268001e-05
+cpu/chunked/torch.float32/sdpa gc=True candidates=128 lambda=0.1 soft=False relative_L2=2.373372e-08 projection_relative_L2=0
+cpu/chunked/torch.float32/sdpa gc=True candidates=128 lambda=0.1 soft=True relative_L2=9.518954e-08 projection_relative_L2=1.268001e-05
+cpu/chunked/torch.float32/sdpa gc=True candidates=80 lambda=0.4 soft=False relative_L2=2.232259e-08 projection_relative_L2=0
+cpu/chunked/torch.float32/sdpa gc=True candidates=80 lambda=0.4 soft=True relative_L2=1.780712e-07 projection_relative_L2=1.431705e-05
+cpu/chunked/torch.float32/sdpa gc=True candidates=80 lambda=0.1 soft=False relative_L2=2.146838e-08 projection_relative_L2=0
+cpu/chunked/torch.float32/sdpa gc=True candidates=80 lambda=0.1 soft=True relative_L2=1.614706e-07 projection_relative_L2=1.431705e-05
+cpu/chunked/torch.bfloat16/sdpa gc=True candidates=128 lambda=0.4 soft=False relative_L2=2.010568e-08 projection_relative_L2=0
+cpu/chunked/torch.bfloat16/sdpa gc=True candidates=128 lambda=0.4 soft=True relative_L2=2.195623e-08 projection_relative_L2=1.346796e-05
+cpu/chunked/torch.bfloat16/sdpa gc=True candidates=128 lambda=0.1 soft=False relative_L2=1.821592e-08 projection_relative_L2=0
+cpu/chunked/torch.bfloat16/sdpa gc=True candidates=128 lambda=0.1 soft=True relative_L2=1.834924e-08 projection_relative_L2=1.346796e-05
+cpu/chunked/torch.bfloat16/sdpa gc=True candidates=80 lambda=0.4 soft=False relative_L2=2.019338e-08 projection_relative_L2=0
+cpu/chunked/torch.bfloat16/sdpa gc=True candidates=80 lambda=0.4 soft=True relative_L2=2.204649e-08 projection_relative_L2=1.38385e-05
+cpu/chunked/torch.bfloat16/sdpa gc=True candidates=80 lambda=0.1 soft=False relative_L2=2.041067e-08 projection_relative_L2=0
+cpu/chunked/torch.bfloat16/sdpa gc=True candidates=80 lambda=0.1 soft=True relative_L2=2.069921e-08 projection_relative_L2=1.38385e-05
+ok
+test_cuda (__main__.IslandTests.test_cuda) ... skipped 'Run with A6_CUDA_TEST=1 for GPU tests'
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.688s
+
+OK (skipped=1)

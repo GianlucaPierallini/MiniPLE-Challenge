@@ -1,0 +1,1 @@
+soft_mixed_fp32_island_v1 PASS ordinary 9994240 auxiliary 9989360 extra_teacher_ce 6992552 CE 5.249788578599691 PPL 190.52598293006238 peak GiB 4.248983383178711 elapsed 1485

@@ -1,0 +1,98 @@
+model.py: OK
+train.py: OK
+attention_sinks.py: OK
+mtp_schedule.py: OK
+muon.py: OK
+sampled_softmax.py: OK
+README.md: OK
+model_a6_island.py: OK
+train_a6_island.py: OK
+test_island.py: OK
+run_a6_island_smoke.sh: OK
+trainer_changes.diff: OK
+source_expected.sha256: OK
+test_cpu_result.txt: OK
+stage1_l2.bin: OK
+decay_l2.bin: OK
+decay_l3_qa.bin: OK
+decay_l3_style.bin: OK
+val_l2.bin: OK
+tokenizer.json: OK
+Tue Dec 15 15:41:37 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 620.73.04              KMD Version: 621.40        CUDA UMD Version: 13.5     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA GeForce RTX 3070        On  |   00000000:01:00.0  On |                  N/A |
+|  0%   49C    P8             17W /  270W |    2034MiB /   8192MiB |      5%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|    0   N/A  N/A              39      G   /Xwayland                             N/A      |
++-----------------------------------------------------------------------------------------+
+
+=== Independent configuration: a5 ===
+GPU: NVIDIA GeForce RTX 3070 total GiB: 7.99951171875 free GiB: 6.931640625
+PyTorch: 2.8.0+cu128 CUDA: 12.8 arm: a5
+optimizer muon: 88,145,920 parameters; peak_lr=0.0008; decay=0.1
+optimizer adamw: 58,759,696 parameters; peak_lr=0.0006; decay=0.0
+sampled_10240 rep=1 warmup=True sec=3.2263 tok/s=5078.2 alloc=2.001 reserved=2.611 loss=13.5427499 grad=1.8236583
+sampled_10240 rep=2 warmup=False sec=1.3265 tok/s=12351.1 alloc=2.472 reserved=2.982 loss=13.3987350 grad=1.7195616
+sampled_10240 rep=3 warmup=False sec=1.3149 tok/s=12460.1 alloc=2.471 reserved=2.982 loss=13.2952240 grad=1.4109488
+sampled_14336 rep=1 warmup=True sec=1.3340 tok/s=12282.2 alloc=2.471 reserved=2.982 loss=11.4390979 grad=1.6860800
+sampled_14336 rep=2 warmup=False sec=1.4530 tok/s=11275.7 alloc=2.471 reserved=2.982 loss=11.3178639 grad=1.4287761
+sampled_14336 rep=3 warmup=False sec=1.4466 tok/s=11325.8 alloc=2.471 reserved=2.982 loss=11.1400661 grad=1.4411948
+full rep=1 warmup=True sec=1.5264 tok/s=10733.9 alloc=2.490 reserved=2.982 loss=10.8739161 grad=1.3575292
+full rep=2 warmup=False sec=1.5128 tok/s=10830.3 alloc=2.490 reserved=2.982 loss=10.7224753 grad=1.3181589
+full rep=3 warmup=False sec=1.4844 tok/s=11037.3 alloc=2.490 reserved=2.982 loss=10.6071813 grad=1.2861568
+RESULT_JSON {"status": "PASS", "arm": "a5", "batch": 2, "modes": {"sampled_10240": {"seconds": [1.326526830000148, 1.3149180000000342], "tokens_per_second": 12405.331971290023, "peak_allocated_GiB": 2.4716248512268066, "peak_reserved_GiB": 2.982421875, "actual_candidates": [10240]}, "sampled_14336": {"seconds": [1.4530339800003276, 1.4466041999985464], "tokens_per_second": 11300.720285043537, "peak_allocated_GiB": 2.4706177711486816, "peak_reserved_GiB": 2.982421875, "actual_candidates": [14336]}, "full": {"seconds": [1.5127888500010158, 1.4844176999995398], "tokens_per_second": 10932.846786950311, "peak_allocated_GiB": 2.4899191856384277, "peak_reserved_GiB": 2.982421875, "actual_candidates": [32768]}}, "ordinary": 147456, "auxiliary": 147384, "extra_teacher_ce": 0, "updates": 9}
+
+=== Independent configuration: hard ===
+GPU: NVIDIA GeForce RTX 3070 total GiB: 7.99951171875 free GiB: 6.931640625
+PyTorch: 2.8.0+cu128 CUDA: 12.8 arm: hard
+optimizer muon: 88,145,920 parameters; peak_lr=0.0008; decay=0.1
+optimizer adamw: 58,759,696 parameters; peak_lr=0.0006; decay=0.0
+sampled_10240 rep=1 warmup=True sec=2.6415 tok/s=6202.6 alloc=2.001 reserved=2.611 loss=13.5427358 grad=1.8239610
+sampled_10240 rep=2 warmup=False sec=1.5612 tok/s=10494.7 alloc=2.472 reserved=2.982 loss=13.3986182 grad=1.7164655
+sampled_10240 rep=3 warmup=False sec=1.5236 tok/s=10753.6 alloc=2.471 reserved=2.982 loss=13.2950790 grad=1.4098268
+sampled_14336 rep=1 warmup=True sec=1.5423 tok/s=10623.3 alloc=2.478 reserved=2.982 loss=11.4389827 grad=1.6873719
+sampled_14336 rep=2 warmup=False sec=1.5833 tok/s=10347.8 alloc=2.478 reserved=2.982 loss=11.3181639 grad=1.4330063
+sampled_14336 rep=3 warmup=False sec=1.5885 tok/s=10314.0 alloc=2.478 reserved=2.982 loss=11.1405201 grad=1.4404645
+full rep=1 warmup=True sec=1.7591 tok/s=9313.8 alloc=2.521 reserved=2.982 loss=10.8746631 grad=1.3594248
+full rep=2 warmup=False sec=1.7483 tok/s=9371.1 alloc=2.521 reserved=2.982 loss=10.7231226 grad=1.3164581
+full rep=3 warmup=False sec=1.7153 tok/s=9551.8 alloc=2.521 reserved=2.982 loss=10.6077445 grad=1.2855767
+RESULT_JSON {"status": "PASS", "arm": "hard", "batch": 2, "modes": {"sampled_10240": {"seconds": [1.5611685300009412, 1.5235778700007359], "tokens_per_second": 10622.591212030326, "peak_allocated_GiB": 2.4716248512268066, "peak_reserved_GiB": 2.982421875, "actual_candidates": [10240]}, "sampled_14336": {"seconds": [1.5833363399997324, 1.5885185400002229], "tokens_per_second": 10330.8635608198, "peak_allocated_GiB": 2.47756290435791, "peak_reserved_GiB": 2.982421875, "actual_candidates": [14336]}, "full": {"seconds": [1.7483482799998455, 1.7152763400008553], "tokens_per_second": 9460.609504500337, "peak_allocated_GiB": 2.5213708877563477, "peak_reserved_GiB": 2.982421875, "actual_candidates": [32768]}}, "ordinary": 147456, "auxiliary": 147384, "extra_teacher_ce": 0, "updates": 9}
+
+=== Independent configuration: soft ===
+GPU: NVIDIA GeForce RTX 3070 total GiB: 7.99951171875 free GiB: 6.931640625
+PyTorch: 2.8.0+cu128 CUDA: 12.8 arm: soft
+optimizer muon: 88,145,920 parameters; peak_lr=0.0008; decay=0.1
+optimizer adamw: 58,759,696 parameters; peak_lr=0.0006; decay=0.0
+sampled_10240 rep=1 warmup=True sec=2.7311 tok/s=5999.0 alloc=2.001 reserved=2.611 loss=13.5427358 grad=1.7926830
+sampled_10240 rep=2 warmup=False sec=1.6753 tok/s=9779.6 alloc=2.472 reserved=2.982 loss=13.3998883 grad=1.7163391
+sampled_10240 rep=3 warmup=False sec=1.6574 tok/s=9885.2 alloc=2.471 reserved=2.982 loss=13.2962093 grad=1.3899843
+sampled_14336 rep=1 warmup=True sec=1.6780 tok/s=9764.0 alloc=2.478 reserved=2.982 loss=11.4405441 grad=1.6786591
+sampled_14336 rep=2 warmup=False sec=1.7747 tok/s=9232.0 alloc=2.478 reserved=2.982 loss=11.3211229 grad=1.4271960
+sampled_14336 rep=3 warmup=False sec=1.7742 tok/s=9234.8 alloc=2.478 reserved=2.982 loss=11.1435275 grad=1.4156176
+full rep=1 warmup=True sec=1.6763 tok/s=9774.2 alloc=2.528 reserved=2.982 loss=10.8762641 grad=1.3497410
+full rep=2 warmup=False sec=1.7599 tok/s=9309.5 alloc=2.528 reserved=2.982 loss=10.7265561 grad=1.3004892
+full rep=3 warmup=False sec=1.7309 tok/s=9465.6 alloc=2.528 reserved=2.982 loss=10.6096408 grad=1.2737294
+RESULT_JSON {"status": "PASS", "arm": "soft", "batch": 2, "modes": {"sampled_10240": {"seconds": [1.675326420001511, 1.657425150000563], "tokens_per_second": 9832.115989365391, "peak_allocated_GiB": 2.4716248512268066, "peak_reserved_GiB": 2.982421875, "actual_candidates": [10240]}, "sampled_14336": {"seconds": [1.7746877700010373, 1.7741556900000433], "tokens_per_second": 9233.430656868146, "peak_allocated_GiB": 2.47756290435791, "peak_reserved_GiB": 2.982421875, "actual_candidates": [14336]}, "full": {"seconds": [1.7599215600002935, 1.7308933200001775], "tokens_per_second": 9386.919996168797, "peak_allocated_GiB": 2.5275964736938477, "peak_reserved_GiB": 2.982421875, "actual_candidates": [32768]}}, "ordinary": 147456, "auxiliary": 147384, "extra_teacher_ce": 98256, "updates": 9}
+
+=== SUMMARY ===
+{"status": "PASS", "arm": "a5", "batch": 2, "modes": {"sampled_10240": {"seconds": [1.326526830000148, 1.3149180000000342], "tokens_per_second": 12405.331971290023, "peak_allocated_GiB": 2.4716248512268066, "peak_reserved_GiB": 2.982421875, "actual_candidates": [10240]}, "sampled_14336": {"seconds": [1.4530339800003276, 1.4466041999985464], "tokens_per_second": 11300.720285043537, "peak_allocated_GiB": 2.4706177711486816, "peak_reserved_GiB": 2.982421875, "actual_candidates": [14336]}, "full": {"seconds": [1.5127888500010158, 1.4844176999995398], "tokens_per_second": 10932.846786950311, "peak_allocated_GiB": 2.4899191856384277, "peak_reserved_GiB": 2.982421875, "actual_candidates": [32768]}}, "ordinary": 147456, "auxiliary": 147384, "extra_teacher_ce": 0, "updates": 9}
+{"status": "PASS", "arm": "hard", "batch": 2, "modes": {"sampled_10240": {"seconds": [1.5611685300009412, 1.5235778700007359], "tokens_per_second": 10622.591212030326, "peak_allocated_GiB": 2.4716248512268066, "peak_reserved_GiB": 2.982421875, "actual_candidates": [10240]}, "sampled_14336": {"seconds": [1.5833363399997324, 1.5885185400002229], "tokens_per_second": 10330.8635608198, "peak_allocated_GiB": 2.47756290435791, "peak_reserved_GiB": 2.982421875, "actual_candidates": [14336]}, "full": {"seconds": [1.7483482799998455, 1.7152763400008553], "tokens_per_second": 9460.609504500337, "peak_allocated_GiB": 2.5213708877563477, "peak_reserved_GiB": 2.982421875, "actual_candidates": [32768]}}, "ordinary": 147456, "auxiliary": 147384, "extra_teacher_ce": 0, "updates": 9}
+{"status": "PASS", "arm": "soft", "batch": 2, "modes": {"sampled_10240": {"seconds": [1.675326420001511, 1.657425150000563], "tokens_per_second": 9832.115989365391, "peak_allocated_GiB": 2.4716248512268066, "peak_reserved_GiB": 2.982421875, "actual_candidates": [10240]}, "sampled_14336": {"seconds": [1.7746877700010373, 1.7741556900000433], "tokens_per_second": 9233.430656868146, "peak_allocated_GiB": 2.47756290435791, "peak_reserved_GiB": 2.982421875, "actual_candidates": [14336]}, "full": {"seconds": [1.7599215600002935, 1.7308933200001775], "tokens_per_second": 9386.919996168797, "peak_allocated_GiB": 2.5275964736938477, "peak_reserved_GiB": 2.982421875, "actual_candidates": [32768]}}, "ordinary": 147456, "auxiliary": 147384, "extra_teacher_ce": 98256, "updates": 9}
+Diagnostic completed ordinary 442368
+Diagnostic completed auxiliary 442152
+Diagnostic completed extra_teacher_ce 98256
+Diagnostic completed updates 27
+No scored run, no checkpoints written; diagnostic schedule only.

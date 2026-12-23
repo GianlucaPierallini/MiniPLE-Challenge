@@ -1,0 +1,121 @@
+{
+  "vocab_size": 32768,
+  "dtype": "uint16",
+  "bos_token_id": 32759,
+  "document_delimiter": "<|bos|>",
+  "format_version": 2,
+  "tokenizer": {
+    "family": "nanochat",
+    "vocab_size": 32768,
+    "source_kind": "explicit_local_json",
+    "source_repo": null,
+    "source_revision": null,
+    "source_path": "/home/gauss/Projects/miniple-challenge/baselines/validation/tokenizer.json",
+    "local_file": "tokenizer.json",
+    "sha256": "78025606dd6a505cd74f4b187866bf5540ee83239131aa2f1ddefdfd2e104272",
+    "training_corpus": "~2B characters of NVIDIA ClimbMix pretraining data"
+  },
+  "packing": {
+    "document_delimiter": "<|bos|>",
+    "split_documents_across_output_files": false,
+    "extra_next_token_label": true,
+    "note": "Exploratory prefixes of document-disjoint canonical streams. Last document may be truncated; no tokens transferred between streams. One extra next-token label per training stream."
+  },
+  "stage1_tokens": 6995968,
+  "decay_tokens": 2998272,
+  "mix_start_tokens": 4997120,
+  "val_tokens": 5000000,
+  "curriculum": {
+    "stage1": "100% Ultra-FineWeb L2 English for first half",
+    "stable_l3_mix": {
+      "Ultra-FineWeb L2": 0.75,
+      "Ultra-FineWeb-L3 English QA Synthetic": 0.125,
+      "Ultra-FineWeb-L3 English Multi-Style Synthetic": 0.125
+    },
+    "decay_l3_mix": {
+      "Ultra-FineWeb L2": 0.5,
+      "Ultra-FineWeb-L3 English QA Synthetic": 0.25,
+      "Ultra-FineWeb-L3 English Multi-Style Synthetic": 0.25
+    }
+  },
+  "datasets": {
+    "l2": {
+      "dataset": "openbmb/Ultra-FineWeb",
+      "revision": "02c85641e3d19a854be2e09139c25adaa9518063",
+      "split": "en",
+      "text_field": "content"
+    },
+    "l3": {
+      "dataset": "openbmb/Ultra-FineWeb-L3",
+      "revision": "bc3b1ba986fcaef6871b9790a413b16267c2de0f",
+      "qa_config": "Ultra-FineWeb-L3-en-QA-Synthetic",
+      "style_config": "Ultra-FineWeb-L3-en-Multi-Style-Synthetic",
+      "text_field": "content"
+    }
+  },
+  "files": {
+    "stage1_l2.bin": 4997121,
+    "decay_l2.bin": 2998273,
+    "decay_l3_qa.bin": 999425,
+    "decay_l3_style.bin": 999425,
+    "val_l2.bin": 5000001
+  },
+  "seed": 1337,
+  "preparation": {
+    "packages": {
+      "datasets": "5.0.1",
+      "numpy": "2.5.5",
+      "tokenizers": "0.23.3",
+      "huggingface_hub": "1.33.0",
+      "pyarrow": "26.0.1",
+      "fsspec": "2026.6.0"
+    },
+    "shuffle_buffer": 20000,
+    "max_buffer_input_shards": 10,
+    "encode_batch_size": 128,
+    "parquet_reader": {
+      "batch_size": 2000,
+      "columns": "configured text field only",
+      "pre_buffer": false,
+      "use_buffered_stream": true,
+      "buffer_size": 65536
+    }
+  },
+  "validation_reference_sha256": "cd9b0e5cbf20e45922905d249a1dfe397d66abe886aa622d2632eaeb604e81a8",
+  "exploratory_derivation": {
+    "kind": "pilot",
+    "canonical_source_sha256": {
+      "stage1_l2.bin": "9f00d14ab300ca87c502f5f7ac5a74b2a17c2acab62f82e9f8513501cbdde454",
+      "decay_l2.bin": "138786abc20a07f3e162b815ac71029fe65dbfd07cec06ea013499b0323fe007",
+      "decay_l3_qa.bin": "1c50faaeecd7f1b4dfbe3633c2482328336eab3125944c5cfde99382252f5b4c",
+      "decay_l3_style.bin": "4781f76e372668310009b5f67578fb6393856212ac2853c3bf6554df4cd510de",
+      "val_l2.bin": "cd9b0e5cbf20e45922905d249a1dfe397d66abe886aa622d2632eaeb604e81a8",
+      "tokenizer.json": "78025606dd6a505cd74f4b187866bf5540ee83239131aa2f1ddefdfd2e104272"
+    },
+    "canonical_metadata_sha256": "10a17b4effe21b16a74038f1299a1700dda1e764ad31b5c55c652cad7fc9f467",
+    "source_prefix_offset_tokens": 0,
+    "consumed_tokens_by_file": {
+      "stage1_l2.bin": 4997120,
+      "decay_l2.bin": 2998272,
+      "decay_l3_qa.bin": 999424,
+      "decay_l3_style.bin": 999424
+    },
+    "prefix_sha256": {
+      "stage1_l2.bin": "79bb0d56543ef72ff5ca9bef23a51866835645ea6301781a4df9300c291c990a",
+      "decay_l2.bin": "8fbb459ee0ac6fc3fdc9256dacfbe65b4e7e9ae42d08c19002e23b5dce28d5e5",
+      "decay_l3_qa.bin": "2e3266612a90ec00056294b7725aa55036438d2e9ade99c20cd76e3d890b6764",
+      "decay_l3_style.bin": "af172c03aedfd495941c826101d6ccfddc1f8d697df5c8ffaa3f28b8476c8733",
+      "val_l2.bin": "cd9b0e5cbf20e45922905d249a1dfe397d66abe886aa622d2632eaeb604e81a8",
+      "tokenizer.json": "78025606dd6a505cd74f4b187866bf5540ee83239131aa2f1ddefdfd2e104272"
+    },
+    "seed": 1337,
+    "micro_batch": 1,
+    "grad_accum": 8,
+    "seq_len": 2048,
+    "warmup_tokens": 32768,
+    "total_tokens": 9994240,
+    "pure_steps": 305,
+    "stable_mix_steps": 122,
+    "decay_steps": 183
+  }
+}

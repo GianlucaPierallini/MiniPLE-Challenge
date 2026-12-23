@@ -1,0 +1,238 @@
+PyTorch: 2.8.0+cu128 device: cuda
+GPU: NVIDIA GeForce RTX 3070 Liger: 0.8.4 Flash: 2.8.3.post1
+
+=== cuda sdpa gc=False hidden=torch.bfloat16 student=torch.bfloat16 W=torch.float32 ===
+--- candidates=128 lambda=0.4 ---
+HEAD dense BF16 routing vs dense BF16 KL: global_rel=3.9915781e-05 focus_rel=0.19417854 loss_value_delta=0.0050969124 FAIL
+  per-leaf relative errors: {'teacher_h': 0.0, 'student_a': 0.1941785365343094, 'output_w': 0.0}
+  worst relative errors (name, relative error, ref norm): [('student_a', 0.1941785, 0.000480918), ('teacher_h', 0.0, 0.046949852), ('output_w', 0.0, 2.339053154)]
+HEAD Liger BF16 routing vs dense BF16 routing: global_rel=0.0023791611 focus_rel=0.19658023 loss_value_delta=4.7683716e-07 FAIL
+  per-leaf relative errors: {'teacher_h': 0.0, 'student_a': 0.19658023118972778, 'output_w': 0.002379278652369976}
+  worst relative errors (name, relative error, ref norm): [('student_a', 0.1965802, 0.000493705), ('output_w', 0.0023793, 2.339053154), ('teacher_h', 0.0, 0.046949852)]
+HEAD Liger BF16 routing vs dense BF16 KL: global_rel=0.0023789915 focus_rel=0.14708842 loss_value_delta=0.0050964355 FAIL
+  per-leaf relative errors: {'teacher_h': 0.0, 'student_a': 0.147088423371315, 'output_w': 0.002379278652369976}
+  worst relative errors (name, relative error, ref norm): [('student_a', 0.1470884, 0.000480918), ('output_w', 0.0023793, 2.339053154), ('teacher_h', 0.0, 0.046949852)]
+HEAD dense BF16 KL vs FP32 KL on same rounded activations: global_rel=0.0029591071 focus_rel=0.0026160369 loss_value_delta=7.2479248e-05 PASS
+  per-leaf relative errors: {'teacher_h': 0.0029516308568418026, 'student_a': 0.002616036916151643, 'output_w': 0.0029591103084385395}
+HEAD FP32 Liger routing vs FP32 KL: global_rel=6.6302819e-08 focus_rel=6.9179982e-06 loss_value_delta=0.0051002502 PASS
+  per-leaf relative errors: {'teacher_h': 5.8434306282606485e-08, 'student_a': 6.917998234712286e-06, 'output_w': 6.629055349094415e-08}
+MODEL original BF16 vs BF16 KL: global_rel=0.0030052158 focus_rel=0.14725064 loss_value_delta=0.0050964355 FAIL
+  worst relative errors (name, relative error, ref norm): [('mtp_proj.weight', 0.1472506, 0.003882265), ('blocks.0.ple.ple_norm.weight', 0.0048877, 0.038061157), ('blocks.0.ple.gate.weight', 0.0046284, 2.580967665), ('blocks.0.attn.out_proj.weight', 0.0043486, 0.280188382)]
+MODEL FP32 island dense routing vs matched KL: global_rel=2.8052501e-09 focus_rel=6.4983815e-06 loss_value_delta=0.0050997734 PASS
+MODEL FP32 island Liger routing vs matched KL: global_rel=1.8717918e-08 focus_rel=6.6398288e-06 loss_value_delta=0.0050997734 PASS
+FP32 island hard/soft forward delta: 0.0 PASS
+--- candidates=128 lambda=0.1 ---
+HEAD dense BF16 routing vs dense BF16 KL: global_rel=1.0006709e-05 focus_rel=0.19417854 loss_value_delta=0.0012745857 FAIL
+  per-leaf relative errors: {'teacher_h': 0.0, 'student_a': 0.1941785365343094, 'output_w': 0.0}
+  worst relative errors (name, relative error, ref norm): [('student_a', 0.1941785, 0.000120229), ('teacher_h', 0.0, 0.046949852), ('output_w', 0.0, 2.332560778)]
+HEAD Liger BF16 routing vs dense BF16 routing: global_rel=0.0022598054 focus_rel=0.19658023 loss_value_delta=4.7683716e-07 FAIL
+  per-leaf relative errors: {'teacher_h': 0.0, 'student_a': 0.19658023118972778, 'output_w': 0.002260239329189062}
+  worst relative errors (name, relative error, ref norm): [('student_a', 0.1965802, 0.000123426), ('output_w', 0.0022602, 2.332560778), ('teacher_h', 0.0, 0.046949852)]
+HEAD Liger BF16 routing vs dense BF16 KL: global_rel=0.0022597942 focus_rel=0.14708842 loss_value_delta=0.0012741089 FAIL
+  per-leaf relative errors: {'teacher_h': 0.0, 'student_a': 0.147088423371315, 'output_w': 0.002260239329189062}
+  worst relative errors (name, relative error, ref norm): [('student_a', 0.1470884, 0.000120229), ('output_w', 0.0022602, 2.332560778), ('teacher_h', 0.0, 0.046949852)]
+HEAD dense BF16 KL vs FP32 KL on same rounded activations: global_rel=0.0028643797 focus_rel=0.0026160369 loss_value_delta=6.9141388e-05 PASS
+  per-leaf relative errors: {'teacher_h': 0.0029516308568418026, 'student_a': 0.002616036916151643, 'output_w': 0.002864343812689185}
+HEAD FP32 Liger routing vs FP32 KL: global_rel=6.5515267e-08 focus_rel=6.9179982e-06 loss_value_delta=0.0012750626 PASS
+  per-leaf relative errors: {'teacher_h': 5.8434306282606485e-08, 'student_a': 6.917998234712286e-06, 'output_w': 6.551701403623156e-08}
+MODEL original BF16 vs BF16 KL: global_rel=0.0023520827 focus_rel=0.14725064 loss_value_delta=0.0012741089 FAIL
+  worst relative errors (name, relative error, ref norm): [('mtp_proj.weight', 0.1472506, 0.000970566), ('blocks.0.attn.out_proj.weight', 0.0039855, 0.280148685), ('blocks.0.mlp.fc2.weight', 0.0037016, 0.114155151), ('blocks.0.ple.gate.weight', 0.003349, 2.582947731)]
+MODEL FP32 island dense routing vs matched KL: global_rel=7.0124681e-10 focus_rel=6.4983815e-06 loss_value_delta=0.0012745857 PASS
+MODEL FP32 island Liger routing vs matched KL: global_rel=1.8846534e-08 focus_rel=6.6398288e-06 loss_value_delta=0.0012745857 PASS
+FP32 island hard/soft forward delta: 0.0 PASS
+--- candidates=80 lambda=0.4 ---
+HEAD dense BF16 routing vs dense BF16 KL: global_rel=3.8428756e-05 focus_rel=0.18591151 loss_value_delta=0.0050969124 FAIL
+  per-leaf relative errors: {'teacher_h': 0.0, 'student_a': 0.18591150641441345, 'output_w': 0.0}
+  worst relative errors (name, relative error, ref norm): [('student_a', 0.1859115, 0.000480918), ('teacher_h', 0.0, 0.046863146), ('output_w', 0.0, 2.326123476)]
+HEAD Liger BF16 routing vs dense BF16 routing: global_rel=0.0024882369 focus_rel=0.24517186 loss_value_delta=4.7683716e-07 FAIL
+  per-leaf relative errors: {'teacher_h': 0.0, 'student_a': 0.24517185986042023, 'output_w': 0.002488194964826107}
+  worst relative errors (name, relative error, ref norm): [('student_a', 0.2451719, 0.000495054), ('output_w', 0.0024882, 2.326123476), ('teacher_h', 0.0, 0.046863146)]
+HEAD Liger BF16 routing vs dense BF16 KL: global_rel=0.0024878931 focus_rel=0.15382205 loss_value_delta=0.0050964355 FAIL
+  per-leaf relative errors: {'teacher_h': 0.0, 'student_a': 0.15382204949855804, 'output_w': 0.002488194964826107}
+  worst relative errors (name, relative error, ref norm): [('student_a', 0.153822, 0.000480918), ('output_w', 0.0024882, 2.326123476), ('teacher_h', 0.0, 0.046863146)]
+HEAD dense BF16 KL vs FP32 KL on same rounded activations: global_rel=0.0025185939 focus_rel=0.0026160369 loss_value_delta=7.0095062e-05 PASS
+  per-leaf relative errors: {'teacher_h': 0.002979891374707222, 'student_a': 0.002616036916151643, 'output_w': 0.0025183898396790028}
+HEAD FP32 Liger routing vs FP32 KL: global_rel=8.3941318e-08 focus_rel=6.2400468e-06 loss_value_delta=0.0051007271 PASS
+  per-leaf relative errors: {'teacher_h': 7.909999766297915e-08, 'student_a': 6.240046786842868e-06, 'output_w': 8.393330830358536e-08}
+MODEL original BF16 vs BF16 KL: global_rel=0.0020904943 focus_rel=0.1573832 loss_value_delta=0.0050964355 FAIL
+  worst relative errors (name, relative error, ref norm): [('mtp_proj.weight', 0.1573832, 0.003882265), ('blocks.0.attn.out_proj.weight', 0.0033926, 0.275012016), ('blocks.0.ple.gate.weight', 0.0033751, 2.556482792), ('blocks.0.mlp.fc2.weight', 0.0033124, 0.112416476)]
+MODEL FP32 island dense routing vs matched KL: global_rel=3.1857371e-09 focus_rel=7.3289507e-06 loss_value_delta=0.0050997734 PASS
+MODEL FP32 island Liger routing vs matched KL: global_rel=2.6560267e-08 focus_rel=6.3244506e-06 loss_value_delta=0.0051002502 PASS
+FP32 island hard/soft forward delta: 0.0 PASS
+--- candidates=80 lambda=0.1 ---
+HEAD dense BF16 routing vs dense BF16 KL: global_rel=9.631351e-06 focus_rel=0.18591151 loss_value_delta=0.0012745857 FAIL
+  per-leaf relative errors: {'teacher_h': 0.0, 'student_a': 0.18591150641441345, 'output_w': 0.0}
+  worst relative errors (name, relative error, ref norm): [('student_a', 0.1859115, 0.000120229), ('teacher_h', 0.0, 0.046863146), ('output_w', 0.0, 2.320285797)]
+HEAD Liger BF16 routing vs dense BF16 routing: global_rel=0.0024879464 focus_rel=0.24517186 loss_value_delta=4.7683716e-07 FAIL
+  per-leaf relative errors: {'teacher_h': 0.0, 'student_a': 0.24517185986042023, 'output_w': 0.0024884191807359457}
+  worst relative errors (name, relative error, ref norm): [('student_a', 0.2451719, 0.000123764), ('output_w', 0.0024884, 2.320285797), ('teacher_h', 0.0, 0.046863146)]
+HEAD Liger BF16 routing vs dense BF16 KL: global_rel=0.0024879248 focus_rel=0.15382205 loss_value_delta=0.0012741089 FAIL
+  per-leaf relative errors: {'teacher_h': 0.0, 'student_a': 0.15382204949855804, 'output_w': 0.0024884191807359457}
+  worst relative errors (name, relative error, ref norm): [('student_a', 0.153822, 0.000120229), ('output_w', 0.0024884, 2.320285797), ('teacher_h', 0.0, 0.046863146)]
+HEAD dense BF16 KL vs FP32 KL on same rounded activations: global_rel=0.0025254044 focus_rel=0.0026160369 loss_value_delta=6.6757202e-05 PASS
+  per-leaf relative errors: {'teacher_h': 0.002979891374707222, 'student_a': 0.002616036916151643, 'output_w': 0.002525202464312315}
+HEAD FP32 Liger routing vs FP32 KL: global_rel=8.3218644e-08 focus_rel=6.2400468e-06 loss_value_delta=0.0012755394 PASS
+  per-leaf relative errors: {'teacher_h': 7.909999766297915e-08, 'student_a': 6.240046786842868e-06, 'output_w': 8.321965339064263e-08}
+MODEL original BF16 vs BF16 KL: global_rel=0.0014730501 focus_rel=0.1573832 loss_value_delta=0.0012741089 FAIL
+  worst relative errors (name, relative error, ref norm): [('mtp_proj.weight', 0.1573832, 0.000970566), ('blocks.0.attn.out_proj.weight', 0.0021015, 0.274785399), ('blocks.0.ple.gate.weight', 0.0018256, 2.555736065), ('blocks.1.attn.out_proj.weight', 0.0016091, 0.083855972)]
+MODEL FP32 island dense routing vs matched KL: global_rel=7.9604295e-10 focus_rel=7.3289507e-06 loss_value_delta=0.0012750626 PASS
+MODEL FP32 island Liger routing vs matched KL: global_rel=2.4060765e-08 focus_rel=6.3244506e-06 loss_value_delta=0.0012755394 PASS
+FP32 island hard/soft forward delta: 0.0 PASS
+
+=== cuda sdpa gc=True hidden=torch.bfloat16 student=torch.bfloat16 W=torch.float32 ===
+--- candidates=128 lambda=0.4 ---
+HEAD dense BF16 routing vs dense BF16 KL: global_rel=3.9915781e-05 focus_rel=0.19417854 loss_value_delta=0.0050969124 FAIL
+  per-leaf relative errors: {'teacher_h': 0.0, 'student_a': 0.1941785365343094, 'output_w': 0.0}
+  worst relative errors (name, relative error, ref norm): [('student_a', 0.1941785, 0.000480918), ('teacher_h', 0.0, 0.046949852), ('output_w', 0.0, 2.339053154)]
+HEAD Liger BF16 routing vs dense BF16 routing: global_rel=0.0023791611 focus_rel=0.19658023 loss_value_delta=4.7683716e-07 FAIL
+  per-leaf relative errors: {'teacher_h': 0.0, 'student_a': 0.19658023118972778, 'output_w': 0.002379278652369976}
+  worst relative errors (name, relative error, ref norm): [('student_a', 0.1965802, 0.000493705), ('output_w', 0.0023793, 2.339053154), ('teacher_h', 0.0, 0.046949852)]
+HEAD Liger BF16 routing vs dense BF16 KL: global_rel=0.0023789915 focus_rel=0.14708842 loss_value_delta=0.0050964355 FAIL
+  per-leaf relative errors: {'teacher_h': 0.0, 'student_a': 0.147088423371315, 'output_w': 0.002379278652369976}
+  worst relative errors (name, relative error, ref norm): [('student_a', 0.1470884, 0.000480918), ('output_w', 0.0023793, 2.339053154), ('teacher_h', 0.0, 0.046949852)]
+HEAD dense BF16 KL vs FP32 KL on same rounded activations: global_rel=0.0029591071 focus_rel=0.0026160369 loss_value_delta=7.2479248e-05 PASS
+  per-leaf relative errors: {'teacher_h': 0.0029516308568418026, 'student_a': 0.002616036916151643, 'output_w': 0.0029591103084385395}
+HEAD FP32 Liger routing vs FP32 KL: global_rel=6.6302819e-08 focus_rel=6.9179982e-06 loss_value_delta=0.0051002502 PASS
+  per-leaf relative errors: {'teacher_h': 5.8434306282606485e-08, 'student_a': 6.917998234712286e-06, 'output_w': 6.629055349094415e-08}
+MODEL original BF16 vs BF16 KL: global_rel=0.0030052158 focus_rel=0.14725064 loss_value_delta=0.0050964355 FAIL
+  worst relative errors (name, relative error, ref norm): [('mtp_proj.weight', 0.1472506, 0.003882265), ('blocks.0.ple.ple_norm.weight', 0.0048877, 0.038061157), ('blocks.0.ple.gate.weight', 0.0046284, 2.580967665), ('blocks.0.attn.out_proj.weight', 0.0043486, 0.280188382)]
+MODEL FP32 island dense routing vs matched KL: global_rel=2.8052501e-09 focus_rel=6.4983815e-06 loss_value_delta=0.0050997734 PASS
+MODEL FP32 island Liger routing vs matched KL: global_rel=1.8717918e-08 focus_rel=6.6398288e-06 loss_value_delta=0.0050997734 PASS
+FP32 island hard/soft forward delta: 0.0 PASS
+--- candidates=128 lambda=0.1 ---
+HEAD dense BF16 routing vs dense BF16 KL: global_rel=1.0006709e-05 focus_rel=0.19417854 loss_value_delta=0.0012745857 FAIL
+  per-leaf relative errors: {'teacher_h': 0.0, 'student_a': 0.1941785365343094, 'output_w': 0.0}
+  worst relative errors (name, relative error, ref norm): [('student_a', 0.1941785, 0.000120229), ('teacher_h', 0.0, 0.046949852), ('output_w', 0.0, 2.332560778)]
+HEAD Liger BF16 routing vs dense BF16 routing: global_rel=0.0022598054 focus_rel=0.19658023 loss_value_delta=4.7683716e-07 FAIL
+  per-leaf relative errors: {'teacher_h': 0.0, 'student_a': 0.19658023118972778, 'output_w': 0.002260239329189062}
+  worst relative errors (name, relative error, ref norm): [('student_a', 0.1965802, 0.000123426), ('output_w', 0.0022602, 2.332560778), ('teacher_h', 0.0, 0.046949852)]
+HEAD Liger BF16 routing vs dense BF16 KL: global_rel=0.0022597942 focus_rel=0.14708842 loss_value_delta=0.0012741089 FAIL
+  per-leaf relative errors: {'teacher_h': 0.0, 'student_a': 0.147088423371315, 'output_w': 0.002260239329189062}
+  worst relative errors (name, relative error, ref norm): [('student_a', 0.1470884, 0.000120229), ('output_w', 0.0022602, 2.332560778), ('teacher_h', 0.0, 0.046949852)]
+HEAD dense BF16 KL vs FP32 KL on same rounded activations: global_rel=0.0028643797 focus_rel=0.0026160369 loss_value_delta=6.9141388e-05 PASS
+  per-leaf relative errors: {'teacher_h': 0.0029516308568418026, 'student_a': 0.002616036916151643, 'output_w': 0.002864343812689185}
+HEAD FP32 Liger routing vs FP32 KL: global_rel=6.5515267e-08 focus_rel=6.9179982e-06 loss_value_delta=0.0012750626 PASS
+  per-leaf relative errors: {'teacher_h': 5.8434306282606485e-08, 'student_a': 6.917998234712286e-06, 'output_w': 6.551701403623156e-08}
+MODEL original BF16 vs BF16 KL: global_rel=0.0023520827 focus_rel=0.14725064 loss_value_delta=0.0012741089 FAIL
+  worst relative errors (name, relative error, ref norm): [('mtp_proj.weight', 0.1472506, 0.000970566), ('blocks.0.attn.out_proj.weight', 0.0039855, 0.280148685), ('blocks.0.mlp.fc2.weight', 0.0037016, 0.114155151), ('blocks.0.ple.gate.weight', 0.003349, 2.582947731)]
+MODEL FP32 island dense routing vs matched KL: global_rel=7.0124681e-10 focus_rel=6.4983815e-06 loss_value_delta=0.0012745857 PASS
+MODEL FP32 island Liger routing vs matched KL: global_rel=1.8846534e-08 focus_rel=6.6398288e-06 loss_value_delta=0.0012745857 PASS
+FP32 island hard/soft forward delta: 0.0 PASS
+--- candidates=80 lambda=0.4 ---
+HEAD dense BF16 routing vs dense BF16 KL: global_rel=3.8428756e-05 focus_rel=0.18591151 loss_value_delta=0.0050969124 FAIL
+  per-leaf relative errors: {'teacher_h': 0.0, 'student_a': 0.18591150641441345, 'output_w': 0.0}
+  worst relative errors (name, relative error, ref norm): [('student_a', 0.1859115, 0.000480918), ('teacher_h', 0.0, 0.046863146), ('output_w', 0.0, 2.326123476)]
+HEAD Liger BF16 routing vs dense BF16 routing: global_rel=0.0024882369 focus_rel=0.24517186 loss_value_delta=4.7683716e-07 FAIL
+  per-leaf relative errors: {'teacher_h': 0.0, 'student_a': 0.24517185986042023, 'output_w': 0.002488194964826107}
+  worst relative errors (name, relative error, ref norm): [('student_a', 0.2451719, 0.000495054), ('output_w', 0.0024882, 2.326123476), ('teacher_h', 0.0, 0.046863146)]
+HEAD Liger BF16 routing vs dense BF16 KL: global_rel=0.0024878931 focus_rel=0.15382205 loss_value_delta=0.0050964355 FAIL
+  per-leaf relative errors: {'teacher_h': 0.0, 'student_a': 0.15382204949855804, 'output_w': 0.002488194964826107}
+  worst relative errors (name, relative error, ref norm): [('student_a', 0.153822, 0.000480918), ('output_w', 0.0024882, 2.326123476), ('teacher_h', 0.0, 0.046863146)]
+HEAD dense BF16 KL vs FP32 KL on same rounded activations: global_rel=0.0025185939 focus_rel=0.0026160369 loss_value_delta=7.0095062e-05 PASS
+  per-leaf relative errors: {'teacher_h': 0.002979891374707222, 'student_a': 0.002616036916151643, 'output_w': 0.0025183898396790028}
+HEAD FP32 Liger routing vs FP32 KL: global_rel=8.3941318e-08 focus_rel=6.2400468e-06 loss_value_delta=0.0051007271 PASS
+  per-leaf relative errors: {'teacher_h': 7.909999766297915e-08, 'student_a': 6.240046786842868e-06, 'output_w': 8.393330830358536e-08}
+MODEL original BF16 vs BF16 KL: global_rel=0.0020904943 focus_rel=0.1573832 loss_value_delta=0.0050964355 FAIL
+  worst relative errors (name, relative error, ref norm): [('mtp_proj.weight', 0.1573832, 0.003882265), ('blocks.0.attn.out_proj.weight', 0.0033926, 0.275012016), ('blocks.0.ple.gate.weight', 0.0033751, 2.556482792), ('blocks.0.mlp.fc2.weight', 0.0033124, 0.112416476)]
+MODEL FP32 island dense routing vs matched KL: global_rel=3.1857371e-09 focus_rel=7.3289507e-06 loss_value_delta=0.0050997734 PASS
+MODEL FP32 island Liger routing vs matched KL: global_rel=2.6560267e-08 focus_rel=6.3244506e-06 loss_value_delta=0.0051002502 PASS
+FP32 island hard/soft forward delta: 0.0 PASS
+--- candidates=80 lambda=0.1 ---
+HEAD dense BF16 routing vs dense BF16 KL: global_rel=9.631351e-06 focus_rel=0.18591151 loss_value_delta=0.0012745857 FAIL
+  per-leaf relative errors: {'teacher_h': 0.0, 'student_a': 0.18591150641441345, 'output_w': 0.0}
+  worst relative errors (name, relative error, ref norm): [('student_a', 0.1859115, 0.000120229), ('teacher_h', 0.0, 0.046863146), ('output_w', 0.0, 2.320285797)]
+HEAD Liger BF16 routing vs dense BF16 routing: global_rel=0.0024879464 focus_rel=0.24517186 loss_value_delta=4.7683716e-07 FAIL
+  per-leaf relative errors: {'teacher_h': 0.0, 'student_a': 0.24517185986042023, 'output_w': 0.0024884191807359457}
+  worst relative errors (name, relative error, ref norm): [('student_a', 0.2451719, 0.000123764), ('output_w', 0.0024884, 2.320285797), ('teacher_h', 0.0, 0.046863146)]
+HEAD Liger BF16 routing vs dense BF16 KL: global_rel=0.0024879248 focus_rel=0.15382205 loss_value_delta=0.0012741089 FAIL
+  per-leaf relative errors: {'teacher_h': 0.0, 'student_a': 0.15382204949855804, 'output_w': 0.0024884191807359457}
+  worst relative errors (name, relative error, ref norm): [('student_a', 0.153822, 0.000120229), ('output_w', 0.0024884, 2.320285797), ('teacher_h', 0.0, 0.046863146)]
+HEAD dense BF16 KL vs FP32 KL on same rounded activations: global_rel=0.0025254044 focus_rel=0.0026160369 loss_value_delta=6.6757202e-05 PASS
+  per-leaf relative errors: {'teacher_h': 0.002979891374707222, 'student_a': 0.002616036916151643, 'output_w': 0.002525202464312315}
+HEAD FP32 Liger routing vs FP32 KL: global_rel=8.3218644e-08 focus_rel=6.2400468e-06 loss_value_delta=0.0012755394 PASS
+  per-leaf relative errors: {'teacher_h': 7.909999766297915e-08, 'student_a': 6.240046786842868e-06, 'output_w': 8.321965339064263e-08}
+MODEL original BF16 vs BF16 KL: global_rel=0.0014730501 focus_rel=0.1573832 loss_value_delta=0.0012741089 FAIL
+  worst relative errors (name, relative error, ref norm): [('mtp_proj.weight', 0.1573832, 0.000970566), ('blocks.0.attn.out_proj.weight', 0.0021015, 0.274785399), ('blocks.0.ple.gate.weight', 0.0018256, 2.555736065), ('blocks.1.attn.out_proj.weight', 0.0016091, 0.083855972)]
+MODEL FP32 island dense routing vs matched KL: global_rel=7.9604295e-10 focus_rel=7.3289507e-06 loss_value_delta=0.0012750626 PASS
+MODEL FP32 island Liger routing vs matched KL: global_rel=2.4060765e-08 focus_rel=6.3244506e-06 loss_value_delta=0.0012755394 PASS
+FP32 island hard/soft forward delta: 0.0 PASS
+
+=== cuda flash gc=True hidden=torch.bfloat16 student=torch.bfloat16 W=torch.float32 ===
+--- candidates=128 lambda=0.4 ---
+HEAD dense BF16 routing vs dense BF16 KL: global_rel=3.9915781e-05 focus_rel=0.19417854 loss_value_delta=0.0050969124 FAIL
+  per-leaf relative errors: {'teacher_h': 0.0, 'student_a': 0.1941785365343094, 'output_w': 0.0}
+  worst relative errors (name, relative error, ref norm): [('student_a', 0.1941785, 0.000480918), ('teacher_h', 0.0, 0.046949852), ('output_w', 0.0, 2.339053154)]
+HEAD Liger BF16 routing vs dense BF16 routing: global_rel=0.0023791611 focus_rel=0.19658023 loss_value_delta=4.7683716e-07 FAIL
+  per-leaf relative errors: {'teacher_h': 0.0, 'student_a': 0.19658023118972778, 'output_w': 0.002379278652369976}
+  worst relative errors (name, relative error, ref norm): [('student_a', 0.1965802, 0.000493705), ('output_w', 0.0023793, 2.339053154), ('teacher_h', 0.0, 0.046949852)]
+HEAD Liger BF16 routing vs dense BF16 KL: global_rel=0.0023789915 focus_rel=0.14708842 loss_value_delta=0.0050964355 FAIL
+  per-leaf relative errors: {'teacher_h': 0.0, 'student_a': 0.147088423371315, 'output_w': 0.002379278652369976}
+  worst relative errors (name, relative error, ref norm): [('student_a', 0.1470884, 0.000480918), ('output_w', 0.0023793, 2.339053154), ('teacher_h', 0.0, 0.046949852)]
+HEAD dense BF16 KL vs FP32 KL on same rounded activations: global_rel=0.0029591071 focus_rel=0.0026160369 loss_value_delta=7.2479248e-05 PASS
+  per-leaf relative errors: {'teacher_h': 0.0029516308568418026, 'student_a': 0.002616036916151643, 'output_w': 0.0029591103084385395}
+HEAD FP32 Liger routing vs FP32 KL: global_rel=6.6302819e-08 focus_rel=6.9179982e-06 loss_value_delta=0.0051002502 PASS
+  per-leaf relative errors: {'teacher_h': 5.8434306282606485e-08, 'student_a': 6.917998234712286e-06, 'output_w': 6.629055349094415e-08}
+MODEL original BF16 vs BF16 KL: global_rel=0.0030050662 focus_rel=0.14725064 loss_value_delta=0.0050964355 FAIL
+  worst relative errors (name, relative error, ref norm): [('mtp_proj.weight', 0.1472506, 0.003882265), ('blocks.0.ple.ple_norm.weight', 0.0048877, 0.038061157), ('blocks.0.ple.gate.weight', 0.0046284, 2.580967665), ('blocks.0.attn.out_proj.weight', 0.0042408, 0.280132025)]
+MODEL FP32 island dense routing vs matched KL: global_rel=2.8052509e-09 focus_rel=6.4983815e-06 loss_value_delta=0.0050997734 PASS
+MODEL FP32 island Liger routing vs matched KL: global_rel=1.8717923e-08 focus_rel=6.6398288e-06 loss_value_delta=0.0050997734 PASS
+FP32 island hard/soft forward delta: 0.0 PASS
+--- candidates=128 lambda=0.1 ---
+HEAD dense BF16 routing vs dense BF16 KL: global_rel=1.0006709e-05 focus_rel=0.19417854 loss_value_delta=0.0012745857 FAIL
+  per-leaf relative errors: {'teacher_h': 0.0, 'student_a': 0.1941785365343094, 'output_w': 0.0}
+  worst relative errors (name, relative error, ref norm): [('student_a', 0.1941785, 0.000120229), ('teacher_h', 0.0, 0.046949852), ('output_w', 0.0, 2.332560778)]
+HEAD Liger BF16 routing vs dense BF16 routing: global_rel=0.0022598054 focus_rel=0.19658023 loss_value_delta=4.7683716e-07 FAIL
+  per-leaf relative errors: {'teacher_h': 0.0, 'student_a': 0.19658023118972778, 'output_w': 0.002260239329189062}
+  worst relative errors (name, relative error, ref norm): [('student_a', 0.1965802, 0.000123426), ('output_w', 0.0022602, 2.332560778), ('teacher_h', 0.0, 0.046949852)]
+HEAD Liger BF16 routing vs dense BF16 KL: global_rel=0.0022597942 focus_rel=0.14708842 loss_value_delta=0.0012741089 FAIL
+  per-leaf relative errors: {'teacher_h': 0.0, 'student_a': 0.147088423371315, 'output_w': 0.002260239329189062}
+  worst relative errors (name, relative error, ref norm): [('student_a', 0.1470884, 0.000120229), ('output_w', 0.0022602, 2.332560778), ('teacher_h', 0.0, 0.046949852)]
+HEAD dense BF16 KL vs FP32 KL on same rounded activations: global_rel=0.0028643797 focus_rel=0.0026160369 loss_value_delta=6.9141388e-05 PASS
+  per-leaf relative errors: {'teacher_h': 0.0029516308568418026, 'student_a': 0.002616036916151643, 'output_w': 0.002864343812689185}
+HEAD FP32 Liger routing vs FP32 KL: global_rel=6.5515267e-08 focus_rel=6.9179982e-06 loss_value_delta=0.0012750626 PASS
+  per-leaf relative errors: {'teacher_h': 5.8434306282606485e-08, 'student_a': 6.917998234712286e-06, 'output_w': 6.551701403623156e-08}
+MODEL original BF16 vs BF16 KL: global_rel=0.002352173 focus_rel=0.14725064 loss_value_delta=0.0012741089 FAIL
+  worst relative errors (name, relative error, ref norm): [('mtp_proj.weight', 0.1472506, 0.000970566), ('blocks.0.attn.out_proj.weight', 0.0040412, 0.280059844), ('blocks.0.mlp.fc2.weight', 0.0037016, 0.114155151), ('blocks.0.ple.gate.weight', 0.003349, 2.582947731)]
+MODEL FP32 island dense routing vs matched KL: global_rel=7.0124702e-10 focus_rel=6.4983815e-06 loss_value_delta=0.0012745857 PASS
+MODEL FP32 island Liger routing vs matched KL: global_rel=1.8846539e-08 focus_rel=6.6398288e-06 loss_value_delta=0.0012745857 PASS
+FP32 island hard/soft forward delta: 0.0 PASS
+--- candidates=80 lambda=0.4 ---
+HEAD dense BF16 routing vs dense BF16 KL: global_rel=3.8428756e-05 focus_rel=0.18591151 loss_value_delta=0.0050969124 FAIL
+  per-leaf relative errors: {'teacher_h': 0.0, 'student_a': 0.18591150641441345, 'output_w': 0.0}
+  worst relative errors (name, relative error, ref norm): [('student_a', 0.1859115, 0.000480918), ('teacher_h', 0.0, 0.046863146), ('output_w', 0.0, 2.326123476)]
+HEAD Liger BF16 routing vs dense BF16 routing: global_rel=0.0024882369 focus_rel=0.24517186 loss_value_delta=4.7683716e-07 FAIL
+  per-leaf relative errors: {'teacher_h': 0.0, 'student_a': 0.24517185986042023, 'output_w': 0.002488194964826107}
+  worst relative errors (name, relative error, ref norm): [('student_a', 0.2451719, 0.000495054), ('output_w', 0.0024882, 2.326123476), ('teacher_h', 0.0, 0.046863146)]
+HEAD Liger BF16 routing vs dense BF16 KL: global_rel=0.0024878931 focus_rel=0.15382205 loss_value_delta=0.0050964355 FAIL
+  per-leaf relative errors: {'teacher_h': 0.0, 'student_a': 0.15382204949855804, 'output_w': 0.002488194964826107}
+  worst relative errors (name, relative error, ref norm): [('student_a', 0.153822, 0.000480918), ('output_w', 0.0024882, 2.326123476), ('teacher_h', 0.0, 0.046863146)]
+HEAD dense BF16 KL vs FP32 KL on same rounded activations: global_rel=0.0025185939 focus_rel=0.0026160369 loss_value_delta=7.0095062e-05 PASS
+  per-leaf relative errors: {'teacher_h': 0.002979891374707222, 'student_a': 0.002616036916151643, 'output_w': 0.0025183898396790028}
+HEAD FP32 Liger routing vs FP32 KL: global_rel=8.3941318e-08 focus_rel=6.2400468e-06 loss_value_delta=0.0051007271 PASS
+  per-leaf relative errors: {'teacher_h': 7.909999766297915e-08, 'student_a': 6.240046786842868e-06, 'output_w': 8.393330830358536e-08}
+MODEL original BF16 vs BF16 KL: global_rel=0.0020905194 focus_rel=0.1573832 loss_value_delta=0.0050964355 FAIL
+  worst relative errors (name, relative error, ref norm): [('mtp_proj.weight', 0.1573832, 0.003882265), ('blocks.0.attn.out_proj.weight', 0.0033964, 0.274964243), ('blocks.0.ple.gate.weight', 0.0033751, 2.556482792), ('blocks.0.mlp.fc2.weight', 0.0033124, 0.112416476)]
+MODEL FP32 island dense routing vs matched KL: global_rel=3.1857377e-09 focus_rel=7.3289507e-06 loss_value_delta=0.0050997734 PASS
+MODEL FP32 island Liger routing vs matched KL: global_rel=2.6560272e-08 focus_rel=6.3244506e-06 loss_value_delta=0.0051002502 PASS
+FP32 island hard/soft forward delta: 0.0 PASS
+--- candidates=80 lambda=0.1 ---
+HEAD dense BF16 routing vs dense BF16 KL: global_rel=9.631351e-06 focus_rel=0.18591151 loss_value_delta=0.0012745857 FAIL
+  per-leaf relative errors: {'teacher_h': 0.0, 'student_a': 0.18591150641441345, 'output_w': 0.0}
+  worst relative errors (name, relative error, ref norm): [('student_a', 0.1859115, 0.000120229), ('teacher_h', 0.0, 0.046863146), ('output_w', 0.0, 2.320285797)]
+HEAD Liger BF16 routing vs dense BF16 routing: global_rel=0.0024879464 focus_rel=0.24517186 loss_value_delta=4.7683716e-07 FAIL
+  per-leaf relative errors: {'teacher_h': 0.0, 'student_a': 0.24517185986042023, 'output_w': 0.0024884191807359457}
+  worst relative errors (name, relative error, ref norm): [('student_a', 0.2451719, 0.000123764), ('output_w', 0.0024884, 2.320285797), ('teacher_h', 0.0, 0.046863146)]
+HEAD Liger BF16 routing vs dense BF16 KL: global_rel=0.0024879248 focus_rel=0.15382205 loss_value_delta=0.0012741089 FAIL
+  per-leaf relative errors: {'teacher_h': 0.0, 'student_a': 0.15382204949855804, 'output_w': 0.0024884191807359457}
+  worst relative errors (name, relative error, ref norm): [('student_a', 0.153822, 0.000120229), ('output_w', 0.0024884, 2.320285797), ('teacher_h', 0.0, 0.046863146)]
+HEAD dense BF16 KL vs FP32 KL on same rounded activations: global_rel=0.0025254044 focus_rel=0.0026160369 loss_value_delta=6.6757202e-05 PASS
+  per-leaf relative errors: {'teacher_h': 0.002979891374707222, 'student_a': 0.002616036916151643, 'output_w': 0.002525202464312315}
+HEAD FP32 Liger routing vs FP32 KL: global_rel=8.3218644e-08 focus_rel=6.2400468e-06 loss_value_delta=0.0012755394 PASS
+  per-leaf relative errors: {'teacher_h': 7.909999766297915e-08, 'student_a': 6.240046786842868e-06, 'output_w': 8.321965339064263e-08}
+MODEL original BF16 vs BF16 KL: global_rel=0.0014732446 focus_rel=0.1573832 loss_value_delta=0.0012741089 FAIL
+  worst relative errors (name, relative error, ref norm): [('mtp_proj.weight', 0.1573832, 0.000970566), ('blocks.0.attn.out_proj.weight', 0.0022411, 0.274755925), ('blocks.0.ple.gate.weight', 0.0018256, 2.555736065), ('blocks.1.attn.out_proj.weight', 0.0016111, 0.083848119)]
+MODEL FP32 island dense routing vs matched KL: global_rel=7.9604304e-10 focus_rel=7.3289507e-06 loss_value_delta=0.0012750626 PASS
+MODEL FP32 island Liger routing vs matched KL: global_rel=2.4060768e-08 focus_rel=6.3244506e-06 loss_value_delta=0.0012755394 PASS
+FP32 island hard/soft forward delta: 0.0 PASS
+FP32 ISLAND SCREENING: PASS
+DIAGNOSTIC COMPLETE — original BF16 audit remains failed; no training authorization

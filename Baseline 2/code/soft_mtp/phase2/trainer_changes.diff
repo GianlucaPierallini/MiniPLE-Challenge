@@ -1,0 +1,79 @@
+--- train.py	2026-12-15 11:25:32.282650498 +0000
++++ phase2/train_a6.py	2026-12-15 11:28:01.344991002 +0000
+@@ -17,6 +17,7 @@
+ import torch.nn as nn
+ 
+ from model import MiniPLE, MiniPLEConfig
++from model_soft_mixed import MixedSoftMiniPLE
+ from mtp_schedule import build_weights, validate_dynamic
+ from muon import MuonAdamW
+ from sampled_softmax import CandidateBuilder, pr360_candidate_count, schedule_transitions
+@@ -148,6 +149,7 @@
+     p = argparse.ArgumentParser(
+         description="Train MiniPLE PLE64 (146.5M with learned sinks) with Ultra-FineWeb L2 -> L3 decay curriculum"
+     )
++    p.add_argument("--mtp-objective", choices=["hard", "soft_mixed_v1"], required=True)
+     p.add_argument("--mtp-weight", type=float, default=0.0,
+                    help="Weight of the auxiliary two-ahead prediction loss")
+     p.add_argument("--mtp-final-weight", type=float, default=None,
+@@ -155,7 +157,7 @@
+     p.add_argument("--mtp-decay-start", type=float, default=0.3)
+     p.add_argument("--mtp-decay-end", type=float, default=0.7)
+     p.add_argument("--data-dir", type=Path, required=True)
+-    p.add_argument("--out-dir", type=Path, default=Path("runs/baseline_3b"))
++    p.add_argument("--out-dir", type=Path, required=True)
+     p.add_argument("--validate-data-only", action="store_true",
+                    help="Validate prepared data on CPU and exit without initializing training")
+ 
+@@ -503,6 +505,10 @@
+     dynamic_mtp = args.mtp_final_weight is not None
+     if dynamic_mtp and (args.compile or args.log_interval != 1):
+         raise ValueError("Dynamic MTP requires eager training and --log-interval 1")
++    if args.compile or args.log_interval != 1:
++        raise ValueError("A6 experimental trainer requires eager mode and --log-interval 1")
++    if args.out_dir.exists() and any(args.out_dir.iterdir()):
++        raise ValueError("A6 requires a fresh output directory (also for resume)")
+     args.out_dir.mkdir(parents=True, exist_ok=True)
+ 
+     random.seed(args.seed)
+@@ -532,6 +538,12 @@
+     if args.resume is not None:
+         # Check optimizer format before constructing the model.
+         ckpt = torch.load(args.resume, map_location="cpu", weights_only=False)
++        if ckpt.get("schedule", {}).get("mtp_objective") != args.mtp_objective:
++            raise ValueError("Resume objective mismatch or absent A6 provenance")
++        if ckpt.get("args", {}).get("mtp_objective") != args.mtp_objective:
++            raise ValueError("Resume objective argument mismatch")
++        if ckpt.get("model_config", {}).get("gradient_checkpointing") != args.grad_checkpointing:
++            raise ValueError("Resume checkpointing mismatch")
+         if ckpt.get("optimizer", {}).get("muon_version") != 1:
+             raise ValueError("Resume requires a MuonAdamW v1 checkpoint")
+         cfg = MiniPLEConfig.from_checkpoint(ckpt["model_config"])
+@@ -548,7 +560,9 @@
+     cfg.loss_backend = args.loss_backend
+     cfg.gradient_checkpointing = args.grad_checkpointing
+     cfg.ce_chunk_size = args.ce_chunk_size
+-    raw_model = MiniPLE(cfg).to(device)
++    model_class = MixedSoftMiniPLE if args.mtp_objective == "soft_mixed_v1" else MiniPLE
++    print(f"MTP objective: {args.mtp_objective}")
++    raw_model = model_class(cfg).to(device)
+     print(f"device: {device}; autocast dtype: {dtype}")
+     print(
+         f"trainable parameters: {raw_model.num_parameters():,} "
+@@ -661,6 +675,7 @@
+         auxiliary_prefix.append(auxiliary_prefix[-1] +
+                                 (auxiliary_targets_per_step if weight > 0 else 0))
+     schedule = {
++        "mtp_objective": args.mtp_objective,
+         "mtp_weight": cfg.mtp_weight,
+         "mtp_schedule": mtp_schedule,
+         "active_auxiliary_updates": sum(w > 0 for w in weights),
+@@ -975,6 +990,8 @@
+                         auxiliary_targets=auxiliary_prefix[step + 1],
+                         lr=lr, grad_norm=float(grad_norm), tokens_per_second=tok_s,
+                         candidate_min=p_min, candidate_max=p_max,
++                        mtp_objective=args.mtp_objective,
++                        extra_teacher_ce_positions_this_step=(sum(p < vocab_size for p in actual_candidate_counts) * args.micro_batch * (args.seq_len - 1) if args.mtp_objective == "soft_mixed_v1" and step_weight > 0 else 0),
+                         **memory_metrics,
+                         **{"muon_lr": optimizer.param_groups[0]["lr"],
+                            **optimizer.diagnostics()})

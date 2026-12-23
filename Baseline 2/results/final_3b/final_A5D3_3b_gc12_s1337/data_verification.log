@@ -1,0 +1,8 @@
+decay_l2.bin: OK
+decay_l3_qa.bin: OK
+decay_l3_style.bin: OK
+metadata.json: OK
+stage1_l2.bin: OK
+tokenizer.json: OK
+val_l2.bin: OK
+Prepared data and frozen validation/tokenizer verified: data/ultrafineweb_3b

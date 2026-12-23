@@ -1,0 +1,86 @@
+attention_sinks.py: OK
+model.py: OK
+mtp_schedule.py: OK
+muon.py: OK
+requirements-eval.txt: OK
+requirements.txt: OK
+sampled_softmax.py: OK
+scripts/evaluate.py: OK
+scripts/evaluate_loss.py: OK
+scripts/install.sh: OK
+tests/test_local_window.py: OK
+tests/test_mtp.py: OK
+tests/test_mtp_dynamic.py: OK
+track_a_tools/canonical_transfer.sha256: OK
+track_a_tools/check_a4_run.py: OK
+track_a_tools/check_a5d_run.py: OK
+track_a_tools/run_a4.sh: OK
+track_a_tools/run_final_3b.sh: OK
+track_a_tools/run_geometry50.sh: OK
+train.py: OK
+track_a_tools/run_geometry50_gc.sh: OK
+track_a_tools/run_final_3b_gc.sh: OK
+track_a_tools/run_resume_gc.sh: OK
+Replaying updates 3–6 from runs/track_a/diagnostic_gc_resume/reference/mix_start.pt
+device: cuda; autocast dtype: torch.bfloat16
+trainable parameters: 146,905,616 (146.906M)
+position encoding: local=RoPE; global=NoPE
+attention layout: GGLLLGLLLGLLLGLLLG
+attention windows: local=256; global/context=2048
+learned attention sinks: 144 (one logit per head)
+optimizer muon: 88,145,920 parameters; peak_lr=0.0008; decay=0.1
+optimizer adamw: 58,759,696 parameters; peak_lr=0.0006; decay=0.0
+MTP auxiliary weight: 0.4
+Dynamic MTP schedule: {'kind': 'linear', 'initial': 0.4, 'final': 0.1, 'start_fraction': 0.3, 'end_fraction': 0.7, 'start_update': 2, 'end_update': 5}
+Active auxiliary updates: 6
+Auxiliary targets per update: 163,760
+Total auxiliary targets: 982,560
+effective tokens/update: 163,840
+stable LR: 4 steps (655,360 predicted tokens; requested 655,360)
+data mix starts: step 2 after 327,680 tokens
+decay:   2 steps (327,680 predicted tokens; requested 327,680)
+total:   6 steps (983,040 predicted tokens)
+warmup:  1 steps (163,840 predicted tokens; requested 163,840) -> peak LR 6.00e-04
+uniform-prediction NLL baseline: log(V)=10.3972
+sampled softmax (PR #360 schedule): step 0: P=10,240, step 4: full
+validation loss remains full-vocabulary cross entropy
+resumed from runs/track_a/diagnostic_gc_resume/reference/mix_start.pt at optimizer step 2
+step      3/6 | stable-l3_mix_75   | tokens     0.5M | loss 12.1900 | lr 6.00e-04 | grad 1.34 | softmax P=10,240 | 24,720 tok/s | peak 6.67 GiB
+step      4/6 | stable-l3_mix_75   | tokens     0.7M | loss 11.0027 | lr 6.00e-04 | grad 1.00 | softmax P=10,240 | 28,908 tok/s | peak 6.67 GiB
+saved common stage-1 branch checkpoint: runs/track_a/diagnostic_gc_resume/resumed_repeat/stage1_end.pt
+step      5/6 | decay-l3_mix_50    | tokens     0.8M | loss 10.9503 | lr 6.00e-04 | grad 1.06 | softmax full | 22,608 tok/s | peak 6.67 GiB
+step      6/6 | decay-l3_mix_50    | tokens     1.0M | loss 10.8149 | lr 0.00e+00 | grad 1.10 | softmax full | 27,566 tok/s | peak 6.67 GiB
+  validation L2 loss: 9.8069 | ppl 18159.20
+saved runs/track_a/diagnostic_gc_resume/resumed_repeat/final_l3_mix.pt
+PASS runs/track_a/diagnostic_gc_resume/reference: updates=6, active MTP=6/6, auxiliary targets=982560, final CE=9.806941509, max composition error=7.63e-07
+PASS runs/track_a/diagnostic_gc_resume/resumed_repeat: updates=4, active MTP=6/6, auxiliary targets=982560, final CE=9.806932598, max composition error=7.63e-07
+Max absolute deltas vs reference (reported, not silently accepted):
+  loss: 2.67028809e-05
+  ntp_loss: 2.86102295e-05
+  mtp_loss: 2.76565552e-05
+  grad_norm: 0.000593662262
+  final validation: 8.91089439e-06
+
+=== reference VS resumed_repeat ===
+loss max_abs 2.6702880859375e-05 outside_original_tol []
+ntp_loss max_abs 2.86102294921875e-05 outside_original_tol []
+mtp_loss max_abs 2.765655517578125e-05 outside_original_tol []
+grad_norm max_abs 0.0005936622619628906 outside_original_tol [4, 5, 6]
+final CE: 9.806941509246826 9.806932598352432 absolute delta: 8.910894393920898e-06
+Exact checkpoint bookkeeping and RNG: OK
+model {'tensors': 240, 'unequal': 240, 'outside_original_tol': 113, 'max_abs': 0.001362387090921402, 'relative_L2': 0.000496726784175245}
+optimizer {'tensors': 500, 'unequal': 370, 'outside_original_tol': 2, 'max_abs': 7.218308746814728e-05, 'relative_L2': 2.1859439207029475e-05}
+
+=== resumed VS resumed_repeat ===
+loss max_abs 3.528594970703125e-05 outside_original_tol []
+ntp_loss max_abs 4.100799560546875e-05 outside_original_tol []
+mtp_loss max_abs 5.91278076171875e-05 outside_original_tol []
+grad_norm max_abs 0.0014004707336425781 outside_original_tol [4, 5, 6]
+final CE: 9.806933134794235 9.806932598352432 absolute delta: 5.364418029785156e-07
+Exact checkpoint bookkeeping and RNG: OK
+model {'tensors': 240, 'unequal': 240, 'outside_original_tol': 112, 'max_abs': 0.0015036487020552158, 'relative_L2': 0.0005008010345861999}
+optimizer {'tensors': 500, 'unequal': 370, 'outside_original_tol': 13, 'max_abs': 0.00015789363533258438, 'relative_L2': 2.9914096727646985e-05}
+
+Additional diagnostic ordinary exposures: 655360; auxiliary targets: 655040
+Total diagnostic resume ordinary exposures including all replays: 2293760
+REPLAY COMPARISON COMPLETE — original audit not overridden

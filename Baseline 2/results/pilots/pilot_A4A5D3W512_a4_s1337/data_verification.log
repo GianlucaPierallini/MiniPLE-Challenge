@@ -1,0 +1,7 @@
+stage1_l2.bin: OK
+decay_l2.bin: OK
+decay_l3_qa.bin: OK
+decay_l3_style.bin: OK
+val_l2.bin: OK
+tokenizer.json: OK
+Prepared data and frozen validation/tokenizer verified: data/track_a_10m

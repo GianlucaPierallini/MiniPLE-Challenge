@@ -1,0 +1,139 @@
+attention_sinks.py: OK
+model.py: OK
+mtp_schedule.py: OK
+muon.py: OK
+requirements-eval.txt: OK
+requirements.txt: OK
+sampled_softmax.py: OK
+scripts/evaluate.py: OK
+scripts/evaluate_loss.py: OK
+scripts/install.sh: OK
+tests/test_local_window.py: OK
+tests/test_mtp.py: OK
+tests/test_mtp_dynamic.py: OK
+track_a_tools/canonical_transfer.sha256: OK
+track_a_tools/check_a4_run.py: OK
+track_a_tools/check_a5d_run.py: OK
+track_a_tools/run_a4.sh: OK
+track_a_tools/run_final_3b.sh: OK
+track_a_tools/run_geometry50.sh: OK
+train.py: OK
+track_a_tools/run_geometry50_gc.sh: OK
+track_a_tools/run_final_3b_gc.sh: OK
+track_a_tools/run_resume_gc.sh: OK
+stage1_l2.bin: OK
+decay_l2.bin: OK
+decay_l3_qa.bin: OK
+decay_l3_style.bin: OK
+val_l2.bin: OK
+tokenizer.json: OK
+Mon Dec 14 22:44:21 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 620.73.04              KMD Version: 620.73.04     CUDA UMD Version: 13.5     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA GeForce RTX 3090        On  |   00000000:23:00.0 Off |                  N/A |
+|  0%   40C    P8             15W /  350W |       4MiB /  24576MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+
+=== INDEPENDENT CONFIGURATION: 18/18 checkpointed ===
+GPU: NVIDIA GeForce RTX 3090 VRAM GiB: 23.5791015625
+CUDA: 12.8 PyTorch: 2.8.0+cu128
+Free VRAM GiB at start: 23.3221435546875
+Checkpointed layers: 18 bypass indices (zero-based): []
+Parameters: 146905616
+optimizer muon: 88,145,920 parameters; peak_lr=0.0008; decay=0.1
+optimizer adamw: 58,759,696 parameters; peak_lr=0.0006; decay=0.0
+sampled_10240 rep=1 warmup=True sec=6.7478 tok/s=24280.5 alloc=5.894 reserved=6.973 loss=13.5380602 grad=1.3128974
+sampled_10240 rep=2 warmup=False sec=5.6660 tok/s=28916.5 alloc=6.666 reserved=7.447 loss=13.3542376 grad=1.1130637
+sampled_10240 rep=3 warmup=False sec=5.7883 tok/s=28305.5 alloc=6.666 reserved=7.449 loss=13.2178242 grad=1.0562462
+sampled_14336 rep=1 warmup=True sec=5.7227 tok/s=28629.8 alloc=6.666 reserved=7.449 loss=11.3316624 grad=1.2463231
+sampled_14336 rep=2 warmup=False sec=5.7217 tok/s=28635.1 alloc=6.666 reserved=7.449 loss=11.1760707 grad=0.9714742
+sampled_14336 rep=3 warmup=False sec=5.7134 tok/s=28676.4 alloc=6.666 reserved=7.449 loss=11.0018337 grad=1.0716377
+stress_24576 rep=1 warmup=True sec=6.1612 tok/s=26592.4 alloc=6.666 reserved=7.449 loss=11.4281926 grad=0.9968978
+stress_24576 rep=2 warmup=False sec=5.8348 tok/s=28079.6 alloc=6.666 reserved=7.449 loss=11.2461894 grad=0.9642555
+stress_24576 rep=3 warmup=False sec=5.8313 tok/s=28096.7 alloc=6.666 reserved=7.449 loss=11.1719964 grad=0.9456907
+full rep=1 warmup=True sec=5.9626 tok/s=27478.0 alloc=6.667 reserved=7.449 loss=10.2127602 grad=0.9987515
+full rep=2 warmup=False sec=5.9930 tok/s=27338.4 alloc=6.667 reserved=7.449 loss=10.1119301 grad=1.0069891
+full rep=3 warmup=False sec=5.9765 tok/s=27414.2 alloc=6.667 reserved=7.449 loss=9.9178290 grad=1.0082161
+Validation CE (diagnostic only): 8.739920973777771 peak allocated GiB: 3.151447296142578
+RESULT_JSON {"checkpointed": 18, "bypass": [], "modes": {"sampled_10240": {"seconds": [5.665975292213261, 5.788278319872916], "tokens_per_second": 28607.713003162607, "peak_allocated_GiB": 6.665579319000244, "peak_reserved_GiB": 7.44921875, "actual_candidates": [10240]}, "sampled_14336": {"seconds": [5.7216564691625535, 5.713402244029567], "tokens_per_second": 28655.733933571333, "peak_allocated_GiB": 6.665609836578369, "peak_reserved_GiB": 7.44921875, "actual_candidates": [14336]}, "stress_24576": {"seconds": [5.834840655094013, 5.831299850950018], "tokens_per_second": 28088.123902693827, "peak_allocated_GiB": 6.665686130523682, "peak_reserved_GiB": 7.44921875, "actual_candidates": [24576]}, "full": {"seconds": [5.993028298951685, 5.976463828934357], "tokens_per_second": 27376.265968426873, "peak_allocated_GiB": 6.666808605194092, "peak_reserved_GiB": 7.44921875, "actual_candidates": [32768]}}, "validation_ce": 8.739920973777771, "validation_reserved_GiB": 7.44921875, "completed_updates": 12, "ordinary": 1966080, "auxiliary": 1965120}
+
+=== INDEPENDENT CONFIGURATION: 15/18 checkpointed ===
+GPU: NVIDIA GeForce RTX 3090 VRAM GiB: 23.5791015625
+CUDA: 12.8 PyTorch: 2.8.0+cu128
+Free VRAM GiB at start: 23.3221435546875
+Checkpointed layers: 15 bypass indices (zero-based): [0, 6, 12]
+Parameters: 146905616
+optimizer muon: 88,145,920 parameters; peak_lr=0.0008; decay=0.1
+optimizer adamw: 58,759,696 parameters; peak_lr=0.0006; decay=0.0
+sampled_10240 rep=1 warmup=True sec=6.3909 tok/s=25636.3 alloc=11.937 reserved=12.844 loss=13.5380602 grad=1.3128974
+sampled_10240 rep=2 warmup=False sec=5.5917 tok/s=29300.4 alloc=12.715 reserved=13.318 loss=13.3542376 grad=1.1130637
+sampled_10240 rep=3 warmup=False sec=5.5388 tok/s=29580.2 alloc=12.715 reserved=13.318 loss=13.2177877 grad=1.0569795
+sampled_14336 rep=1 warmup=True sec=5.5648 tok/s=29442.2 alloc=12.715 reserved=13.318 loss=11.3317444 grad=1.2465625
+sampled_14336 rep=2 warmup=False sec=5.5668 tok/s=29431.4 alloc=12.715 reserved=13.318 loss=11.1760602 grad=0.9696791
+sampled_14336 rep=3 warmup=False sec=5.5637 tok/s=29447.9 alloc=12.715 reserved=13.318 loss=11.0018506 grad=1.0698566
+stress_24576 rep=1 warmup=True sec=5.7286 tok/s=28600.5 alloc=12.715 reserved=13.318 loss=11.4281964 grad=0.9953831
+stress_24576 rep=2 warmup=False sec=5.6749 tok/s=28871.2 alloc=12.715 reserved=13.318 loss=11.2461941 grad=0.9630925
+stress_24576 rep=3 warmup=False sec=5.6650 tok/s=28921.2 alloc=12.715 reserved=13.318 loss=11.1720026 grad=0.9447596
+full rep=1 warmup=True sec=5.7982 tok/s=28256.9 alloc=12.715 reserved=13.318 loss=10.2126367 grad=0.9971259
+full rep=2 warmup=False sec=5.7930 tok/s=28282.5 alloc=12.715 reserved=13.318 loss=10.1119020 grad=1.0080713
+full rep=3 warmup=False sec=5.7981 tok/s=28257.3 alloc=12.715 reserved=13.318 loss=9.9177251 grad=1.0046542
+Validation CE (diagnostic only): 8.739771008491516 peak allocated GiB: 3.151996612548828
+RESULT_JSON {"checkpointed": 15, "bypass": [0, 6, 12], "modes": {"sampled_10240": {"seconds": [5.59174072695896, 5.538836009101942], "tokens_per_second": 29439.624537907417, "peak_allocated_GiB": 12.715012550354004, "peak_reserved_GiB": 13.318359375, "actual_candidates": [10240]}, "sampled_14336": {"seconds": [5.566838706843555, 5.56372789805755], "tokens_per_second": 29439.65133416597, "peak_allocated_GiB": 12.715043067932129, "peak_reserved_GiB": 13.318359375, "actual_candidates": [14336]}, "stress_24576": {"seconds": [5.674857802921906, 5.665049439994618], "tokens_per_second": 28896.17992287242, "peak_allocated_GiB": 12.715119361877441, "peak_reserved_GiB": 13.318359375, "actual_candidates": [24576]}, "full": {"seconds": [5.7929851149674505, 5.798138692043722], "tokens_per_second": 28269.90768589624, "peak_allocated_GiB": 12.715458869934082, "peak_reserved_GiB": 13.318359375, "actual_candidates": [32768]}}, "validation_ce": 8.739771008491516, "validation_reserved_GiB": 13.318359375, "completed_updates": 12, "ordinary": 1966080, "auxiliary": 1965120}
+
+=== INDEPENDENT CONFIGURATION: 12/18 checkpointed ===
+GPU: NVIDIA GeForce RTX 3090 VRAM GiB: 23.5791015625
+CUDA: 12.8 PyTorch: 2.8.0+cu128
+Free VRAM GiB at start: 23.3221435546875
+Checkpointed layers: 12 bypass indices (zero-based): [0, 3, 6, 9, 12, 15]
+Parameters: 146905616
+optimizer muon: 88,145,920 parameters; peak_lr=0.0008; decay=0.1
+optimizer adamw: 58,759,696 parameters; peak_lr=0.0006; decay=0.0
+sampled_10240 rep=1 warmup=True sec=6.2264 tok/s=26313.6 alloc=17.985 reserved=18.639 loss=13.5380602 grad=1.3128974
+sampled_10240 rep=2 warmup=False sec=5.3209 tok/s=30792.0 alloc=18.760 reserved=19.582 loss=13.3542376 grad=1.1130637
+sampled_10240 rep=3 warmup=False sec=5.3250 tok/s=30768.3 alloc=18.760 reserved=19.582 loss=13.2178321 grad=1.0563445
+sampled_14336 rep=1 warmup=True sec=5.3641 tok/s=30543.8 alloc=18.759 reserved=19.582 loss=11.3316135 grad=1.2454697
+sampled_14336 rep=2 warmup=False sec=5.3647 tok/s=30540.5 alloc=18.759 reserved=19.582 loss=11.1760230 grad=0.9703025
+sampled_14336 rep=3 warmup=False sec=5.3653 tok/s=30537.0 alloc=18.759 reserved=19.582 loss=11.0018296 grad=1.0700487
+stress_24576 rep=1 warmup=True sec=5.4654 tok/s=29977.8 alloc=18.759 reserved=19.582 loss=11.4280431 grad=0.9947478
+stress_24576 rep=2 warmup=False sec=5.4592 tok/s=30011.9 alloc=18.759 reserved=19.582 loss=11.2460628 grad=0.9629645
+stress_24576 rep=3 warmup=False sec=5.5534 tok/s=29502.8 alloc=18.759 reserved=19.582 loss=11.1719787 grad=0.9450504
+full rep=1 warmup=True sec=5.5911 tok/s=29303.7 alloc=18.759 reserved=19.582 loss=10.2124791 grad=0.9945034
+full rep=2 warmup=False sec=5.5873 tok/s=29323.7 alloc=18.759 reserved=19.582 loss=10.1118090 grad=1.0084485
+full rep=3 warmup=False sec=5.5866 tok/s=29327.5 alloc=18.759 reserved=19.582 loss=9.9175243 grad=1.0063933
+Validation CE (diagnostic only): 8.739640295505524 peak allocated GiB: 3.151447296142578
+RESULT_JSON {"checkpointed": 12, "bypass": [0, 3, 6, 9, 12, 15], "modes": {"sampled_10240": {"seconds": [5.320869785035029, 5.324958264827728], "tokens_per_second": 30780.132692846222, "peak_allocated_GiB": 18.759685039520264, "peak_reserved_GiB": 19.58203125, "actual_candidates": [10240]}, "sampled_14336": {"seconds": [5.3646735129877925, 5.365297180134803], "tokens_per_second": 30538.760018238205, "peak_allocated_GiB": 18.75869131088257, "peak_reserved_GiB": 19.58203125, "actual_candidates": [14336]}, "stress_24576": {"seconds": [5.459163883002475, 5.553375884890556], "tokens_per_second": 29755.17064241151, "peak_allocated_GiB": 18.75876760482788, "peak_reserved_GiB": 19.58203125, "actual_candidates": [24576]}, "full": {"seconds": [5.587280272971839, 5.586568751838058], "tokens_per_second": 29325.615485982897, "peak_allocated_GiB": 18.75925588607788, "peak_reserved_GiB": 19.58203125, "actual_candidates": [32768]}}, "validation_ce": 8.739640295505524, "validation_reserved_GiB": 19.58203125, "completed_updates": 12, "ordinary": 1966080, "auxiliary": 1965120}
+
+=== INDEPENDENT CONFIGURATION: 9/18 checkpointed ===
+GPU: NVIDIA GeForce RTX 3090 VRAM GiB: 23.5791015625
+CUDA: 12.8 PyTorch: 2.8.0+cu128
+Free VRAM GiB at start: 23.3221435546875
+Checkpointed layers: 9 bypass indices (zero-based): [0, 2, 4, 6, 8, 10, 12, 14, 16]
+Parameters: 146905616
+optimizer muon: 88,145,920 parameters; peak_lr=0.0008; decay=0.1
+optimizer adamw: 58,759,696 parameters; peak_lr=0.0006; decay=0.0
+OOM: CUDA out of memory. Tried to allocate 480.00 MiB. GPU 0 has a total capacity of 23.58 GiB of which 93.88 MiB is free. Including non-PyTorch memory, this process has 23.48 GiB memory in use. Of the allocated memory 22.54 GiB is allocated by PyTorch, and 634.12 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+OOM_JSON {"checkpointed": 9, "completed_updates": 0, "completed_backward_positions": 0, "auxiliary": 0, "note": "Failed microbatch may have additional partial compute. No scored checkpoint."}
+Stopping less-checkpointed configurations after OOM.
+
+=== BENCHMARK SUMMARY ===
+{"status": "PASS", "checkpointed": 18, "bypass": [], "modes": {"sampled_10240": {"seconds": [5.665975292213261, 5.788278319872916], "tokens_per_second": 28607.713003162607, "peak_allocated_GiB": 6.665579319000244, "peak_reserved_GiB": 7.44921875, "actual_candidates": [10240]}, "sampled_14336": {"seconds": [5.7216564691625535, 5.713402244029567], "tokens_per_second": 28655.733933571333, "peak_allocated_GiB": 6.665609836578369, "peak_reserved_GiB": 7.44921875, "actual_candidates": [14336]}, "stress_24576": {"seconds": [5.834840655094013, 5.831299850950018], "tokens_per_second": 28088.123902693827, "peak_allocated_GiB": 6.665686130523682, "peak_reserved_GiB": 7.44921875, "actual_candidates": [24576]}, "full": {"seconds": [5.993028298951685, 5.976463828934357], "tokens_per_second": 27376.265968426873, "peak_allocated_GiB": 6.666808605194092, "peak_reserved_GiB": 7.44921875, "actual_candidates": [32768]}}, "validation_ce": 8.739920973777771, "validation_reserved_GiB": 7.44921875, "completed_updates": 12, "ordinary": 1966080, "auxiliary": 1965120}
+{"status": "PASS", "checkpointed": 15, "bypass": [0, 6, 12], "modes": {"sampled_10240": {"seconds": [5.59174072695896, 5.538836009101942], "tokens_per_second": 29439.624537907417, "peak_allocated_GiB": 12.715012550354004, "peak_reserved_GiB": 13.318359375, "actual_candidates": [10240]}, "sampled_14336": {"seconds": [5.566838706843555, 5.56372789805755], "tokens_per_second": 29439.65133416597, "peak_allocated_GiB": 12.715043067932129, "peak_reserved_GiB": 13.318359375, "actual_candidates": [14336]}, "stress_24576": {"seconds": [5.674857802921906, 5.665049439994618], "tokens_per_second": 28896.17992287242, "peak_allocated_GiB": 12.715119361877441, "peak_reserved_GiB": 13.318359375, "actual_candidates": [24576]}, "full": {"seconds": [5.7929851149674505, 5.798138692043722], "tokens_per_second": 28269.90768589624, "peak_allocated_GiB": 12.715458869934082, "peak_reserved_GiB": 13.318359375, "actual_candidates": [32768]}}, "validation_ce": 8.739771008491516, "validation_reserved_GiB": 13.318359375, "completed_updates": 12, "ordinary": 1966080, "auxiliary": 1965120}
+{"status": "PASS", "checkpointed": 12, "bypass": [0, 3, 6, 9, 12, 15], "modes": {"sampled_10240": {"seconds": [5.320869785035029, 5.324958264827728], "tokens_per_second": 30780.132692846222, "peak_allocated_GiB": 18.759685039520264, "peak_reserved_GiB": 19.58203125, "actual_candidates": [10240]}, "sampled_14336": {"seconds": [5.3646735129877925, 5.365297180134803], "tokens_per_second": 30538.760018238205, "peak_allocated_GiB": 18.75869131088257, "peak_reserved_GiB": 19.58203125, "actual_candidates": [14336]}, "stress_24576": {"seconds": [5.459163883002475, 5.553375884890556], "tokens_per_second": 29755.17064241151, "peak_allocated_GiB": 18.75876760482788, "peak_reserved_GiB": 19.58203125, "actual_candidates": [24576]}, "full": {"seconds": [5.587280272971839, 5.586568751838058], "tokens_per_second": 29325.615485982897, "peak_allocated_GiB": 18.75925588607788, "peak_reserved_GiB": 19.58203125, "actual_candidates": [32768]}}, "validation_ce": 8.739640295505524, "validation_reserved_GiB": 19.58203125, "completed_updates": 12, "ordinary": 1966080, "auxiliary": 1965120}
+{"status": "OOM", "checkpointed": 9, "completed_updates": 0, "completed_backward_positions": 0, "auxiliary": 0, "note": "Failed microbatch may have additional partial compute. No scored checkpoint."}
+Diagnostic ordinary positions with completed backward passes (including OOM workers): 5898240
+Diagnostic auxiliary positions with completed backward passes: 5895360
+No training source changed; no checkpoint written. Benchmark is not a scored run.

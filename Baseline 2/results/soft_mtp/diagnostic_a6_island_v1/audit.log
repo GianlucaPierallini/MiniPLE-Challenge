@@ -1,0 +1,3 @@
+hard_fp32_island_v1 updates 6 ordinary 3072 auxiliary 3048 extra_teacher_ce 0 diagnostic CE 10.393901705741882
+soft_mixed_fp32_island_v1 updates 6 ordinary 3072 auxiliary 3048 extra_teacher_ce 2032 diagnostic CE 10.391151309013367
+A6 SMOKE FUNCTIONAL PASS (not a quality result or resume audit)

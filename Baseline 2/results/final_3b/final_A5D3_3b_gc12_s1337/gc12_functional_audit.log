@@ -1,0 +1,26 @@
+PASS runs/track_a/diagnostic_gc12/reference: updates=6, active MTP=6/6, auxiliary targets=982560, final CE=9.806995153, max composition error=7.63e-07
+PASS runs/track_a/diagnostic_gc12/resumed: updates=4, active MTP=6/6, auxiliary targets=982560, final CE=9.806932390, max composition error=7.63e-07
+=== GC18 FRESH VS GC12 FRESH ===
+
+=== reference VS reference ===
+loss max_abs 4.76837158203125e-05 outside_original_tol []
+ntp_loss max_abs 4.9591064453125e-05 outside_original_tol []
+mtp_loss max_abs 4.57763671875e-05 outside_original_tol []
+grad_norm max_abs 0.0025207996368408203 outside_original_tol [3, 4, 5, 6]
+final CE: 9.806941509246826 9.806995153427124 absolute delta: 5.364418029785156e-05
+Exact checkpoint bookkeeping and RNG: OK
+model {'tensors': 240, 'unequal': 240, 'outside_original_tol': 113, 'max_abs': 0.0019333967939019203, 'relative_L2': 0.0007077382731078216}
+optimizer {'tensors': 500, 'unequal': 370, 'outside_original_tol': 9, 'max_abs': 8.641870226711035e-05, 'relative_L2': 2.7924776215659283e-05}
+=== GC12 FRESH VS GC12 RESUMED ===
+
+=== reference VS resumed ===
+loss max_abs 3.62396240234375e-05 outside_original_tol []
+ntp_loss max_abs 3.910064697265625e-05 outside_original_tol []
+mtp_loss max_abs 1.621246337890625e-05 outside_original_tol []
+grad_norm max_abs 0.0007082819938659668 outside_original_tol [4, 5, 6]
+final CE: 9.806995153427124 9.806932389736176 absolute delta: 6.276369094848633e-05
+Exact checkpoint bookkeeping and RNG: OK
+model {'tensors': 240, 'unequal': 240, 'outside_original_tol': 113, 'max_abs': 0.0014236837159842253, 'relative_L2': 0.0004951110441887231}
+optimizer {'tensors': 500, 'unequal': 370, 'outside_original_tol': 4, 'max_abs': 8.66212067194283e-05, 'relative_L2': 2.199398417394824e-05}
+Diagnostic ordinary exposures: 1638400; auxiliary targets: 1637600
+GC12 FUNCTIONAL AUDIT COMPLETE — numerical differences reported; manual review required

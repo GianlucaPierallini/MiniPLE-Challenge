@@ -1,0 +1,6 @@
+hard_fp32_island_v1 PASS ordinary 9994240 auxiliary 9989360 extra_teacher_ce 0 CE 5.232565429061651 PPL 187.27262241433607 peak GiB 4.244100570678711 elapsed 1163
+soft_mixed_fp32_island_v1 PASS ordinary 9994240 auxiliary 9989360 extra_teacher_ce 6992552 CE 5.249788578599691 PPL 190.52598293006238 peak GiB 4.248983383178711 elapsed 1485
+historical A0 5.281287562102079 196.62287660375083
+historical A5D3 5.2327460795640945 187.30645636363704
+Hard minus Soft CE: -0.01722314953804016 relative PPL reduction: -0.017372323160661143
+A6 PILOT10 PAIR AUDIT PASS — single seed, not proof of quality generalization

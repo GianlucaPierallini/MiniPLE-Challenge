@@ -1,0 +1,5786 @@
+{
+  "A0": {
+    "start": {
+      "time_unix": 1797283614.3781147,
+      "event": "start",
+      "step": 0,
+      "total_steps": 304,
+      "resume": null,
+      "args": {
+        "mtp_weight": 0.0,
+        "mtp_final_weight": null,
+        "mtp_decay_start": 0.3,
+        "mtp_decay_end": 0.7,
+        "data_dir": "data/track_a_50m",
+        "out_dir": "runs/track_a/geometry50_A0_gc_s1337",
+        "validate_data_only": false,
+        "stage1_tokens": 34734080,
+        "decay_tokens": 15073280,
+        "mix_start_tokens": 24903680,
+        "micro_batch": 20,
+        "grad_accum": 4,
+        "seq_len": 2048,
+        "local_window": 256,
+        "lr": 0.0006,
+        "muon_lr": 0.0008,
+        "muon_momentum": 0.95,
+        "muon_ns_steps": 5,
+        "warmup_tokens": 163840,
+        "cooldown_shape": "linear",
+        "weight_decay": 0.1,
+        "beta1": 0.9,
+        "beta2": 0.95,
+        "grad_clip": 1.0,
+        "eval_interval": 250,
+        "eval_sequences": 128,
+        "save_interval": 0,
+        "log_interval": 1,
+        "attn": "flash",
+        "loss_backend": "liger",
+        "sampled_softmax": "pr360",
+        "full_softmax_at_decay": true,
+        "compile": false,
+        "compile_mode": "max-autotune-no-cudagraphs",
+        "grad_checkpointing": true,
+        "ce_chunk_size": 2048,
+        "device": "cuda",
+        "dtype": "bf16",
+        "seed": 1337,
+        "resume": null
+      },
+      "model_config": {
+        "architecture_version": 2,
+        "vocab_size": 32768,
+        "max_seq_len": 2048,
+        "n_layers": 18,
+        "d_model": 640,
+        "d_ff": 3072,
+        "n_heads": 8,
+        "n_kv_heads": 2,
+        "head_dim": 64,
+        "local_window": 256,
+        "attention_pattern": "GGLLLGLLLGLLLGLLLG",
+        "global_nope": true,
+        "ple_dim": 64,
+        "dropout": 0.0,
+        "rope_base": 10000.0,
+        "rms_eps": 1e-06,
+        "attn_backend": "flash",
+        "loss_backend": "liger",
+        "ce_chunk_size": 2048,
+        "gradient_checkpointing": true,
+        "mtp_weight": 0.0
+      },
+      "schedule": {
+        "mtp_weight": 0.0,
+        "mtp_schedule": null,
+        "active_auxiliary_updates": 0,
+        "auxiliary_targets_per_step": 0,
+        "total_auxiliary_targets": 0,
+        "data_fingerprint": "3bf30f017438fd8736b5752fb790be42bb4322d5a05b12ef9d3c9c539fb3bd4f",
+        "micro_batch": 20,
+        "grad_accum": 4,
+        "seq_len": 2048,
+        "tokens_per_step": 163840,
+        "stage1_steps": 212,
+        "decay_steps": 92,
+        "mix_start_steps": 152,
+        "mix_start_scheduled_tokens": 24903680,
+        "total_steps": 304,
+        "stage1_scheduled_tokens": 34734080,
+        "decay_scheduled_tokens": 15073280,
+        "total_scheduled_tokens": 49807360,
+        "warmup_tokens_requested": 163840,
+        "warmup_steps": 1,
+        "warmup_scheduled_tokens": 163840,
+        "lr": 0.0006,
+        "muon_lr": 0.0008,
+        "cooldown_shape": "linear",
+        "sampled_softmax": "pr360",
+        "full_softmax_at_decay": true,
+        "data_mix_patterns": {
+          "stable": [
+            "l2",
+            "l2",
+            "l2",
+            "qa",
+            "l2",
+            "l2",
+            "l2",
+            "style"
+          ],
+          "cooldown": [
+            "l2",
+            "l2",
+            "qa",
+            "style"
+          ]
+        },
+        "decay_data": "l3_mix",
+        "decay_required_tokens": {
+          "stage1_l2.bin": 24903680,
+          "decay_l2.bin": 14909440,
+          "decay_l3_qa.bin": 4997120,
+          "decay_l3_style.bin": 4997120
+        },
+        "dtype": "torch.bfloat16"
+      }
+    },
+    "validation": [
+      {
+        "time_unix": 1797284957.5157847,
+        "event": "validation",
+        "step": 250,
+        "tokens": 40960000,
+        "loss": 5.188924595713615,
+        "perplexity": 179.2756554207338,
+        "sequences": 128,
+        "full_vocabulary": true
+      },
+      {
+        "time_unix": 1797285260.630013,
+        "event": "validation",
+        "step": 304,
+        "tokens": 49807360,
+        "loss": 5.06626370549202,
+        "perplexity": 158.58071482439394,
+        "sequences": 128,
+        "full_vocabulary": true
+      }
+    ],
+    "geometry": [
+      {
+        "step": 1,
+        "tokens": 163840,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 2,
+        "tokens": 327680,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 3,
+        "tokens": 491520,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 4,
+        "tokens": 655360,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 5,
+        "tokens": 819200,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 6,
+        "tokens": 983040,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 7,
+        "tokens": 1146880,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 8,
+        "tokens": 1310720,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 9,
+        "tokens": 1474560,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 10,
+        "tokens": 1638400,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 11,
+        "tokens": 1802240,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 12,
+        "tokens": 1966080,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 13,
+        "tokens": 2129920,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 14,
+        "tokens": 2293760,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 15,
+        "tokens": 2457600,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 16,
+        "tokens": 2621440,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 17,
+        "tokens": 2785280,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 18,
+        "tokens": 2949120,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 19,
+        "tokens": 3112960,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 20,
+        "tokens": 3276800,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 21,
+        "tokens": 3440640,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 22,
+        "tokens": 3604480,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 23,
+        "tokens": 3768320,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 24,
+        "tokens": 3932160,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 25,
+        "tokens": 4096000,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 26,
+        "tokens": 4259840,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 27,
+        "tokens": 4423680,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 28,
+        "tokens": 4587520,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 29,
+        "tokens": 4751360,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 30,
+        "tokens": 4915200,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 31,
+        "tokens": 5079040,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 32,
+        "tokens": 5242880,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 33,
+        "tokens": 5406720,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 34,
+        "tokens": 5570560,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 35,
+        "tokens": 5734400,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 36,
+        "tokens": 5898240,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 37,
+        "tokens": 6062080,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 38,
+        "tokens": 6225920,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 39,
+        "tokens": 6389760,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 40,
+        "tokens": 6553600,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 41,
+        "tokens": 6717440,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 42,
+        "tokens": 6881280,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 43,
+        "tokens": 7045120,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 44,
+        "tokens": 7208960,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 45,
+        "tokens": 7372800,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 46,
+        "tokens": 7536640,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 47,
+        "tokens": 7700480,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 48,
+        "tokens": 7864320,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 49,
+        "tokens": 8028160,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 50,
+        "tokens": 8192000,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 51,
+        "tokens": 8355840,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 52,
+        "tokens": 8519680,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 53,
+        "tokens": 8683520,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 54,
+        "tokens": 8847360,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 55,
+        "tokens": 9011200,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 56,
+        "tokens": 9175040,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 57,
+        "tokens": 9338880,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 58,
+        "tokens": 9502720,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 59,
+        "tokens": 9666560,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 60,
+        "tokens": 9830400,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 61,
+        "tokens": 9994240,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 62,
+        "tokens": 10158080,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 63,
+        "tokens": 10321920,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 64,
+        "tokens": 10485760,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 65,
+        "tokens": 10649600,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 66,
+        "tokens": 10813440,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 67,
+        "tokens": 10977280,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 68,
+        "tokens": 11141120,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 69,
+        "tokens": 11304960,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 70,
+        "tokens": 11468800,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 71,
+        "tokens": 11632640,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 72,
+        "tokens": 11796480,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 73,
+        "tokens": 11960320,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 74,
+        "tokens": 12124160,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 75,
+        "tokens": 12288000,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 76,
+        "tokens": 12451840,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 77,
+        "tokens": 12615680,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 78,
+        "tokens": 12779520,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 79,
+        "tokens": 12943360,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 80,
+        "tokens": 13107200,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 81,
+        "tokens": 13271040,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 82,
+        "tokens": 13434880,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 83,
+        "tokens": 13598720,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 84,
+        "tokens": 13762560,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 85,
+        "tokens": 13926400,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 86,
+        "tokens": 14090240,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 87,
+        "tokens": 14254080,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 88,
+        "tokens": 14417920,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 89,
+        "tokens": 14581760,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 90,
+        "tokens": 14745600,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 91,
+        "tokens": 14909440,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 92,
+        "tokens": 15073280,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 93,
+        "tokens": 15237120,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 94,
+        "tokens": 15400960,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 95,
+        "tokens": 15564800,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 96,
+        "tokens": 15728640,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 97,
+        "tokens": 15892480,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 98,
+        "tokens": 16056320,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 99,
+        "tokens": 16220160,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 100,
+        "tokens": 16384000,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 101,
+        "tokens": 16547840,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 102,
+        "tokens": 16711680,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 103,
+        "tokens": 16875520,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 104,
+        "tokens": 17039360,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 105,
+        "tokens": 17203200,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 106,
+        "tokens": 17367040,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 107,
+        "tokens": 17530880,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 108,
+        "tokens": 17694720,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 109,
+        "tokens": 17858560,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 110,
+        "tokens": 18022400,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 111,
+        "tokens": 18186240,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 112,
+        "tokens": 18350080,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 113,
+        "tokens": 18513920,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 114,
+        "tokens": 18677760,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 115,
+        "tokens": 18841600,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 116,
+        "tokens": 19005440,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 117,
+        "tokens": 19169280,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 118,
+        "tokens": 19333120,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 119,
+        "tokens": 19496960,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 120,
+        "tokens": 19660800,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 121,
+        "tokens": 19824640,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 122,
+        "tokens": 19988480,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 123,
+        "tokens": 20152320,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 124,
+        "tokens": 20316160,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 125,
+        "tokens": 20480000,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 126,
+        "tokens": 20643840,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 127,
+        "tokens": 20807680,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 128,
+        "tokens": 20971520,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 129,
+        "tokens": 21135360,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 130,
+        "tokens": 21299200,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 131,
+        "tokens": 21463040,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 132,
+        "tokens": 21626880,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 133,
+        "tokens": 21790720,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 134,
+        "tokens": 21954560,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 135,
+        "tokens": 22118400,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 136,
+        "tokens": 22282240,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 137,
+        "tokens": 22446080,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 138,
+        "tokens": 22609920,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 139,
+        "tokens": 22773760,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 140,
+        "tokens": 22937600,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 141,
+        "tokens": 23101440,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 142,
+        "tokens": 23265280,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 143,
+        "tokens": 23429120,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 144,
+        "tokens": 23592960,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 145,
+        "tokens": 23756800,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 146,
+        "tokens": 23920640,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 147,
+        "tokens": 24084480,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 148,
+        "tokens": 24248320,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 149,
+        "tokens": 24412160,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 150,
+        "tokens": 24576000,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 151,
+        "tokens": 24739840,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 152,
+        "tokens": 24903680,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 153,
+        "tokens": 25067520,
+        "stage": "stable-l3_mix_75",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 154,
+        "tokens": 25231360,
+        "stage": "stable-l3_mix_75",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 155,
+        "tokens": 25395200,
+        "stage": "stable-l3_mix_75",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 156,
+        "tokens": 25559040,
+        "stage": "stable-l3_mix_75",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 157,
+        "tokens": 25722880,
+        "stage": "stable-l3_mix_75",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 158,
+        "tokens": 25886720,
+        "stage": "stable-l3_mix_75",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 159,
+        "tokens": 26050560,
+        "stage": "stable-l3_mix_75",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 160,
+        "tokens": 26214400,
+        "stage": "stable-l3_mix_75",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 161,
+        "tokens": 26378240,
+        "stage": "stable-l3_mix_75",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 162,
+        "tokens": 26542080,
+        "stage": "stable-l3_mix_75",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 163,
+        "tokens": 26705920,
+        "stage": "stable-l3_mix_75",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 164,
+        "tokens": 26869760,
+        "stage": "stable-l3_mix_75",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 165,
+        "tokens": 27033600,
+        "stage": "stable-l3_mix_75",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 166,
+        "tokens": 27197440,
+        "stage": "stable-l3_mix_75",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 167,
+        "tokens": 27361280,
+        "stage": "stable-l3_mix_75",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 168,
+        "tokens": 27525120,
+        "stage": "stable-l3_mix_75",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 169,
+        "tokens": 27688960,
+        "stage": "stable-l3_mix_75",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 170,
+        "tokens": 27852800,
+        "stage": "stable-l3_mix_75",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 171,
+        "tokens": 28016640,
+        "stage": "stable-l3_mix_75",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 172,
+        "tokens": 28180480,
+        "stage": "stable-l3_mix_75",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 173,
+        "tokens": 28344320,
+        "stage": "stable-l3_mix_75",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 174,
+        "tokens": 28508160,
+        "stage": "stable-l3_mix_75",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 175,
+        "tokens": 28672000,
+        "stage": "stable-l3_mix_75",
+        "candidate_min": 14336,
+        "candidate_max": 14336,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 176,
+        "tokens": 28835840,
+        "stage": "stable-l3_mix_75",
+        "candidate_min": 14336,
+        "candidate_max": 14336,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 177,
+        "tokens": 28999680,
+        "stage": "stable-l3_mix_75",
+        "candidate_min": 14336,
+        "candidate_max": 14336,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 178,
+        "tokens": 29163520,
+        "stage": "stable-l3_mix_75",
+        "candidate_min": 14336,
+        "candidate_max": 14336,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 179,
+        "tokens": 29327360,
+        "stage": "stable-l3_mix_75",
+        "candidate_min": 14336,
+        "candidate_max": 14336,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 180,
+        "tokens": 29491200,
+        "stage": "stable-l3_mix_75",
+        "candidate_min": 14336,
+        "candidate_max": 14336,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 181,
+        "tokens": 29655040,
+        "stage": "stable-l3_mix_75",
+        "candidate_min": 14336,
+        "candidate_max": 14336,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 182,
+        "tokens": 29818880,
+        "stage": "stable-l3_mix_75",
+        "candidate_min": 14336,
+        "candidate_max": 14336,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 183,
+        "tokens": 29982720,
+        "stage": "stable-l3_mix_75",
+        "candidate_min": 14336,
+        "candidate_max": 14336,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 184,
+        "tokens": 30146560,
+        "stage": "stable-l3_mix_75",
+        "candidate_min": 14336,
+        "candidate_max": 14336,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 185,
+        "tokens": 30310400,
+        "stage": "stable-l3_mix_75",
+        "candidate_min": 14336,
+        "candidate_max": 14336,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 186,
+        "tokens": 30474240,
+        "stage": "stable-l3_mix_75",
+        "candidate_min": 14336,
+        "candidate_max": 14336,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 187,
+        "tokens": 30638080,
+        "stage": "stable-l3_mix_75",
+        "candidate_min": 14336,
+        "candidate_max": 14336,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 188,
+        "tokens": 30801920,
+        "stage": "stable-l3_mix_75",
+        "candidate_min": 14336,
+        "candidate_max": 14336,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 189,
+        "tokens": 30965760,
+        "stage": "stable-l3_mix_75",
+        "candidate_min": 14336,
+        "candidate_max": 14336,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 190,
+        "tokens": 31129600,
+        "stage": "stable-l3_mix_75",
+        "candidate_min": 14336,
+        "candidate_max": 14336,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 191,
+        "tokens": 31293440,
+        "stage": "stable-l3_mix_75",
+        "candidate_min": 14336,
+        "candidate_max": 14336,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 192,
+        "tokens": 31457280,
+        "stage": "stable-l3_mix_75",
+        "candidate_min": 14336,
+        "candidate_max": 14336,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 193,
+        "tokens": 31621120,
+        "stage": "stable-l3_mix_75",
+        "candidate_min": 14336,
+        "candidate_max": 14336,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 194,
+        "tokens": 31784960,
+        "stage": "stable-l3_mix_75",
+        "candidate_min": 14336,
+        "candidate_max": 14336,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 195,
+        "tokens": 31948800,
+        "stage": "stable-l3_mix_75",
+        "candidate_min": 14336,
+        "candidate_max": 14336,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 196,
+        "tokens": 32112640,
+        "stage": "stable-l3_mix_75",
+        "candidate_min": 14336,
+        "candidate_max": 14336,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 197,
+        "tokens": 32276480,
+        "stage": "stable-l3_mix_75",
+        "candidate_min": 14336,
+        "candidate_max": 14336,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 198,
+        "tokens": 32440320,
+        "stage": "stable-l3_mix_75",
+        "candidate_min": 14336,
+        "candidate_max": 14336,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 199,
+        "tokens": 32604160,
+        "stage": "stable-l3_mix_75",
+        "candidate_min": 14336,
+        "candidate_max": 14336,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 200,
+        "tokens": 32768000,
+        "stage": "stable-l3_mix_75",
+        "candidate_min": 14336,
+        "candidate_max": 14336,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 201,
+        "tokens": 32931840,
+        "stage": "stable-l3_mix_75",
+        "candidate_min": 14336,
+        "candidate_max": 14336,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 202,
+        "tokens": 33095680,
+        "stage": "stable-l3_mix_75",
+        "candidate_min": 14336,
+        "candidate_max": 14336,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 203,
+        "tokens": 33259520,
+        "stage": "stable-l3_mix_75",
+        "candidate_min": 14336,
+        "candidate_max": 14336,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 204,
+        "tokens": 33423360,
+        "stage": "stable-l3_mix_75",
+        "candidate_min": 14336,
+        "candidate_max": 14336,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 205,
+        "tokens": 33587200,
+        "stage": "stable-l3_mix_75",
+        "candidate_min": 14336,
+        "candidate_max": 14336,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 206,
+        "tokens": 33751040,
+        "stage": "stable-l3_mix_75",
+        "candidate_min": 14336,
+        "candidate_max": 14336,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 207,
+        "tokens": 33914880,
+        "stage": "stable-l3_mix_75",
+        "candidate_min": 14336,
+        "candidate_max": 14336,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 208,
+        "tokens": 34078720,
+        "stage": "stable-l3_mix_75",
+        "candidate_min": 14336,
+        "candidate_max": 14336,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 209,
+        "tokens": 34242560,
+        "stage": "stable-l3_mix_75",
+        "candidate_min": 14336,
+        "candidate_max": 14336,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 210,
+        "tokens": 34406400,
+        "stage": "stable-l3_mix_75",
+        "candidate_min": 14336,
+        "candidate_max": 14336,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 211,
+        "tokens": 34570240,
+        "stage": "stable-l3_mix_75",
+        "candidate_min": 14336,
+        "candidate_max": 14336,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 212,
+        "tokens": 34734080,
+        "stage": "stable-l3_mix_75",
+        "candidate_min": 14336,
+        "candidate_max": 14336,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 213,
+        "tokens": 34897920,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 214,
+        "tokens": 35061760,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.0005934065934065934,
+        "muon_lr": 0.0007912087912087913
+      },
+      {
+        "step": 215,
+        "tokens": 35225600,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.0005868131868131867,
+        "muon_lr": 0.0007824175824175825
+      },
+      {
+        "step": 216,
+        "tokens": 35389440,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.0005802197802197801,
+        "muon_lr": 0.0007736263736263737
+      },
+      {
+        "step": 217,
+        "tokens": 35553280,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.0005736263736263736,
+        "muon_lr": 0.0007648351648351649
+      },
+      {
+        "step": 218,
+        "tokens": 35717120,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.0005670329670329669,
+        "muon_lr": 0.0007560439560439561
+      },
+      {
+        "step": 219,
+        "tokens": 35880960,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.0005604395604395604,
+        "muon_lr": 0.0007472527472527473
+      },
+      {
+        "step": 220,
+        "tokens": 36044800,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.0005538461538461538,
+        "muon_lr": 0.0007384615384615385
+      },
+      {
+        "step": 221,
+        "tokens": 36208640,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.0005472527472527472,
+        "muon_lr": 0.0007296703296703296
+      },
+      {
+        "step": 222,
+        "tokens": 36372480,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.0005406593406593407,
+        "muon_lr": 0.000720879120879121
+      },
+      {
+        "step": 223,
+        "tokens": 36536320,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.000534065934065934,
+        "muon_lr": 0.0007120879120879121
+      },
+      {
+        "step": 224,
+        "tokens": 36700160,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.0005274725274725274,
+        "muon_lr": 0.0007032967032967033
+      },
+      {
+        "step": 225,
+        "tokens": 36864000,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.0005208791208791209,
+        "muon_lr": 0.0006945054945054946
+      },
+      {
+        "step": 226,
+        "tokens": 37027840,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.0005142857142857143,
+        "muon_lr": 0.0006857142857142858
+      },
+      {
+        "step": 227,
+        "tokens": 37191680,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.0005076923076923076,
+        "muon_lr": 0.0006769230769230769
+      },
+      {
+        "step": 228,
+        "tokens": 37355520,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.0005010989010989011,
+        "muon_lr": 0.0006681318681318682
+      },
+      {
+        "step": 229,
+        "tokens": 37519360,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.0004945054945054944,
+        "muon_lr": 0.0006593406593406593
+      },
+      {
+        "step": 230,
+        "tokens": 37683200,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.0004879120879120879,
+        "muon_lr": 0.0006505494505494506
+      },
+      {
+        "step": 231,
+        "tokens": 37847040,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.0004813186813186813,
+        "muon_lr": 0.0006417582417582418
+      },
+      {
+        "step": 232,
+        "tokens": 38010880,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.00047472527472527465,
+        "muon_lr": 0.000632967032967033
+      },
+      {
+        "step": 233,
+        "tokens": 38174720,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.0004681318681318681,
+        "muon_lr": 0.0006241758241758242
+      },
+      {
+        "step": 234,
+        "tokens": 38338560,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.0004615384615384615,
+        "muon_lr": 0.0006153846153846154
+      },
+      {
+        "step": 235,
+        "tokens": 38502400,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.0004549450549450549,
+        "muon_lr": 0.0006065934065934066
+      },
+      {
+        "step": 236,
+        "tokens": 38666240,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.0004483516483516483,
+        "muon_lr": 0.0005978021978021978
+      },
+      {
+        "step": 237,
+        "tokens": 38830080,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.00044175824175824173,
+        "muon_lr": 0.000589010989010989
+      },
+      {
+        "step": 238,
+        "tokens": 38993920,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.0004351648351648351,
+        "muon_lr": 0.0005802197802197803
+      },
+      {
+        "step": 239,
+        "tokens": 39157760,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.00042857142857142855,
+        "muon_lr": 0.0005714285714285715
+      },
+      {
+        "step": 240,
+        "tokens": 39321600,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.00042197802197802193,
+        "muon_lr": 0.0005626373626373626
+      },
+      {
+        "step": 241,
+        "tokens": 39485440,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.0004153846153846153,
+        "muon_lr": 0.0005538461538461539
+      },
+      {
+        "step": 242,
+        "tokens": 39649280,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.00040879120879120875,
+        "muon_lr": 0.0005450549450549451
+      },
+      {
+        "step": 243,
+        "tokens": 39813120,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.0004021978021978022,
+        "muon_lr": 0.0005362637362637363
+      },
+      {
+        "step": 244,
+        "tokens": 39976960,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.00039560439560439557,
+        "muon_lr": 0.0005274725274725275
+      },
+      {
+        "step": 245,
+        "tokens": 40140800,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.0003890109890109889,
+        "muon_lr": 0.0005186813186813186
+      },
+      {
+        "step": 246,
+        "tokens": 40304640,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.00038241758241758234,
+        "muon_lr": 0.0005098901098901099
+      },
+      {
+        "step": 247,
+        "tokens": 40468480,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.0003758241758241758,
+        "muon_lr": 0.0005010989010989011
+      },
+      {
+        "step": 248,
+        "tokens": 40632320,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.0003692307692307692,
+        "muon_lr": 0.0004923076923076924
+      },
+      {
+        "step": 249,
+        "tokens": 40796160,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.00036263736263736265,
+        "muon_lr": 0.0004835164835164836
+      },
+      {
+        "step": 250,
+        "tokens": 40960000,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.00035604395604395603,
+        "muon_lr": 0.00047472527472527476
+      },
+      {
+        "step": 251,
+        "tokens": 41123840,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.00034945054945054936,
+        "muon_lr": 0.0004659340659340659
+      },
+      {
+        "step": 252,
+        "tokens": 41287680,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.0003428571428571428,
+        "muon_lr": 0.00045714285714285713
+      },
+      {
+        "step": 253,
+        "tokens": 41451520,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.00033626373626373623,
+        "muon_lr": 0.0004483516483516484
+      },
+      {
+        "step": 254,
+        "tokens": 41615360,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.00032967032967032967,
+        "muon_lr": 0.0004395604395604396
+      },
+      {
+        "step": 255,
+        "tokens": 41779200,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.00032307692307692305,
+        "muon_lr": 0.0004307692307692308
+      },
+      {
+        "step": 256,
+        "tokens": 41943040,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.0003164835164835165,
+        "muon_lr": 0.000421978021978022
+      },
+      {
+        "step": 257,
+        "tokens": 42106880,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.0003098901098901098,
+        "muon_lr": 0.00041318681318681315
+      },
+      {
+        "step": 258,
+        "tokens": 42270720,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.00030329670329670326,
+        "muon_lr": 0.0004043956043956044
+      },
+      {
+        "step": 259,
+        "tokens": 42434560,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.0002967032967032967,
+        "muon_lr": 0.0003956043956043956
+      },
+      {
+        "step": 260,
+        "tokens": 42598400,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.0002901098901098901,
+        "muon_lr": 0.0003868131868131868
+      },
+      {
+        "step": 261,
+        "tokens": 42762240,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.00028351648351648346,
+        "muon_lr": 0.00037802197802197805
+      },
+      {
+        "step": 262,
+        "tokens": 42926080,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.0002769230769230769,
+        "muon_lr": 0.00036923076923076927
+      },
+      {
+        "step": 263,
+        "tokens": 43089920,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.0002703296703296703,
+        "muon_lr": 0.0003604395604395604
+      },
+      {
+        "step": 264,
+        "tokens": 43253760,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.0002637362637362637,
+        "muon_lr": 0.00035164835164835164
+      },
+      {
+        "step": 265,
+        "tokens": 43417600,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.00025714285714285715,
+        "muon_lr": 0.0003428571428571429
+      },
+      {
+        "step": 266,
+        "tokens": 43581440,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.0002505494505494505,
+        "muon_lr": 0.00033406593406593406
+      },
+      {
+        "step": 267,
+        "tokens": 43745280,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.00024395604395604394,
+        "muon_lr": 0.0003252747252747253
+      },
+      {
+        "step": 268,
+        "tokens": 43909120,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.00023736263736263735,
+        "muon_lr": 0.00031648351648351654
+      },
+      {
+        "step": 269,
+        "tokens": 44072960,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.00023076923076923074,
+        "muon_lr": 0.0003076923076923077
+      },
+      {
+        "step": 270,
+        "tokens": 44236800,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.00022417582417582415,
+        "muon_lr": 0.0002989010989010989
+      },
+      {
+        "step": 271,
+        "tokens": 44400640,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.00021758241758241758,
+        "muon_lr": 0.0002901098901098902
+      },
+      {
+        "step": 272,
+        "tokens": 44564480,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.00021098901098901097,
+        "muon_lr": 0.0002813186813186813
+      },
+      {
+        "step": 273,
+        "tokens": 44728320,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.00020439560439560438,
+        "muon_lr": 0.00027252747252747256
+      },
+      {
+        "step": 274,
+        "tokens": 44892160,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.0001978021978021978,
+        "muon_lr": 0.00026373626373626377
+      },
+      {
+        "step": 275,
+        "tokens": 45056000,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.00019120879120879117,
+        "muon_lr": 0.00025494505494505493
+      },
+      {
+        "step": 276,
+        "tokens": 45219840,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.0001846153846153846,
+        "muon_lr": 0.0002461538461538462
+      },
+      {
+        "step": 277,
+        "tokens": 45383680,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.00017802197802197796,
+        "muon_lr": 0.00023736263736263733
+      },
+      {
+        "step": 278,
+        "tokens": 45547520,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.0001714285714285714,
+        "muon_lr": 0.00022857142857142857
+      },
+      {
+        "step": 279,
+        "tokens": 45711360,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.00016483516483516484,
+        "muon_lr": 0.0002197802197802198
+      },
+      {
+        "step": 280,
+        "tokens": 45875200,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.0001582417582417582,
+        "muon_lr": 0.00021098901098901097
+      },
+      {
+        "step": 281,
+        "tokens": 46039040,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.00015164835164835163,
+        "muon_lr": 0.0002021978021978022
+      },
+      {
+        "step": 282,
+        "tokens": 46202880,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.00014505494505494506,
+        "muon_lr": 0.00019340659340659345
+      },
+      {
+        "step": 283,
+        "tokens": 46366720,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.00013846153846153842,
+        "muon_lr": 0.00018461538461538458
+      },
+      {
+        "step": 284,
+        "tokens": 46530560,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.00013186813186813186,
+        "muon_lr": 0.00017582417582417582
+      },
+      {
+        "step": 285,
+        "tokens": 46694400,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.0001252747252747253,
+        "muon_lr": 0.00016703296703296706
+      },
+      {
+        "step": 286,
+        "tokens": 46858240,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.00011868131868131865,
+        "muon_lr": 0.00015824175824175822
+      },
+      {
+        "step": 287,
+        "tokens": 47022080,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.00011208791208791207,
+        "muon_lr": 0.00014945054945054946
+      },
+      {
+        "step": 288,
+        "tokens": 47185920,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.00010549450549450551,
+        "muon_lr": 0.0001406593406593407
+      },
+      {
+        "step": 289,
+        "tokens": 47349760,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 9.890109890109888e-05,
+        "muon_lr": 0.00013186813186813186
+      },
+      {
+        "step": 290,
+        "tokens": 47513600,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 9.23076923076923e-05,
+        "muon_lr": 0.0001230769230769231
+      },
+      {
+        "step": 291,
+        "tokens": 47677440,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 8.571428571428574e-05,
+        "muon_lr": 0.00011428571428571432
+      },
+      {
+        "step": 292,
+        "tokens": 47841280,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 7.91208791208791e-05,
+        "muon_lr": 0.00010549450549450548
+      },
+      {
+        "step": 293,
+        "tokens": 48005120,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 7.252747252747253e-05,
+        "muon_lr": 9.670329670329672e-05
+      },
+      {
+        "step": 294,
+        "tokens": 48168960,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 6.593406593406596e-05,
+        "muon_lr": 8.791208791208796e-05
+      },
+      {
+        "step": 295,
+        "tokens": 48332800,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 5.9340659340659325e-05,
+        "muon_lr": 7.912087912087911e-05
+      },
+      {
+        "step": 296,
+        "tokens": 48496640,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 5.2747252747252755e-05,
+        "muon_lr": 7.032967032967035e-05
+      },
+      {
+        "step": 297,
+        "tokens": 48660480,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 4.615384615384612e-05,
+        "muon_lr": 6.15384615384615e-05
+      },
+      {
+        "step": 298,
+        "tokens": 48824320,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 3.956043956043955e-05,
+        "muon_lr": 5.274725274725274e-05
+      },
+      {
+        "step": 299,
+        "tokens": 48988160,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 3.296703296703298e-05,
+        "muon_lr": 4.395604395604398e-05
+      },
+      {
+        "step": 300,
+        "tokens": 49152000,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 2.6373626373626344e-05,
+        "muon_lr": 3.516483516483513e-05
+      },
+      {
+        "step": 301,
+        "tokens": 49315840,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 1.9780219780219774e-05,
+        "muon_lr": 2.637362637362637e-05
+      },
+      {
+        "step": 302,
+        "tokens": 49479680,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 1.3186813186813206e-05,
+        "muon_lr": 1.758241758241761e-05
+      },
+      {
+        "step": 303,
+        "tokens": 49643520,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 6.59340659340657e-06,
+        "muon_lr": 8.79120879120876e-06
+      },
+      {
+        "step": 304,
+        "tokens": 49807360,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.0,
+        "muon_lr": 0.0
+      }
+    ]
+  },
+  "A5D3": {
+    "start": {
+      "time_unix": 1797285864.3449662,
+      "event": "start",
+      "step": 0,
+      "total_steps": 304,
+      "resume": null,
+      "args": {
+        "mtp_weight": 0.4,
+        "mtp_final_weight": 0.1,
+        "mtp_decay_start": 0.3,
+        "mtp_decay_end": 0.7,
+        "data_dir": "data/track_a_50m",
+        "out_dir": "runs/track_a/geometry50_A5D3_gc_s1337",
+        "validate_data_only": false,
+        "stage1_tokens": 34734080,
+        "decay_tokens": 15073280,
+        "mix_start_tokens": 24903680,
+        "micro_batch": 20,
+        "grad_accum": 4,
+        "seq_len": 2048,
+        "local_window": 256,
+        "lr": 0.0006,
+        "muon_lr": 0.0008,
+        "muon_momentum": 0.95,
+        "muon_ns_steps": 5,
+        "warmup_tokens": 163840,
+        "cooldown_shape": "linear",
+        "weight_decay": 0.1,
+        "beta1": 0.9,
+        "beta2": 0.95,
+        "grad_clip": 1.0,
+        "eval_interval": 250,
+        "eval_sequences": 128,
+        "save_interval": 0,
+        "log_interval": 1,
+        "attn": "flash",
+        "loss_backend": "liger",
+        "sampled_softmax": "pr360",
+        "full_softmax_at_decay": true,
+        "compile": false,
+        "compile_mode": "max-autotune-no-cudagraphs",
+        "grad_checkpointing": true,
+        "ce_chunk_size": 2048,
+        "device": "cuda",
+        "dtype": "bf16",
+        "seed": 1337,
+        "resume": null
+      },
+      "model_config": {
+        "architecture_version": 2,
+        "vocab_size": 32768,
+        "max_seq_len": 2048,
+        "n_layers": 18,
+        "d_model": 640,
+        "d_ff": 3072,
+        "n_heads": 8,
+        "n_kv_heads": 2,
+        "head_dim": 64,
+        "local_window": 256,
+        "attention_pattern": "GGLLLGLLLGLLLGLLLG",
+        "global_nope": true,
+        "ple_dim": 64,
+        "dropout": 0.0,
+        "rope_base": 10000.0,
+        "rms_eps": 1e-06,
+        "attn_backend": "flash",
+        "loss_backend": "liger",
+        "ce_chunk_size": 2048,
+        "gradient_checkpointing": true,
+        "mtp_weight": 0.4
+      },
+      "schedule": {
+        "mtp_weight": 0.4,
+        "mtp_schedule": {
+          "kind": "linear",
+          "initial": 0.4,
+          "final": 0.1,
+          "start_fraction": 0.3,
+          "end_fraction": 0.7,
+          "start_update": 92,
+          "end_update": 213
+        },
+        "active_auxiliary_updates": 304,
+        "auxiliary_targets_per_step": 163760,
+        "total_auxiliary_targets": 49783040,
+        "data_fingerprint": "3bf30f017438fd8736b5752fb790be42bb4322d5a05b12ef9d3c9c539fb3bd4f",
+        "micro_batch": 20,
+        "grad_accum": 4,
+        "seq_len": 2048,
+        "tokens_per_step": 163840,
+        "stage1_steps": 212,
+        "decay_steps": 92,
+        "mix_start_steps": 152,
+        "mix_start_scheduled_tokens": 24903680,
+        "total_steps": 304,
+        "stage1_scheduled_tokens": 34734080,
+        "decay_scheduled_tokens": 15073280,
+        "total_scheduled_tokens": 49807360,
+        "warmup_tokens_requested": 163840,
+        "warmup_steps": 1,
+        "warmup_scheduled_tokens": 163840,
+        "lr": 0.0006,
+        "muon_lr": 0.0008,
+        "cooldown_shape": "linear",
+        "sampled_softmax": "pr360",
+        "full_softmax_at_decay": true,
+        "data_mix_patterns": {
+          "stable": [
+            "l2",
+            "l2",
+            "l2",
+            "qa",
+            "l2",
+            "l2",
+            "l2",
+            "style"
+          ],
+          "cooldown": [
+            "l2",
+            "l2",
+            "qa",
+            "style"
+          ]
+        },
+        "decay_data": "l3_mix",
+        "decay_required_tokens": {
+          "stage1_l2.bin": 24903680,
+          "decay_l2.bin": 14909440,
+          "decay_l3_qa.bin": 4997120,
+          "decay_l3_style.bin": 4997120
+        },
+        "dtype": "torch.bfloat16"
+      }
+    },
+    "validation": [
+      {
+        "time_unix": 1797287305.1961079,
+        "event": "validation",
+        "step": 250,
+        "tokens": 40960000,
+        "loss": 5.155923172831535,
+        "perplexity": 173.45586260774226,
+        "sequences": 128,
+        "full_vocabulary": true
+      },
+      {
+        "time_unix": 1797287628.8307638,
+        "event": "validation",
+        "step": 304,
+        "tokens": 49807360,
+        "loss": 5.032987862825394,
+        "perplexity": 153.39063888070854,
+        "sequences": 128,
+        "full_vocabulary": true
+      }
+    ],
+    "geometry": [
+      {
+        "step": 1,
+        "tokens": 163840,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 2,
+        "tokens": 327680,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 3,
+        "tokens": 491520,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 4,
+        "tokens": 655360,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 5,
+        "tokens": 819200,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 6,
+        "tokens": 983040,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 7,
+        "tokens": 1146880,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 8,
+        "tokens": 1310720,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 9,
+        "tokens": 1474560,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 10,
+        "tokens": 1638400,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 11,
+        "tokens": 1802240,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 12,
+        "tokens": 1966080,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 13,
+        "tokens": 2129920,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 14,
+        "tokens": 2293760,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 15,
+        "tokens": 2457600,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 16,
+        "tokens": 2621440,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 17,
+        "tokens": 2785280,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 18,
+        "tokens": 2949120,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 19,
+        "tokens": 3112960,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 20,
+        "tokens": 3276800,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 21,
+        "tokens": 3440640,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 22,
+        "tokens": 3604480,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 23,
+        "tokens": 3768320,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 24,
+        "tokens": 3932160,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 25,
+        "tokens": 4096000,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 26,
+        "tokens": 4259840,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 27,
+        "tokens": 4423680,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 28,
+        "tokens": 4587520,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 29,
+        "tokens": 4751360,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 30,
+        "tokens": 4915200,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 31,
+        "tokens": 5079040,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 32,
+        "tokens": 5242880,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 33,
+        "tokens": 5406720,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 34,
+        "tokens": 5570560,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 35,
+        "tokens": 5734400,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 36,
+        "tokens": 5898240,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 37,
+        "tokens": 6062080,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 38,
+        "tokens": 6225920,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 39,
+        "tokens": 6389760,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 40,
+        "tokens": 6553600,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 41,
+        "tokens": 6717440,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 42,
+        "tokens": 6881280,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 43,
+        "tokens": 7045120,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 44,
+        "tokens": 7208960,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 45,
+        "tokens": 7372800,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 46,
+        "tokens": 7536640,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 47,
+        "tokens": 7700480,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 48,
+        "tokens": 7864320,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 49,
+        "tokens": 8028160,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 50,
+        "tokens": 8192000,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 51,
+        "tokens": 8355840,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 52,
+        "tokens": 8519680,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 53,
+        "tokens": 8683520,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 54,
+        "tokens": 8847360,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 55,
+        "tokens": 9011200,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 56,
+        "tokens": 9175040,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 57,
+        "tokens": 9338880,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 58,
+        "tokens": 9502720,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 59,
+        "tokens": 9666560,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 60,
+        "tokens": 9830400,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 61,
+        "tokens": 9994240,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 62,
+        "tokens": 10158080,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 63,
+        "tokens": 10321920,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 64,
+        "tokens": 10485760,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 65,
+        "tokens": 10649600,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 66,
+        "tokens": 10813440,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 67,
+        "tokens": 10977280,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 68,
+        "tokens": 11141120,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 69,
+        "tokens": 11304960,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 70,
+        "tokens": 11468800,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 71,
+        "tokens": 11632640,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 72,
+        "tokens": 11796480,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 73,
+        "tokens": 11960320,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 74,
+        "tokens": 12124160,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 75,
+        "tokens": 12288000,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 76,
+        "tokens": 12451840,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 77,
+        "tokens": 12615680,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 78,
+        "tokens": 12779520,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 79,
+        "tokens": 12943360,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 80,
+        "tokens": 13107200,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 81,
+        "tokens": 13271040,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 82,
+        "tokens": 13434880,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 83,
+        "tokens": 13598720,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 84,
+        "tokens": 13762560,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 85,
+        "tokens": 13926400,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 86,
+        "tokens": 14090240,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 87,
+        "tokens": 14254080,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 88,
+        "tokens": 14417920,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 89,
+        "tokens": 14581760,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 90,
+        "tokens": 14745600,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 91,
+        "tokens": 14909440,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 92,
+        "tokens": 15073280,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 93,
+        "tokens": 15237120,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 94,
+        "tokens": 15400960,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 95,
+        "tokens": 15564800,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 96,
+        "tokens": 15728640,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 97,
+        "tokens": 15892480,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 98,
+        "tokens": 16056320,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 99,
+        "tokens": 16220160,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 100,
+        "tokens": 16384000,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 101,
+        "tokens": 16547840,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 102,
+        "tokens": 16711680,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 103,
+        "tokens": 16875520,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 104,
+        "tokens": 17039360,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 105,
+        "tokens": 17203200,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 106,
+        "tokens": 17367040,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 107,
+        "tokens": 17530880,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 108,
+        "tokens": 17694720,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 109,
+        "tokens": 17858560,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 110,
+        "tokens": 18022400,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 111,
+        "tokens": 18186240,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 112,
+        "tokens": 18350080,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 113,
+        "tokens": 18513920,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 114,
+        "tokens": 18677760,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 115,
+        "tokens": 18841600,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 116,
+        "tokens": 19005440,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 117,
+        "tokens": 19169280,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 118,
+        "tokens": 19333120,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 119,
+        "tokens": 19496960,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 120,
+        "tokens": 19660800,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 121,
+        "tokens": 19824640,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 122,
+        "tokens": 19988480,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 123,
+        "tokens": 20152320,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 124,
+        "tokens": 20316160,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 125,
+        "tokens": 20480000,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 126,
+        "tokens": 20643840,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 127,
+        "tokens": 20807680,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 128,
+        "tokens": 20971520,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 129,
+        "tokens": 21135360,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 130,
+        "tokens": 21299200,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 131,
+        "tokens": 21463040,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 132,
+        "tokens": 21626880,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 133,
+        "tokens": 21790720,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 134,
+        "tokens": 21954560,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 135,
+        "tokens": 22118400,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 136,
+        "tokens": 22282240,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 137,
+        "tokens": 22446080,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 138,
+        "tokens": 22609920,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 139,
+        "tokens": 22773760,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 140,
+        "tokens": 22937600,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 141,
+        "tokens": 23101440,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 142,
+        "tokens": 23265280,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 143,
+        "tokens": 23429120,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 144,
+        "tokens": 23592960,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 145,
+        "tokens": 23756800,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 146,
+        "tokens": 23920640,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 147,
+        "tokens": 24084480,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 148,
+        "tokens": 24248320,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 149,
+        "tokens": 24412160,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 150,
+        "tokens": 24576000,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 151,
+        "tokens": 24739840,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 152,
+        "tokens": 24903680,
+        "stage": "stable-L2",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 153,
+        "tokens": 25067520,
+        "stage": "stable-l3_mix_75",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 154,
+        "tokens": 25231360,
+        "stage": "stable-l3_mix_75",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 155,
+        "tokens": 25395200,
+        "stage": "stable-l3_mix_75",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 156,
+        "tokens": 25559040,
+        "stage": "stable-l3_mix_75",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 157,
+        "tokens": 25722880,
+        "stage": "stable-l3_mix_75",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 158,
+        "tokens": 25886720,
+        "stage": "stable-l3_mix_75",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 159,
+        "tokens": 26050560,
+        "stage": "stable-l3_mix_75",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 160,
+        "tokens": 26214400,
+        "stage": "stable-l3_mix_75",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 161,
+        "tokens": 26378240,
+        "stage": "stable-l3_mix_75",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 162,
+        "tokens": 26542080,
+        "stage": "stable-l3_mix_75",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 163,
+        "tokens": 26705920,
+        "stage": "stable-l3_mix_75",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 164,
+        "tokens": 26869760,
+        "stage": "stable-l3_mix_75",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 165,
+        "tokens": 27033600,
+        "stage": "stable-l3_mix_75",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 166,
+        "tokens": 27197440,
+        "stage": "stable-l3_mix_75",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 167,
+        "tokens": 27361280,
+        "stage": "stable-l3_mix_75",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 168,
+        "tokens": 27525120,
+        "stage": "stable-l3_mix_75",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 169,
+        "tokens": 27688960,
+        "stage": "stable-l3_mix_75",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 170,
+        "tokens": 27852800,
+        "stage": "stable-l3_mix_75",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 171,
+        "tokens": 28016640,
+        "stage": "stable-l3_mix_75",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 172,
+        "tokens": 28180480,
+        "stage": "stable-l3_mix_75",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 173,
+        "tokens": 28344320,
+        "stage": "stable-l3_mix_75",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 174,
+        "tokens": 28508160,
+        "stage": "stable-l3_mix_75",
+        "candidate_min": 10240,
+        "candidate_max": 10240,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 175,
+        "tokens": 28672000,
+        "stage": "stable-l3_mix_75",
+        "candidate_min": 14336,
+        "candidate_max": 14336,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 176,
+        "tokens": 28835840,
+        "stage": "stable-l3_mix_75",
+        "candidate_min": 14336,
+        "candidate_max": 14336,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 177,
+        "tokens": 28999680,
+        "stage": "stable-l3_mix_75",
+        "candidate_min": 14336,
+        "candidate_max": 14336,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 178,
+        "tokens": 29163520,
+        "stage": "stable-l3_mix_75",
+        "candidate_min": 14336,
+        "candidate_max": 14336,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 179,
+        "tokens": 29327360,
+        "stage": "stable-l3_mix_75",
+        "candidate_min": 14336,
+        "candidate_max": 14336,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 180,
+        "tokens": 29491200,
+        "stage": "stable-l3_mix_75",
+        "candidate_min": 14336,
+        "candidate_max": 14336,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 181,
+        "tokens": 29655040,
+        "stage": "stable-l3_mix_75",
+        "candidate_min": 14336,
+        "candidate_max": 14336,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 182,
+        "tokens": 29818880,
+        "stage": "stable-l3_mix_75",
+        "candidate_min": 14336,
+        "candidate_max": 14336,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 183,
+        "tokens": 29982720,
+        "stage": "stable-l3_mix_75",
+        "candidate_min": 14336,
+        "candidate_max": 14336,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 184,
+        "tokens": 30146560,
+        "stage": "stable-l3_mix_75",
+        "candidate_min": 14336,
+        "candidate_max": 14336,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 185,
+        "tokens": 30310400,
+        "stage": "stable-l3_mix_75",
+        "candidate_min": 14336,
+        "candidate_max": 14336,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 186,
+        "tokens": 30474240,
+        "stage": "stable-l3_mix_75",
+        "candidate_min": 14336,
+        "candidate_max": 14336,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 187,
+        "tokens": 30638080,
+        "stage": "stable-l3_mix_75",
+        "candidate_min": 14336,
+        "candidate_max": 14336,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 188,
+        "tokens": 30801920,
+        "stage": "stable-l3_mix_75",
+        "candidate_min": 14336,
+        "candidate_max": 14336,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 189,
+        "tokens": 30965760,
+        "stage": "stable-l3_mix_75",
+        "candidate_min": 14336,
+        "candidate_max": 14336,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 190,
+        "tokens": 31129600,
+        "stage": "stable-l3_mix_75",
+        "candidate_min": 14336,
+        "candidate_max": 14336,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 191,
+        "tokens": 31293440,
+        "stage": "stable-l3_mix_75",
+        "candidate_min": 14336,
+        "candidate_max": 14336,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 192,
+        "tokens": 31457280,
+        "stage": "stable-l3_mix_75",
+        "candidate_min": 14336,
+        "candidate_max": 14336,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 193,
+        "tokens": 31621120,
+        "stage": "stable-l3_mix_75",
+        "candidate_min": 14336,
+        "candidate_max": 14336,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 194,
+        "tokens": 31784960,
+        "stage": "stable-l3_mix_75",
+        "candidate_min": 14336,
+        "candidate_max": 14336,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 195,
+        "tokens": 31948800,
+        "stage": "stable-l3_mix_75",
+        "candidate_min": 14336,
+        "candidate_max": 14336,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 196,
+        "tokens": 32112640,
+        "stage": "stable-l3_mix_75",
+        "candidate_min": 14336,
+        "candidate_max": 14336,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 197,
+        "tokens": 32276480,
+        "stage": "stable-l3_mix_75",
+        "candidate_min": 14336,
+        "candidate_max": 14336,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 198,
+        "tokens": 32440320,
+        "stage": "stable-l3_mix_75",
+        "candidate_min": 14336,
+        "candidate_max": 14336,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 199,
+        "tokens": 32604160,
+        "stage": "stable-l3_mix_75",
+        "candidate_min": 14336,
+        "candidate_max": 14336,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 200,
+        "tokens": 32768000,
+        "stage": "stable-l3_mix_75",
+        "candidate_min": 14336,
+        "candidate_max": 14336,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 201,
+        "tokens": 32931840,
+        "stage": "stable-l3_mix_75",
+        "candidate_min": 14336,
+        "candidate_max": 14336,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 202,
+        "tokens": 33095680,
+        "stage": "stable-l3_mix_75",
+        "candidate_min": 14336,
+        "candidate_max": 14336,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 203,
+        "tokens": 33259520,
+        "stage": "stable-l3_mix_75",
+        "candidate_min": 14336,
+        "candidate_max": 14336,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 204,
+        "tokens": 33423360,
+        "stage": "stable-l3_mix_75",
+        "candidate_min": 14336,
+        "candidate_max": 14336,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 205,
+        "tokens": 33587200,
+        "stage": "stable-l3_mix_75",
+        "candidate_min": 14336,
+        "candidate_max": 14336,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 206,
+        "tokens": 33751040,
+        "stage": "stable-l3_mix_75",
+        "candidate_min": 14336,
+        "candidate_max": 14336,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 207,
+        "tokens": 33914880,
+        "stage": "stable-l3_mix_75",
+        "candidate_min": 14336,
+        "candidate_max": 14336,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 208,
+        "tokens": 34078720,
+        "stage": "stable-l3_mix_75",
+        "candidate_min": 14336,
+        "candidate_max": 14336,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 209,
+        "tokens": 34242560,
+        "stage": "stable-l3_mix_75",
+        "candidate_min": 14336,
+        "candidate_max": 14336,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 210,
+        "tokens": 34406400,
+        "stage": "stable-l3_mix_75",
+        "candidate_min": 14336,
+        "candidate_max": 14336,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 211,
+        "tokens": 34570240,
+        "stage": "stable-l3_mix_75",
+        "candidate_min": 14336,
+        "candidate_max": 14336,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 212,
+        "tokens": 34734080,
+        "stage": "stable-l3_mix_75",
+        "candidate_min": 14336,
+        "candidate_max": 14336,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 213,
+        "tokens": 34897920,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.0006,
+        "muon_lr": 0.0008
+      },
+      {
+        "step": 214,
+        "tokens": 35061760,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.0005934065934065934,
+        "muon_lr": 0.0007912087912087913
+      },
+      {
+        "step": 215,
+        "tokens": 35225600,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.0005868131868131867,
+        "muon_lr": 0.0007824175824175825
+      },
+      {
+        "step": 216,
+        "tokens": 35389440,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.0005802197802197801,
+        "muon_lr": 0.0007736263736263737
+      },
+      {
+        "step": 217,
+        "tokens": 35553280,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.0005736263736263736,
+        "muon_lr": 0.0007648351648351649
+      },
+      {
+        "step": 218,
+        "tokens": 35717120,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.0005670329670329669,
+        "muon_lr": 0.0007560439560439561
+      },
+      {
+        "step": 219,
+        "tokens": 35880960,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.0005604395604395604,
+        "muon_lr": 0.0007472527472527473
+      },
+      {
+        "step": 220,
+        "tokens": 36044800,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.0005538461538461538,
+        "muon_lr": 0.0007384615384615385
+      },
+      {
+        "step": 221,
+        "tokens": 36208640,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.0005472527472527472,
+        "muon_lr": 0.0007296703296703296
+      },
+      {
+        "step": 222,
+        "tokens": 36372480,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.0005406593406593407,
+        "muon_lr": 0.000720879120879121
+      },
+      {
+        "step": 223,
+        "tokens": 36536320,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.000534065934065934,
+        "muon_lr": 0.0007120879120879121
+      },
+      {
+        "step": 224,
+        "tokens": 36700160,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.0005274725274725274,
+        "muon_lr": 0.0007032967032967033
+      },
+      {
+        "step": 225,
+        "tokens": 36864000,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.0005208791208791209,
+        "muon_lr": 0.0006945054945054946
+      },
+      {
+        "step": 226,
+        "tokens": 37027840,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.0005142857142857143,
+        "muon_lr": 0.0006857142857142858
+      },
+      {
+        "step": 227,
+        "tokens": 37191680,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.0005076923076923076,
+        "muon_lr": 0.0006769230769230769
+      },
+      {
+        "step": 228,
+        "tokens": 37355520,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.0005010989010989011,
+        "muon_lr": 0.0006681318681318682
+      },
+      {
+        "step": 229,
+        "tokens": 37519360,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.0004945054945054944,
+        "muon_lr": 0.0006593406593406593
+      },
+      {
+        "step": 230,
+        "tokens": 37683200,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.0004879120879120879,
+        "muon_lr": 0.0006505494505494506
+      },
+      {
+        "step": 231,
+        "tokens": 37847040,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.0004813186813186813,
+        "muon_lr": 0.0006417582417582418
+      },
+      {
+        "step": 232,
+        "tokens": 38010880,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.00047472527472527465,
+        "muon_lr": 0.000632967032967033
+      },
+      {
+        "step": 233,
+        "tokens": 38174720,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.0004681318681318681,
+        "muon_lr": 0.0006241758241758242
+      },
+      {
+        "step": 234,
+        "tokens": 38338560,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.0004615384615384615,
+        "muon_lr": 0.0006153846153846154
+      },
+      {
+        "step": 235,
+        "tokens": 38502400,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.0004549450549450549,
+        "muon_lr": 0.0006065934065934066
+      },
+      {
+        "step": 236,
+        "tokens": 38666240,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.0004483516483516483,
+        "muon_lr": 0.0005978021978021978
+      },
+      {
+        "step": 237,
+        "tokens": 38830080,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.00044175824175824173,
+        "muon_lr": 0.000589010989010989
+      },
+      {
+        "step": 238,
+        "tokens": 38993920,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.0004351648351648351,
+        "muon_lr": 0.0005802197802197803
+      },
+      {
+        "step": 239,
+        "tokens": 39157760,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.00042857142857142855,
+        "muon_lr": 0.0005714285714285715
+      },
+      {
+        "step": 240,
+        "tokens": 39321600,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.00042197802197802193,
+        "muon_lr": 0.0005626373626373626
+      },
+      {
+        "step": 241,
+        "tokens": 39485440,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.0004153846153846153,
+        "muon_lr": 0.0005538461538461539
+      },
+      {
+        "step": 242,
+        "tokens": 39649280,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.00040879120879120875,
+        "muon_lr": 0.0005450549450549451
+      },
+      {
+        "step": 243,
+        "tokens": 39813120,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.0004021978021978022,
+        "muon_lr": 0.0005362637362637363
+      },
+      {
+        "step": 244,
+        "tokens": 39976960,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.00039560439560439557,
+        "muon_lr": 0.0005274725274725275
+      },
+      {
+        "step": 245,
+        "tokens": 40140800,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.0003890109890109889,
+        "muon_lr": 0.0005186813186813186
+      },
+      {
+        "step": 246,
+        "tokens": 40304640,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.00038241758241758234,
+        "muon_lr": 0.0005098901098901099
+      },
+      {
+        "step": 247,
+        "tokens": 40468480,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.0003758241758241758,
+        "muon_lr": 0.0005010989010989011
+      },
+      {
+        "step": 248,
+        "tokens": 40632320,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.0003692307692307692,
+        "muon_lr": 0.0004923076923076924
+      },
+      {
+        "step": 249,
+        "tokens": 40796160,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.00036263736263736265,
+        "muon_lr": 0.0004835164835164836
+      },
+      {
+        "step": 250,
+        "tokens": 40960000,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.00035604395604395603,
+        "muon_lr": 0.00047472527472527476
+      },
+      {
+        "step": 251,
+        "tokens": 41123840,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.00034945054945054936,
+        "muon_lr": 0.0004659340659340659
+      },
+      {
+        "step": 252,
+        "tokens": 41287680,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.0003428571428571428,
+        "muon_lr": 0.00045714285714285713
+      },
+      {
+        "step": 253,
+        "tokens": 41451520,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.00033626373626373623,
+        "muon_lr": 0.0004483516483516484
+      },
+      {
+        "step": 254,
+        "tokens": 41615360,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.00032967032967032967,
+        "muon_lr": 0.0004395604395604396
+      },
+      {
+        "step": 255,
+        "tokens": 41779200,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.00032307692307692305,
+        "muon_lr": 0.0004307692307692308
+      },
+      {
+        "step": 256,
+        "tokens": 41943040,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.0003164835164835165,
+        "muon_lr": 0.000421978021978022
+      },
+      {
+        "step": 257,
+        "tokens": 42106880,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.0003098901098901098,
+        "muon_lr": 0.00041318681318681315
+      },
+      {
+        "step": 258,
+        "tokens": 42270720,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.00030329670329670326,
+        "muon_lr": 0.0004043956043956044
+      },
+      {
+        "step": 259,
+        "tokens": 42434560,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.0002967032967032967,
+        "muon_lr": 0.0003956043956043956
+      },
+      {
+        "step": 260,
+        "tokens": 42598400,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.0002901098901098901,
+        "muon_lr": 0.0003868131868131868
+      },
+      {
+        "step": 261,
+        "tokens": 42762240,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.00028351648351648346,
+        "muon_lr": 0.00037802197802197805
+      },
+      {
+        "step": 262,
+        "tokens": 42926080,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.0002769230769230769,
+        "muon_lr": 0.00036923076923076927
+      },
+      {
+        "step": 263,
+        "tokens": 43089920,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.0002703296703296703,
+        "muon_lr": 0.0003604395604395604
+      },
+      {
+        "step": 264,
+        "tokens": 43253760,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.0002637362637362637,
+        "muon_lr": 0.00035164835164835164
+      },
+      {
+        "step": 265,
+        "tokens": 43417600,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.00025714285714285715,
+        "muon_lr": 0.0003428571428571429
+      },
+      {
+        "step": 266,
+        "tokens": 43581440,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.0002505494505494505,
+        "muon_lr": 0.00033406593406593406
+      },
+      {
+        "step": 267,
+        "tokens": 43745280,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.00024395604395604394,
+        "muon_lr": 0.0003252747252747253
+      },
+      {
+        "step": 268,
+        "tokens": 43909120,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.00023736263736263735,
+        "muon_lr": 0.00031648351648351654
+      },
+      {
+        "step": 269,
+        "tokens": 44072960,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.00023076923076923074,
+        "muon_lr": 0.0003076923076923077
+      },
+      {
+        "step": 270,
+        "tokens": 44236800,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.00022417582417582415,
+        "muon_lr": 0.0002989010989010989
+      },
+      {
+        "step": 271,
+        "tokens": 44400640,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.00021758241758241758,
+        "muon_lr": 0.0002901098901098902
+      },
+      {
+        "step": 272,
+        "tokens": 44564480,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.00021098901098901097,
+        "muon_lr": 0.0002813186813186813
+      },
+      {
+        "step": 273,
+        "tokens": 44728320,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.00020439560439560438,
+        "muon_lr": 0.00027252747252747256
+      },
+      {
+        "step": 274,
+        "tokens": 44892160,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.0001978021978021978,
+        "muon_lr": 0.00026373626373626377
+      },
+      {
+        "step": 275,
+        "tokens": 45056000,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.00019120879120879117,
+        "muon_lr": 0.00025494505494505493
+      },
+      {
+        "step": 276,
+        "tokens": 45219840,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.0001846153846153846,
+        "muon_lr": 0.0002461538461538462
+      },
+      {
+        "step": 277,
+        "tokens": 45383680,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.00017802197802197796,
+        "muon_lr": 0.00023736263736263733
+      },
+      {
+        "step": 278,
+        "tokens": 45547520,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.0001714285714285714,
+        "muon_lr": 0.00022857142857142857
+      },
+      {
+        "step": 279,
+        "tokens": 45711360,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.00016483516483516484,
+        "muon_lr": 0.0002197802197802198
+      },
+      {
+        "step": 280,
+        "tokens": 45875200,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.0001582417582417582,
+        "muon_lr": 0.00021098901098901097
+      },
+      {
+        "step": 281,
+        "tokens": 46039040,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.00015164835164835163,
+        "muon_lr": 0.0002021978021978022
+      },
+      {
+        "step": 282,
+        "tokens": 46202880,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.00014505494505494506,
+        "muon_lr": 0.00019340659340659345
+      },
+      {
+        "step": 283,
+        "tokens": 46366720,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.00013846153846153842,
+        "muon_lr": 0.00018461538461538458
+      },
+      {
+        "step": 284,
+        "tokens": 46530560,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.00013186813186813186,
+        "muon_lr": 0.00017582417582417582
+      },
+      {
+        "step": 285,
+        "tokens": 46694400,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.0001252747252747253,
+        "muon_lr": 0.00016703296703296706
+      },
+      {
+        "step": 286,
+        "tokens": 46858240,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.00011868131868131865,
+        "muon_lr": 0.00015824175824175822
+      },
+      {
+        "step": 287,
+        "tokens": 47022080,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.00011208791208791207,
+        "muon_lr": 0.00014945054945054946
+      },
+      {
+        "step": 288,
+        "tokens": 47185920,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.00010549450549450551,
+        "muon_lr": 0.0001406593406593407
+      },
+      {
+        "step": 289,
+        "tokens": 47349760,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 9.890109890109888e-05,
+        "muon_lr": 0.00013186813186813186
+      },
+      {
+        "step": 290,
+        "tokens": 47513600,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 9.23076923076923e-05,
+        "muon_lr": 0.0001230769230769231
+      },
+      {
+        "step": 291,
+        "tokens": 47677440,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 8.571428571428574e-05,
+        "muon_lr": 0.00011428571428571432
+      },
+      {
+        "step": 292,
+        "tokens": 47841280,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 7.91208791208791e-05,
+        "muon_lr": 0.00010549450549450548
+      },
+      {
+        "step": 293,
+        "tokens": 48005120,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 7.252747252747253e-05,
+        "muon_lr": 9.670329670329672e-05
+      },
+      {
+        "step": 294,
+        "tokens": 48168960,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 6.593406593406596e-05,
+        "muon_lr": 8.791208791208796e-05
+      },
+      {
+        "step": 295,
+        "tokens": 48332800,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 5.9340659340659325e-05,
+        "muon_lr": 7.912087912087911e-05
+      },
+      {
+        "step": 296,
+        "tokens": 48496640,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 5.2747252747252755e-05,
+        "muon_lr": 7.032967032967035e-05
+      },
+      {
+        "step": 297,
+        "tokens": 48660480,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 4.615384615384612e-05,
+        "muon_lr": 6.15384615384615e-05
+      },
+      {
+        "step": 298,
+        "tokens": 48824320,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 3.956043956043955e-05,
+        "muon_lr": 5.274725274725274e-05
+      },
+      {
+        "step": 299,
+        "tokens": 48988160,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 3.296703296703298e-05,
+        "muon_lr": 4.395604395604398e-05
+      },
+      {
+        "step": 300,
+        "tokens": 49152000,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 2.6373626373626344e-05,
+        "muon_lr": 3.516483516483513e-05
+      },
+      {
+        "step": 301,
+        "tokens": 49315840,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 1.9780219780219774e-05,
+        "muon_lr": 2.637362637362637e-05
+      },
+      {
+        "step": 302,
+        "tokens": 49479680,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 1.3186813186813206e-05,
+        "muon_lr": 1.758241758241761e-05
+      },
+      {
+        "step": 303,
+        "tokens": 49643520,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 6.59340659340657e-06,
+        "muon_lr": 8.79120879120876e-06
+      },
+      {
+        "step": 304,
+        "tokens": 49807360,
+        "stage": "decay-l3_mix_50",
+        "candidate_min": 32768,
+        "candidate_max": 32768,
+        "lr": 0.0,
+        "muon_lr": 0.0
+      }
+    ]
+  }
+}

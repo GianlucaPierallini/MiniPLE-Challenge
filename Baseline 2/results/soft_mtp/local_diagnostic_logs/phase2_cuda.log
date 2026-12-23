@@ -1,0 +1,31 @@
+test_cpu_chunked (__main__.MixedModelTests.test_cpu_chunked) ... cpu/chunked/torch.float32/sdpa gc=False candidates=128 lambda=0.4 relative_L2=1.413351e-07 projection_relative_L2=1.249622e-05
+cpu/chunked/torch.float32/sdpa gc=False candidates=128 lambda=0.1 relative_L2=1.180665e-07 projection_relative_L2=1.249622e-05
+cpu/chunked/torch.float32/sdpa gc=False candidates=80 lambda=0.4 relative_L2=1.52682e-07 projection_relative_L2=1.278635e-05
+cpu/chunked/torch.float32/sdpa gc=False candidates=80 lambda=0.1 relative_L2=1.265402e-07 projection_relative_L2=1.278635e-05
+cpu/chunked/torch.float32/sdpa gc=True candidates=128 lambda=0.4 relative_L2=1.413351e-07 projection_relative_L2=1.249622e-05
+cpu/chunked/torch.float32/sdpa gc=True candidates=128 lambda=0.1 relative_L2=1.180665e-07 projection_relative_L2=1.249622e-05
+cpu/chunked/torch.float32/sdpa gc=True candidates=80 lambda=0.4 relative_L2=1.52682e-07 projection_relative_L2=1.278635e-05
+cpu/chunked/torch.float32/sdpa gc=True candidates=80 lambda=0.1 relative_L2=1.265402e-07 projection_relative_L2=1.278635e-05
+ok
+test_cuda_liger (__main__.MixedModelTests.test_cuda_liger) ... cuda/liger/torch.float32/sdpa gc=True candidates=128 lambda=0.4 relative_L2=1.711067e-07 projection_relative_L2=6.827245e-06
+cuda/liger/torch.float32/sdpa gc=True candidates=128 lambda=0.1 relative_L2=1.502898e-07 projection_relative_L2=6.827245e-06
+cuda/liger/torch.float32/sdpa gc=True candidates=80 lambda=0.4 relative_L2=1.79165e-07 projection_relative_L2=7.042837e-06
+cuda/liger/torch.float32/sdpa gc=True candidates=80 lambda=0.1 relative_L2=1.906303e-07 projection_relative_L2=7.042837e-06
+cuda/liger/torch.bfloat16/sdpa gc=True candidates=128 lambda=0.4 relative_L2=0.2708711 projection_relative_L2=0.1472506
+FAIL
+
+======================================================================
+FAIL: test_cuda_liger (__main__.MixedModelTests.test_cuda_liger)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/gauss/Projects/miniple-softmtp-lab/phase2/test_mixed_model.py", line 74, in test_cuda_liger
+    self.check_model('cuda','liger',dtype,True)
+  File "/home/gauss/Projects/miniple-softmtp-lab/phase2/test_mixed_model.py", line 59, in check_model
+    self.assertLess(rel,limit);self.assertLess(proj_rel,limit)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0.27087109468417253 not less than 0.05
+
+----------------------------------------------------------------------
+Ran 2 tests in 3.294s
+
+FAILED (failures=1)

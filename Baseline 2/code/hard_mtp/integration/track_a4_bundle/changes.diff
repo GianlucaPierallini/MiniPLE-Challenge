@@ -1,0 +1,37 @@
+--- a/train.py
++++ b/train.py
+@@ -166,6 +166,8 @@
+     p.add_argument("--micro-batch", type=int, default=20)
+     p.add_argument("--grad-accum", type=int, default=4)
+     p.add_argument("--seq-len", type=int, default=2048)
++    p.add_argument("--local-window", type=int, default=MiniPLEConfig.local_window,
++                   help="Local causal attention width, including current token")
+ 
+     # Muon hidden matrices and auxiliary AdamW use independent peak rates.
+     p.add_argument("--lr", type=float, default=6e-4)
+@@ -488,7 +490,7 @@
+     if args.validate_data_only:
+         print(f"Prepared data and frozen validation/tokenizer verified: {args.data_dir}")
+         return
+-    for name in ("micro_batch", "grad_accum", "seq_len", "eval_sequences",
++    for name in ("micro_batch", "grad_accum", "seq_len", "local_window", "eval_sequences",
+                  "log_interval", "ce_chunk_size"):
+         if getattr(args, name) <= 0:
+             raise ValueError(f"--{name.replace('_', '-')} must be positive")
+@@ -533,13 +535,15 @@
+         if ckpt.get("optimizer", {}).get("muon_version") != 1:
+             raise ValueError("Resume requires a MuonAdamW v1 checkpoint")
+         cfg = MiniPLEConfig.from_checkpoint(ckpt["model_config"])
++        if cfg.local_window != args.local_window:
++            raise ValueError(f"Resume local window mismatch: {cfg.local_window} vs {args.local_window}")
+         if cfg.mtp_weight != args.mtp_weight:
+             raise ValueError(f"Resume MTP weight mismatch: {cfg.mtp_weight} vs {args.mtp_weight}")
+         if cfg.vocab_size != vocab_size or cfg.max_seq_len != args.seq_len:
+             raise ValueError("Resume vocabulary/context mismatch; keep data and --seq-len unchanged")
+     else:
+         cfg = MiniPLEConfig(vocab_size=vocab_size, max_seq_len=args.seq_len,
+-                            mtp_weight=args.mtp_weight)
++                            local_window=args.local_window, mtp_weight=args.mtp_weight)
+     cfg.attn_backend = args.attn
+     cfg.loss_backend = args.loss_backend
+     cfg.gradient_checkpointing = args.grad_checkpointing

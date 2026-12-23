@@ -1,0 +1,228 @@
+model.py: OK
+train.py: OK
+attention_sinks.py: OK
+mtp_schedule.py: OK
+muon.py: OK
+sampled_softmax.py: OK
+README.md: OK
+model_a6_island.py: OK
+train_a6_island.py: OK
+test_island.py: OK
+run_a6_island_smoke.sh: OK
+trainer_changes.diff: OK
+source_expected.sha256: OK
+test_cpu_result.txt: OK
+audit_resume_island_v2.py: OK
+model_tf32_diagnostic.py: OK
+screen_a6_tf32.py: OK
+README.md: OK
+benchmark_a6_tf32.py: OK
+README.md: OK
+stage1_l2.bin: OK
+decay_l2.bin: OK
+decay_l3_qa.bin: OK
+decay_l3_style.bin: OK
+val_l2.bin: OK
+tokenizer.json: OK
+Tue Dec 15 16:01:02 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 620.73.04              KMD Version: 621.40        CUDA UMD Version: 13.5     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA GeForce RTX 3070        On  |   00000000:01:00.0  On |                  N/A |
+|  0%   43C    P8             17W /  270W |    1816MiB /   8192MiB |      2%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|    0   N/A  N/A              39      G   /Xwayland                             N/A      |
++-----------------------------------------------------------------------------------------+
+\n=== Round 1/2, independent configuration: a5 ===
+GPU: NVIDIA GeForce RTX 3070 total GiB: 7.99951171875 free GiB: 6.931640625
+PyTorch: 2.8.0+cu128 CUDA: 12.8 arm: a5
+Precision flags: matmul_tf32= True cudnn_tf32= True matmul_precision= high
+optimizer muon: 88,145,920 parameters; peak_lr=0.0008; decay=0.1
+optimizer adamw: 58,759,696 parameters; peak_lr=0.0006; decay=0.0
+sampled_10240 rep=1 warmup=True sec=3.2759 tok/s=5001.4 alloc=2.001 reserved=2.611 loss=13.5427499 grad=1.8236583
+sampled_10240 rep=2 warmup=False sec=1.3165 tok/s=12445.3 alloc=2.472 reserved=2.982 loss=13.3987350 grad=1.7195616
+sampled_10240 rep=3 warmup=False sec=1.2885 tok/s=12716.0 alloc=2.471 reserved=2.982 loss=13.2951784 grad=1.4109915
+sampled_14336 rep=1 warmup=True sec=1.2955 tok/s=12646.4 alloc=2.471 reserved=2.982 loss=11.4389594 grad=1.6854337
+sampled_14336 rep=2 warmup=False sec=1.3335 tok/s=12286.9 alloc=2.471 reserved=2.982 loss=11.3178411 grad=1.4301646
+sampled_14336 rep=3 warmup=False sec=1.2938 tok/s=12663.4 alloc=2.471 reserved=2.982 loss=11.1400073 grad=1.4413414
+full rep=1 warmup=True sec=1.4063 tok/s=11650.2 alloc=2.490 reserved=2.982 loss=10.8740075 grad=1.3589510
+full rep=2 warmup=False sec=1.4189 tok/s=11547.1 alloc=2.490 reserved=2.982 loss=10.7226088 grad=1.3177563
+full rep=3 warmup=False sec=1.4318 tok/s=11442.7 alloc=2.490 reserved=2.982 loss=10.6073940 grad=1.2878096
+RESULT_JSON {"status": "PASS", "arm": "a5", "batch": 2, "modes": {"sampled_10240": {"seconds": [1.316485979999925, 1.2884507100006886], "tokens_per_second": 12579.192471657452, "peak_allocated_GiB": 2.4716248512268066, "peak_reserved_GiB": 2.982421875, "actual_candidates": [10240]}, "sampled_14336": {"seconds": [1.3334519700001692, 1.2938089500003116], "tokens_per_second": 12472.305186952655, "peak_allocated_GiB": 2.4706177711486816, "peak_reserved_GiB": 2.982421875, "actual_candidates": [14336]}, "full": {"seconds": [1.4188842900002783, 1.431835110000975], "tokens_per_second": 11494.64236991743, "peak_allocated_GiB": 2.4899191856384277, "peak_reserved_GiB": 2.982421875, "actual_candidates": [32768]}}, "ordinary": 147456, "auxiliary": 147384, "extra_teacher_ce": 0, "updates": 9}
+\n=== Round 1/2, independent configuration: hard ===
+GPU: NVIDIA GeForce RTX 3070 total GiB: 7.99951171875 free GiB: 6.931640625
+PyTorch: 2.8.0+cu128 CUDA: 12.8 arm: hard
+Precision flags: matmul_tf32= False cudnn_tf32= False matmul_precision= highest
+optimizer muon: 88,145,920 parameters; peak_lr=0.0008; decay=0.1
+optimizer adamw: 58,759,696 parameters; peak_lr=0.0006; decay=0.0
+sampled_10240 rep=1 warmup=True sec=2.6847 tok/s=6102.7 alloc=2.001 reserved=2.611 loss=13.5427358 grad=1.8239610
+sampled_10240 rep=2 warmup=False sec=1.5529 tok/s=10550.5 alloc=2.472 reserved=2.982 loss=13.3986182 grad=1.7164655
+sampled_10240 rep=3 warmup=False sec=1.5098 tok/s=10851.8 alloc=2.471 reserved=2.982 loss=13.2950056 grad=1.4099624
+sampled_14336 rep=1 warmup=True sec=1.5183 tok/s=10791.3 alloc=2.478 reserved=2.982 loss=11.4390633 grad=1.6867557
+sampled_14336 rep=2 warmup=False sec=1.5795 tok/s=10372.9 alloc=2.478 reserved=2.982 loss=11.3182166 grad=1.4303533
+sampled_14336 rep=3 warmup=False sec=1.5332 tok/s=10685.9 alloc=2.478 reserved=2.982 loss=11.1405144 grad=1.4400429
+full rep=1 warmup=True sec=1.7074 tok/s=9596.1 alloc=2.521 reserved=2.982 loss=10.8744588 grad=1.3582100
+full rep=2 warmup=False sec=1.6981 tok/s=9648.6 alloc=2.521 reserved=2.982 loss=10.7230737 grad=1.3177451
+full rep=3 warmup=False sec=1.7258 tok/s=9493.7 alloc=2.521 reserved=2.982 loss=10.6076720 grad=1.2853498
+RESULT_JSON {"status": "PASS", "arm": "hard", "batch": 2, "modes": {"sampled_10240": {"seconds": [1.5529167000004236, 1.509791939999559], "tokens_per_second": 10699.02620577065, "peak_allocated_GiB": 2.4716248512268066, "peak_reserved_GiB": 2.982421875, "actual_candidates": [10240]}, "sampled_14336": {"seconds": [1.5794972999992751, 1.5332293799983745], "tokens_per_second": 10527.104808323467, "peak_allocated_GiB": 2.47756290435791, "peak_reserved_GiB": 2.982421875, "actual_candidates": [14336]}, "full": {"seconds": [1.6980710399984673, 1.7257785300007527], "tokens_per_second": 9570.513928860333, "peak_allocated_GiB": 2.5213708877563477, "peak_reserved_GiB": 2.982421875, "actual_candidates": [32768]}}, "ordinary": 147456, "auxiliary": 147384, "extra_teacher_ce": 0, "updates": 9}
+\n=== Round 1/2, independent configuration: soft ===
+GPU: NVIDIA GeForce RTX 3070 total GiB: 7.99951171875 free GiB: 6.931640625
+PyTorch: 2.8.0+cu128 CUDA: 12.8 arm: soft
+Precision flags: matmul_tf32= False cudnn_tf32= False matmul_precision= highest
+optimizer muon: 88,145,920 parameters; peak_lr=0.0008; decay=0.1
+optimizer adamw: 58,759,696 parameters; peak_lr=0.0006; decay=0.0
+sampled_10240 rep=1 warmup=True sec=2.6509 tok/s=6180.5 alloc=2.001 reserved=2.611 loss=13.5427358 grad=1.7926830
+sampled_10240 rep=2 warmup=False sec=1.6461 tok/s=9953.1 alloc=2.472 reserved=2.982 loss=13.3998883 grad=1.7163391
+sampled_10240 rep=3 warmup=False sec=1.6488 tok/s=9937.2 alloc=2.471 reserved=2.982 loss=13.2962139 grad=1.3898704
+sampled_14336 rep=1 warmup=True sec=1.6660 tok/s=9834.2 alloc=2.478 reserved=2.982 loss=11.4404271 grad=1.6787674
+sampled_14336 rep=2 warmup=False sec=1.7339 tok/s=9449.3 alloc=2.478 reserved=2.982 loss=11.3212264 grad=1.4274162
+sampled_14336 rep=3 warmup=False sec=1.6619 tok/s=9858.8 alloc=2.478 reserved=2.982 loss=11.1436846 grad=1.4159365
+full rep=1 warmup=True sec=1.6985 tok/s=9646.0 alloc=2.528 reserved=2.982 loss=10.8763621 grad=1.3509203
+full rep=2 warmup=False sec=1.7019 tok/s=9626.9 alloc=2.528 reserved=2.982 loss=10.7264709 grad=1.3008362
+full rep=3 warmup=False sec=1.7171 tok/s=9541.6 alloc=2.528 reserved=2.982 loss=10.6097550 grad=1.2760712
+RESULT_JSON {"status": "PASS", "arm": "soft", "batch": 2, "modes": {"sampled_10240": {"seconds": [1.6461135000008653, 1.6487513100000797], "tokens_per_second": 9945.172833962375, "peak_allocated_GiB": 2.4716248512268066, "peak_reserved_GiB": 2.982421875, "actual_candidates": [10240]}, "sampled_14336": {"seconds": [1.7338865399997303, 1.6618687199988926], "tokens_per_second": 9649.694247992798, "peak_allocated_GiB": 2.47756290435791, "peak_reserved_GiB": 2.982421875, "actual_candidates": [14336]}, "full": {"seconds": [1.7018907300007413, 1.7171198100004403], "tokens_per_second": 9584.059369407114, "peak_allocated_GiB": 2.5275964736938477, "peak_reserved_GiB": 2.982421875, "actual_candidates": [32768]}}, "ordinary": 147456, "auxiliary": 147384, "extra_teacher_ce": 98256, "updates": 9}
+\n=== Round 1/2, independent configuration: hard_tf32 ===
+GPU: NVIDIA GeForce RTX 3070 total GiB: 7.99951171875 free GiB: 6.931640625
+PyTorch: 2.8.0+cu128 CUDA: 12.8 arm: hard_tf32
+Precision flags: matmul_tf32= True cudnn_tf32= False matmul_precision= high
+optimizer muon: 88,145,920 parameters; peak_lr=0.0008; decay=0.1
+optimizer adamw: 58,759,696 parameters; peak_lr=0.0006; decay=0.0
+sampled_10240 rep=1 warmup=True sec=2.5923 tok/s=6320.3 alloc=2.001 reserved=2.611 loss=13.5427334 grad=1.8237785
+sampled_10240 rep=2 warmup=False sec=1.5288 tok/s=10716.9 alloc=2.472 reserved=2.982 loss=13.3984170 grad=1.7188370
+sampled_10240 rep=3 warmup=False sec=1.5302 tok/s=10707.1 alloc=2.471 reserved=2.982 loss=13.2949822 grad=1.4086306
+sampled_14336 rep=1 warmup=True sec=1.5769 tok/s=10390.1 alloc=2.478 reserved=2.982 loss=11.4387462 grad=1.6851814
+sampled_14336 rep=2 warmup=False sec=1.5709 tok/s=10429.6 alloc=2.478 reserved=2.982 loss=11.3175948 grad=1.4225502
+sampled_14336 rep=3 warmup=False sec=1.5218 tok/s=10765.9 alloc=2.478 reserved=2.982 loss=11.1400819 grad=1.4408377
+full rep=1 warmup=True sec=1.7189 tok/s=9531.7 alloc=2.521 reserved=2.982 loss=10.8742733 grad=1.3571494
+full rep=2 warmup=False sec=1.7114 tok/s=9573.2 alloc=2.521 reserved=2.982 loss=10.7226193 grad=1.3140751
+full rep=3 warmup=False sec=1.7323 tok/s=9458.0 alloc=2.521 reserved=2.982 loss=10.6074386 grad=1.2864205
+RESULT_JSON {"status": "PASS", "arm": "hard_tf32", "batch": 2, "modes": {"sampled_10240": {"seconds": [1.5287992200010194, 1.5301983600002131], "tokens_per_second": 10712.005859117678, "peak_allocated_GiB": 2.4716248512268066, "peak_reserved_GiB": 2.982421875, "actual_candidates": [10240]}, "sampled_14336": {"seconds": [1.5709119300008751, 1.5218382599996403], "tokens_per_second": 10595.100796031165, "peak_allocated_GiB": 2.47756290435791, "peak_reserved_GiB": 2.982421875, "actual_candidates": [14336]}, "full": {"seconds": [1.7114479200008645, 1.7322944400002598], "tokens_per_second": 9515.229821080256, "peak_allocated_GiB": 2.5213708877563477, "peak_reserved_GiB": 2.982421875, "actual_candidates": [32768]}}, "ordinary": 147456, "auxiliary": 147384, "extra_teacher_ce": 0, "updates": 9}
+\n=== Round 1/2, independent configuration: soft_tf32 ===
+GPU: NVIDIA GeForce RTX 3070 total GiB: 7.99951171875 free GiB: 6.931640625
+PyTorch: 2.8.0+cu128 CUDA: 12.8 arm: soft_tf32
+Precision flags: matmul_tf32= True cudnn_tf32= False matmul_precision= high
+optimizer muon: 88,145,920 parameters; peak_lr=0.0008; decay=0.1
+optimizer adamw: 58,759,696 parameters; peak_lr=0.0006; decay=0.0
+sampled_10240 rep=1 warmup=True sec=2.7847 tok/s=5883.5 alloc=2.001 reserved=2.611 loss=13.5427334 grad=1.7922132
+sampled_10240 rep=2 warmup=False sec=1.6827 tok/s=9736.9 alloc=2.472 reserved=2.982 loss=13.3998713 grad=1.7166234
+sampled_10240 rep=3 warmup=False sec=1.6599 tok/s=9870.7 alloc=2.471 reserved=2.982 loss=13.2963216 grad=1.3890305
+sampled_14336 rep=1 warmup=True sec=1.6545 tok/s=9902.4 alloc=2.478 reserved=2.982 loss=11.4404624 grad=1.6777449
+sampled_14336 rep=2 warmup=False sec=1.6913 tok/s=9687.5 alloc=2.478 reserved=2.982 loss=11.3211241 grad=1.4226569
+sampled_14336 rep=3 warmup=False sec=1.6628 tok/s=9853.3 alloc=2.478 reserved=2.982 loss=11.1431291 grad=1.4128381
+full rep=1 warmup=True sec=1.6950 tok/s=9666.3 alloc=2.528 reserved=2.982 loss=10.8763394 grad=1.3533548
+full rep=2 warmup=False sec=1.6893 tok/s=9698.5 alloc=2.528 reserved=2.982 loss=10.7261977 grad=1.3020777
+full rep=3 warmup=False sec=1.6868 tok/s=9713.2 alloc=2.528 reserved=2.982 loss=10.6096222 grad=1.2739103
+RESULT_JSON {"status": "PASS", "arm": "soft_tf32", "batch": 2, "modes": {"sampled_10240": {"seconds": [1.6826657399997202, 1.6598674800006847], "tokens_per_second": 9803.34310633898, "peak_allocated_GiB": 2.4716248512268066, "peak_reserved_GiB": 2.982421875, "actual_candidates": [10240]}, "sampled_14336": {"seconds": [1.69125146999977, 1.66279607999968], "tokens_per_second": 9769.688566283257, "peak_allocated_GiB": 2.47756290435791, "peak_reserved_GiB": 2.982421875, "actual_candidates": [14336]}, "full": {"seconds": [1.6893258300005982, 1.6867754099985177], "tokens_per_second": 9705.87007633947, "peak_allocated_GiB": 2.5275964736938477, "peak_reserved_GiB": 2.982421875, "actual_candidates": [32768]}}, "ordinary": 147456, "auxiliary": 147384, "extra_teacher_ce": 98256, "updates": 9}
+\n=== Round 2/2, independent configuration: soft_tf32 ===
+GPU: NVIDIA GeForce RTX 3070 total GiB: 7.99951171875 free GiB: 6.931640625
+PyTorch: 2.8.0+cu128 CUDA: 12.8 arm: soft_tf32
+Precision flags: matmul_tf32= True cudnn_tf32= False matmul_precision= high
+optimizer muon: 88,145,920 parameters; peak_lr=0.0008; decay=0.1
+optimizer adamw: 58,759,696 parameters; peak_lr=0.0006; decay=0.0
+sampled_10240 rep=1 warmup=True sec=2.6929 tok/s=6084.2 alloc=2.001 reserved=2.611 loss=13.5427334 grad=1.7922132
+sampled_10240 rep=2 warmup=False sec=1.6504 tok/s=9927.4 alloc=2.472 reserved=2.982 loss=13.3998713 grad=1.7166231
+sampled_10240 rep=3 warmup=False sec=1.6486 tok/s=9937.9 alloc=2.471 reserved=2.982 loss=13.2962983 grad=1.3884083
+sampled_14336 rep=1 warmup=True sec=1.6507 tok/s=9925.7 alloc=2.478 reserved=2.982 loss=11.4402869 grad=1.6785111
+sampled_14336 rep=2 warmup=False sec=1.6911 tok/s=9688.1 alloc=2.478 reserved=2.982 loss=11.3211067 grad=1.4238127
+sampled_14336 rep=3 warmup=False sec=1.6459 tok/s=9954.5 alloc=2.478 reserved=2.982 loss=11.1431544 grad=1.4121954
+full rep=1 warmup=True sec=1.6905 tok/s=9691.6 alloc=2.528 reserved=2.982 loss=10.8762002 grad=1.3519779
+full rep=2 warmup=False sec=1.6977 tok/s=9650.7 alloc=2.528 reserved=2.982 loss=10.7262897 grad=1.3005551
+full rep=3 warmup=False sec=1.6969 tok/s=9655.3 alloc=2.528 reserved=2.982 loss=10.6095202 grad=1.2762346
+RESULT_JSON {"status": "PASS", "arm": "soft_tf32", "batch": 2, "modes": {"sampled_10240": {"seconds": [1.6503831900008663, 1.648640429999432], "tokens_per_second": 9932.635765729085, "peak_allocated_GiB": 2.4716248512268066, "peak_reserved_GiB": 2.982421875, "actual_candidates": [10240]}, "sampled_14336": {"seconds": [1.6911454500004766, 1.6458857099987654], "tokens_per_second": 9819.506749828324, "peak_allocated_GiB": 2.47756290435791, "peak_reserved_GiB": 2.982421875, "actual_candidates": [14336]}, "full": {"seconds": [1.6977065400005813, 1.6968995099996391], "tokens_per_second": 9652.961055671798, "peak_allocated_GiB": 2.5275964736938477, "peak_reserved_GiB": 2.982421875, "actual_candidates": [32768]}}, "ordinary": 147456, "auxiliary": 147384, "extra_teacher_ce": 98256, "updates": 9}
+\n=== Round 2/2, independent configuration: hard_tf32 ===
+GPU: NVIDIA GeForce RTX 3070 total GiB: 7.99951171875 free GiB: 6.931640625
+PyTorch: 2.8.0+cu128 CUDA: 12.8 arm: hard_tf32
+Precision flags: matmul_tf32= True cudnn_tf32= False matmul_precision= high
+optimizer muon: 88,145,920 parameters; peak_lr=0.0008; decay=0.1
+optimizer adamw: 58,759,696 parameters; peak_lr=0.0006; decay=0.0
+sampled_10240 rep=1 warmup=True sec=2.6163 tok/s=6262.2 alloc=2.001 reserved=2.611 loss=13.5427334 grad=1.8237785
+sampled_10240 rep=2 warmup=False sec=1.4925 tok/s=10977.4 alloc=2.472 reserved=2.982 loss=13.3984170 grad=1.7188370
+sampled_10240 rep=3 warmup=False sec=1.4760 tok/s=11100.0 alloc=2.471 reserved=2.982 loss=13.2949634 grad=1.4084285
+sampled_14336 rep=1 warmup=True sec=1.5052 tok/s=10885.1 alloc=2.478 reserved=2.982 loss=11.4386392 grad=1.6848315
+sampled_14336 rep=2 warmup=False sec=1.5454 tok/s=10602.1 alloc=2.478 reserved=2.982 loss=11.3175557 grad=1.4232091
+sampled_14336 rep=3 warmup=False sec=1.5143 tok/s=10819.5 alloc=2.478 reserved=2.982 loss=11.1400609 grad=1.4419746
+full rep=1 warmup=True sec=1.7035 tok/s=9618.0 alloc=2.521 reserved=2.982 loss=10.8740897 grad=1.3566107
+full rep=2 warmup=False sec=1.6991 tok/s=9643.0 alloc=2.521 reserved=2.982 loss=10.7226608 grad=1.3115301
+full rep=3 warmup=False sec=1.6966 tok/s=9657.1 alloc=2.521 reserved=2.982 loss=10.6073730 grad=1.2856271
+RESULT_JSON {"status": "PASS", "arm": "hard_tf32", "batch": 2, "modes": {"sampled_10240": {"seconds": [1.492517160000716, 1.4760305999989214], "tokens_per_second": 11038.394073202986, "peak_allocated_GiB": 2.4716248512268066, "peak_reserved_GiB": 2.982421875, "actual_candidates": [10240]}, "sampled_14336": {"seconds": [1.5453510299994377, 1.514308229998278], "tokens_per_second": 10709.68928743538, "peak_allocated_GiB": 2.47756290435791, "peak_reserved_GiB": 2.982421875, "actual_candidates": [14336]}, "full": {"seconds": [1.6990557299995999, 1.6965744299996004], "tokens_per_second": 9650.049756893348, "peak_allocated_GiB": 2.5213708877563477, "peak_reserved_GiB": 2.982421875, "actual_candidates": [32768]}}, "ordinary": 147456, "auxiliary": 147384, "extra_teacher_ce": 0, "updates": 9}
+\n=== Round 2/2, independent configuration: soft ===
+GPU: NVIDIA GeForce RTX 3070 total GiB: 7.99951171875 free GiB: 6.931640625
+PyTorch: 2.8.0+cu128 CUDA: 12.8 arm: soft
+Precision flags: matmul_tf32= False cudnn_tf32= False matmul_precision= highest
+optimizer muon: 88,145,920 parameters; peak_lr=0.0008; decay=0.1
+optimizer adamw: 58,759,696 parameters; peak_lr=0.0006; decay=0.0
+sampled_10240 rep=1 warmup=True sec=2.6352 tok/s=6217.3 alloc=2.001 reserved=2.611 loss=13.5427358 grad=1.7926830
+sampled_10240 rep=2 warmup=False sec=1.6201 tok/s=10112.8 alloc=2.472 reserved=2.982 loss=13.3998883 grad=1.7163391
+sampled_10240 rep=3 warmup=False sec=1.6174 tok/s=10130.1 alloc=2.471 reserved=2.982 loss=13.2962954 grad=1.3898116
+sampled_14336 rep=1 warmup=True sec=1.6521 tok/s=9916.9 alloc=2.478 reserved=2.982 loss=11.4404964 grad=1.6793371
+sampled_14336 rep=2 warmup=False sec=1.6874 tok/s=9709.8 alloc=2.478 reserved=2.982 loss=11.3212342 grad=1.4279972
+sampled_14336 rep=3 warmup=False sec=1.6418 tok/s=9979.5 alloc=2.478 reserved=2.982 loss=11.1434774 grad=1.4134849
+full rep=1 warmup=True sec=1.6656 tok/s=9836.4 alloc=2.528 reserved=2.982 loss=10.8762782 grad=1.3503267
+full rep=2 warmup=False sec=1.6751 tok/s=9781.1 alloc=2.528 reserved=2.982 loss=10.7264287 grad=1.3021364
+full rep=3 warmup=False sec=1.6771 tok/s=9769.1 alloc=2.528 reserved=2.982 loss=10.6096976 grad=1.2734473
+RESULT_JSON {"status": "PASS", "arm": "soft", "batch": 2, "modes": {"sampled_10240": {"seconds": [1.6201287000003504, 1.6173617399999785], "tokens_per_second": 10121.419848886619, "peak_allocated_GiB": 2.4716248512268066, "peak_reserved_GiB": 2.982421875, "actual_candidates": [10240]}, "sampled_14336": {"seconds": [1.6873738200010848, 1.641764609999882], "tokens_per_second": 9842.786861821929, "peak_allocated_GiB": 2.47756290435791, "peak_reserved_GiB": 2.982421875, "actual_candidates": [14336]}, "full": {"seconds": [1.6750601100011409, 1.6771216500001174], "tokens_per_second": 9775.126274772076, "peak_allocated_GiB": 2.5275964736938477, "peak_reserved_GiB": 2.982421875, "actual_candidates": [32768]}}, "ordinary": 147456, "auxiliary": 147384, "extra_teacher_ce": 98256, "updates": 9}
+\n=== Round 2/2, independent configuration: hard ===
+GPU: NVIDIA GeForce RTX 3070 total GiB: 7.99951171875 free GiB: 6.931640625
+PyTorch: 2.8.0+cu128 CUDA: 12.8 arm: hard
+Precision flags: matmul_tf32= False cudnn_tf32= False matmul_precision= highest
+optimizer muon: 88,145,920 parameters; peak_lr=0.0008; decay=0.1
+optimizer adamw: 58,759,696 parameters; peak_lr=0.0006; decay=0.0
+sampled_10240 rep=1 warmup=True sec=2.5059 tok/s=6538.1 alloc=2.001 reserved=2.611 loss=13.5427358 grad=1.8239610
+sampled_10240 rep=2 warmup=False sec=1.4756 tok/s=11103.3 alloc=2.472 reserved=2.982 loss=13.3986182 grad=1.7164655
+sampled_10240 rep=3 warmup=False sec=1.4733 tok/s=11120.9 alloc=2.471 reserved=2.982 loss=13.2949951 grad=1.4096606
+sampled_14336 rep=1 warmup=True sec=1.5045 tok/s=10890.3 alloc=2.478 reserved=2.982 loss=11.4389904 grad=1.6868141
+sampled_14336 rep=2 warmup=False sec=1.5512 tok/s=10562.4 alloc=2.478 reserved=2.982 loss=11.3182130 grad=1.4332297
+sampled_14336 rep=3 warmup=False sec=1.5181 tok/s=10792.3 alloc=2.478 reserved=2.982 loss=11.1405318 grad=1.4410695
+full rep=1 warmup=True sec=1.6755 tok/s=9778.6 alloc=2.521 reserved=2.982 loss=10.8745713 grad=1.3601836
+full rep=2 warmup=False sec=1.6763 tok/s=9773.6 alloc=2.521 reserved=2.982 loss=10.7229953 grad=1.3167312
+full rep=3 warmup=False sec=1.6812 tok/s=9745.3 alloc=2.521 reserved=2.982 loss=10.6079028 grad=1.2861192
+RESULT_JSON {"status": "PASS", "arm": "hard", "batch": 2, "modes": {"sampled_10240": {"seconds": [1.475595539999631, 1.4732568899999023], "tokens_per_second": 11112.119299915319, "peak_allocated_GiB": 2.4716248512268066, "peak_reserved_GiB": 2.982421875, "actual_candidates": [10240]}, "sampled_14336": {"seconds": [1.5511618800010183, 1.5181179299997893], "tokens_per_second": 10676.120141679548, "peak_allocated_GiB": 2.47756290435791, "peak_reserved_GiB": 2.982421875, "actual_candidates": [14336]}, "full": {"seconds": [1.6763461199989251, 1.6812123299987434], "tokens_per_second": 9759.472690646013, "peak_allocated_GiB": 2.5213708877563477, "peak_reserved_GiB": 2.982421875, "actual_candidates": [32768]}}, "ordinary": 147456, "auxiliary": 147384, "extra_teacher_ce": 0, "updates": 9}
+\n=== Round 2/2, independent configuration: a5 ===
+GPU: NVIDIA GeForce RTX 3070 total GiB: 7.99951171875 free GiB: 6.931640625
+PyTorch: 2.8.0+cu128 CUDA: 12.8 arm: a5
+Precision flags: matmul_tf32= True cudnn_tf32= True matmul_precision= high
+optimizer muon: 88,145,920 parameters; peak_lr=0.0008; decay=0.1
+optimizer adamw: 58,759,696 parameters; peak_lr=0.0006; decay=0.0
+sampled_10240 rep=1 warmup=True sec=2.3317 tok/s=7026.6 alloc=2.001 reserved=2.611 loss=13.5427499 grad=1.8236583
+sampled_10240 rep=2 warmup=False sec=1.3447 tok/s=12183.9 alloc=2.472 reserved=2.982 loss=13.3987350 grad=1.7195616
+sampled_10240 rep=3 warmup=False sec=1.3181 tok/s=12429.9 alloc=2.471 reserved=2.982 loss=13.2951920 grad=1.4106915
+sampled_14336 rep=1 warmup=True sec=1.3249 tok/s=12366.3 alloc=2.471 reserved=2.982 loss=11.4390213 grad=1.6864998
+sampled_14336 rep=2 warmup=False sec=1.3824 tok/s=11851.6 alloc=2.471 reserved=2.982 loss=11.3180025 grad=1.4300420
+sampled_14336 rep=3 warmup=False sec=1.3461 tok/s=12171.6 alloc=2.471 reserved=2.982 loss=11.1401303 grad=1.4418000
+full rep=1 warmup=True sec=1.4360 tok/s=11409.8 alloc=2.490 reserved=2.982 loss=10.8740077 grad=1.3576499
+full rep=2 warmup=False sec=1.4295 tok/s=11461.5 alloc=2.490 reserved=2.982 loss=10.7226219 grad=1.3191700
+full rep=3 warmup=False sec=1.4474 tok/s=11319.3 alloc=2.490 reserved=2.982 loss=10.6071639 grad=1.2859762
+RESULT_JSON {"status": "PASS", "arm": "a5", "batch": 2, "modes": {"sampled_10240": {"seconds": [1.344730589999017, 1.318114620000415], "tokens_per_second": 12305.634543438968, "peak_allocated_GiB": 2.4716248512268066, "peak_reserved_GiB": 2.982421875, "actual_candidates": [10240]}, "sampled_14336": {"seconds": [1.3824292499994044, 1.3460790600001928], "tokens_per_second": 12009.492468800594, "peak_allocated_GiB": 2.4706177711486816, "peak_reserved_GiB": 2.982421875, "actual_candidates": [14336]}, "full": {"seconds": [1.4294763900015823, 1.4474452499998733], "tokens_per_second": 11389.952212943632, "peak_allocated_GiB": 2.4899191856384277, "peak_reserved_GiB": 2.982421875, "actual_candidates": [32768]}}, "ordinary": 147456, "auxiliary": 147384, "extra_teacher_ce": 0, "updates": 9}
+\n=== SUMMARY ===
+{"status": "PASS", "arm": "a5", "batch": 2, "modes": {"sampled_10240": {"seconds": [1.316485979999925, 1.2884507100006886], "tokens_per_second": 12579.192471657452, "peak_allocated_GiB": 2.4716248512268066, "peak_reserved_GiB": 2.982421875, "actual_candidates": [10240]}, "sampled_14336": {"seconds": [1.3334519700001692, 1.2938089500003116], "tokens_per_second": 12472.305186952655, "peak_allocated_GiB": 2.4706177711486816, "peak_reserved_GiB": 2.982421875, "actual_candidates": [14336]}, "full": {"seconds": [1.4188842900002783, 1.431835110000975], "tokens_per_second": 11494.64236991743, "peak_allocated_GiB": 2.4899191856384277, "peak_reserved_GiB": 2.982421875, "actual_candidates": [32768]}}, "ordinary": 147456, "auxiliary": 147384, "extra_teacher_ce": 0, "updates": 9, "round": 1}
+{"status": "PASS", "arm": "hard", "batch": 2, "modes": {"sampled_10240": {"seconds": [1.5529167000004236, 1.509791939999559], "tokens_per_second": 10699.02620577065, "peak_allocated_GiB": 2.4716248512268066, "peak_reserved_GiB": 2.982421875, "actual_candidates": [10240]}, "sampled_14336": {"seconds": [1.5794972999992751, 1.5332293799983745], "tokens_per_second": 10527.104808323467, "peak_allocated_GiB": 2.47756290435791, "peak_reserved_GiB": 2.982421875, "actual_candidates": [14336]}, "full": {"seconds": [1.6980710399984673, 1.7257785300007527], "tokens_per_second": 9570.513928860333, "peak_allocated_GiB": 2.5213708877563477, "peak_reserved_GiB": 2.982421875, "actual_candidates": [32768]}}, "ordinary": 147456, "auxiliary": 147384, "extra_teacher_ce": 0, "updates": 9, "round": 1}
+{"status": "PASS", "arm": "soft", "batch": 2, "modes": {"sampled_10240": {"seconds": [1.6461135000008653, 1.6487513100000797], "tokens_per_second": 9945.172833962375, "peak_allocated_GiB": 2.4716248512268066, "peak_reserved_GiB": 2.982421875, "actual_candidates": [10240]}, "sampled_14336": {"seconds": [1.7338865399997303, 1.6618687199988926], "tokens_per_second": 9649.694247992798, "peak_allocated_GiB": 2.47756290435791, "peak_reserved_GiB": 2.982421875, "actual_candidates": [14336]}, "full": {"seconds": [1.7018907300007413, 1.7171198100004403], "tokens_per_second": 9584.059369407114, "peak_allocated_GiB": 2.5275964736938477, "peak_reserved_GiB": 2.982421875, "actual_candidates": [32768]}}, "ordinary": 147456, "auxiliary": 147384, "extra_teacher_ce": 98256, "updates": 9, "round": 1}
+{"status": "PASS", "arm": "hard_tf32", "batch": 2, "modes": {"sampled_10240": {"seconds": [1.5287992200010194, 1.5301983600002131], "tokens_per_second": 10712.005859117678, "peak_allocated_GiB": 2.4716248512268066, "peak_reserved_GiB": 2.982421875, "actual_candidates": [10240]}, "sampled_14336": {"seconds": [1.5709119300008751, 1.5218382599996403], "tokens_per_second": 10595.100796031165, "peak_allocated_GiB": 2.47756290435791, "peak_reserved_GiB": 2.982421875, "actual_candidates": [14336]}, "full": {"seconds": [1.7114479200008645, 1.7322944400002598], "tokens_per_second": 9515.229821080256, "peak_allocated_GiB": 2.5213708877563477, "peak_reserved_GiB": 2.982421875, "actual_candidates": [32768]}}, "ordinary": 147456, "auxiliary": 147384, "extra_teacher_ce": 0, "updates": 9, "round": 1}
+{"status": "PASS", "arm": "soft_tf32", "batch": 2, "modes": {"sampled_10240": {"seconds": [1.6826657399997202, 1.6598674800006847], "tokens_per_second": 9803.34310633898, "peak_allocated_GiB": 2.4716248512268066, "peak_reserved_GiB": 2.982421875, "actual_candidates": [10240]}, "sampled_14336": {"seconds": [1.69125146999977, 1.66279607999968], "tokens_per_second": 9769.688566283257, "peak_allocated_GiB": 2.47756290435791, "peak_reserved_GiB": 2.982421875, "actual_candidates": [14336]}, "full": {"seconds": [1.6893258300005982, 1.6867754099985177], "tokens_per_second": 9705.87007633947, "peak_allocated_GiB": 2.5275964736938477, "peak_reserved_GiB": 2.982421875, "actual_candidates": [32768]}}, "ordinary": 147456, "auxiliary": 147384, "extra_teacher_ce": 98256, "updates": 9, "round": 1}
+{"status": "PASS", "arm": "soft_tf32", "batch": 2, "modes": {"sampled_10240": {"seconds": [1.6503831900008663, 1.648640429999432], "tokens_per_second": 9932.635765729085, "peak_allocated_GiB": 2.4716248512268066, "peak_reserved_GiB": 2.982421875, "actual_candidates": [10240]}, "sampled_14336": {"seconds": [1.6911454500004766, 1.6458857099987654], "tokens_per_second": 9819.506749828324, "peak_allocated_GiB": 2.47756290435791, "peak_reserved_GiB": 2.982421875, "actual_candidates": [14336]}, "full": {"seconds": [1.6977065400005813, 1.6968995099996391], "tokens_per_second": 9652.961055671798, "peak_allocated_GiB": 2.5275964736938477, "peak_reserved_GiB": 2.982421875, "actual_candidates": [32768]}}, "ordinary": 147456, "auxiliary": 147384, "extra_teacher_ce": 98256, "updates": 9, "round": 2}
+{"status": "PASS", "arm": "hard_tf32", "batch": 2, "modes": {"sampled_10240": {"seconds": [1.492517160000716, 1.4760305999989214], "tokens_per_second": 11038.394073202986, "peak_allocated_GiB": 2.4716248512268066, "peak_reserved_GiB": 2.982421875, "actual_candidates": [10240]}, "sampled_14336": {"seconds": [1.5453510299994377, 1.514308229998278], "tokens_per_second": 10709.68928743538, "peak_allocated_GiB": 2.47756290435791, "peak_reserved_GiB": 2.982421875, "actual_candidates": [14336]}, "full": {"seconds": [1.6990557299995999, 1.6965744299996004], "tokens_per_second": 9650.049756893348, "peak_allocated_GiB": 2.5213708877563477, "peak_reserved_GiB": 2.982421875, "actual_candidates": [32768]}}, "ordinary": 147456, "auxiliary": 147384, "extra_teacher_ce": 0, "updates": 9, "round": 2}
+{"status": "PASS", "arm": "soft", "batch": 2, "modes": {"sampled_10240": {"seconds": [1.6201287000003504, 1.6173617399999785], "tokens_per_second": 10121.419848886619, "peak_allocated_GiB": 2.4716248512268066, "peak_reserved_GiB": 2.982421875, "actual_candidates": [10240]}, "sampled_14336": {"seconds": [1.6873738200010848, 1.641764609999882], "tokens_per_second": 9842.786861821929, "peak_allocated_GiB": 2.47756290435791, "peak_reserved_GiB": 2.982421875, "actual_candidates": [14336]}, "full": {"seconds": [1.6750601100011409, 1.6771216500001174], "tokens_per_second": 9775.126274772076, "peak_allocated_GiB": 2.5275964736938477, "peak_reserved_GiB": 2.982421875, "actual_candidates": [32768]}}, "ordinary": 147456, "auxiliary": 147384, "extra_teacher_ce": 98256, "updates": 9, "round": 2}
+{"status": "PASS", "arm": "hard", "batch": 2, "modes": {"sampled_10240": {"seconds": [1.475595539999631, 1.4732568899999023], "tokens_per_second": 11112.119299915319, "peak_allocated_GiB": 2.4716248512268066, "peak_reserved_GiB": 2.982421875, "actual_candidates": [10240]}, "sampled_14336": {"seconds": [1.5511618800010183, 1.5181179299997893], "tokens_per_second": 10676.120141679548, "peak_allocated_GiB": 2.47756290435791, "peak_reserved_GiB": 2.982421875, "actual_candidates": [14336]}, "full": {"seconds": [1.6763461199989251, 1.6812123299987434], "tokens_per_second": 9759.472690646013, "peak_allocated_GiB": 2.5213708877563477, "peak_reserved_GiB": 2.982421875, "actual_candidates": [32768]}}, "ordinary": 147456, "auxiliary": 147384, "extra_teacher_ce": 0, "updates": 9, "round": 2}
+{"status": "PASS", "arm": "a5", "batch": 2, "modes": {"sampled_10240": {"seconds": [1.344730589999017, 1.318114620000415], "tokens_per_second": 12305.634543438968, "peak_allocated_GiB": 2.4716248512268066, "peak_reserved_GiB": 2.982421875, "actual_candidates": [10240]}, "sampled_14336": {"seconds": [1.3824292499994044, 1.3460790600001928], "tokens_per_second": 12009.492468800594, "peak_allocated_GiB": 2.4706177711486816, "peak_reserved_GiB": 2.982421875, "actual_candidates": [14336]}, "full": {"seconds": [1.4294763900015823, 1.4474452499998733], "tokens_per_second": 11389.952212943632, "peak_allocated_GiB": 2.4899191856384277, "peak_reserved_GiB": 2.982421875, "actual_candidates": [32768]}}, "ordinary": 147456, "auxiliary": 147384, "extra_teacher_ce": 0, "updates": 9, "round": 2}
+Diagnostic completed ordinary 1474560
+Diagnostic completed auxiliary 1473840
+Diagnostic completed extra_teacher_ce 393024
+Diagnostic completed updates 90
+AGGREGATE_JSON {"arm": "a5", "modes": {"sampled_10240": {"seconds": [1.316485979999925, 1.2884507100006886, 1.344730589999017, 1.318114620000415], "mean_seconds": 1.3169454750000114, "tokens_per_second": 12440.909901755696, "peak_allocated_GiB": 2.4716248512268066, "peak_reserved_GiB": 2.982421875}, "sampled_14336": {"seconds": [1.3334519700001692, 1.2938089500003116, 1.3824292499994044, 1.3460790600001928], "mean_seconds": 1.3389423075000195, "tokens_per_second": 12236.524238741154, "peak_allocated_GiB": 2.4706177711486816, "peak_reserved_GiB": 2.982421875}, "full": {"seconds": [1.4188842900002783, 1.431835110000975, 1.4294763900015823, 1.4474452499998733], "mean_seconds": 1.4319102600006772, "tokens_per_second": 11442.05782839509, "peak_allocated_GiB": 2.4899191856384277, "peak_reserved_GiB": 2.982421875}}, "weighted_seconds": 1.3542944987252121, "weighted_tokens_per_second": 12097.811824106311}
+AGGREGATE_JSON {"arm": "hard", "modes": {"sampled_10240": {"seconds": [1.5529167000004236, 1.509791939999559, 1.475595539999631, 1.4732568899999023], "mean_seconds": 1.502890267499879, "tokens_per_second": 10901.660855955553, "peak_allocated_GiB": 2.4716248512268066, "peak_reserved_GiB": 2.982421875}, "sampled_14336": {"seconds": [1.5794972999992751, 1.5332293799983745, 1.5511618800010183, 1.5181179299997893], "mean_seconds": 1.5455016224996143, "tokens_per_second": 10601.08883839369, "peak_allocated_GiB": 2.47756290435791, "peak_reserved_GiB": 2.982421875}, "full": {"seconds": [1.6980710399984673, 1.7257785300007527, 1.6763461199989251, 1.6812123299987434], "mean_seconds": 1.6953520049992221, "tokens_per_second": 9664.06973400637, "peak_allocated_GiB": 2.5213708877563477, "peak_reserved_GiB": 2.982421875}}, "weighted_seconds": 1.5661682648996473, "weighted_tokens_per_second": 10461.200349408056}
+AGGREGATE_JSON {"arm": "soft", "modes": {"sampled_10240": {"seconds": [1.6461135000008653, 1.6487513100000797, 1.6201287000003504, 1.6173617399999785], "mean_seconds": 1.6330888125003185, "tokens_per_second": 10032.52234329834, "peak_allocated_GiB": 2.4716248512268066, "peak_reserved_GiB": 2.982421875}, "sampled_14336": {"seconds": [1.7338865399997303, 1.6618687199988926, 1.6873738200010848, 1.641764609999882], "mean_seconds": 1.6812234224998974, "tokens_per_second": 9745.2841667158, "peak_allocated_GiB": 2.47756290435791, "peak_reserved_GiB": 2.982421875}, "full": {"seconds": [1.7018907300007413, 1.7171198100004403, 1.6750601100011409, 1.6771216500001174], "mean_seconds": 1.69279807500061, "tokens_per_second": 9678.649947657872, "peak_allocated_GiB": 2.5275964736938477, "peak_reserved_GiB": 2.982421875}}, "weighted_seconds": 1.657259090550351, "weighted_tokens_per_second": 9886.203125040103}
+AGGREGATE_JSON {"arm": "hard_tf32", "modes": {"sampled_10240": {"seconds": [1.5287992200010194, 1.5301983600002131, 1.492517160000716, 1.4760305999989214], "mean_seconds": 1.5068863350002175, "tokens_per_second": 10872.751062539588, "peak_allocated_GiB": 2.4716248512268066, "peak_reserved_GiB": 2.982421875}, "sampled_14336": {"seconds": [1.5709119300008751, 1.5218382599996403, 1.5453510299994377, 1.514308229998278], "mean_seconds": 1.5381023624995578, "tokens_per_second": 10652.086882809603, "peak_allocated_GiB": 2.47756290435791, "peak_reserved_GiB": 2.982421875}, "full": {"seconds": [1.7114479200008645, 1.7322944400002598, 1.6990557299995999, 1.6965744299996004], "mean_seconds": 1.7098431300000811, "tokens_per_second": 9582.165587318657, "peak_allocated_GiB": 2.5213708877563477, "peak_reserved_GiB": 2.982421875}}, "weighted_seconds": 1.5718314570750906, "weighted_tokens_per_second": 10423.509420334303}
+AGGREGATE_JSON {"arm": "soft_tf32", "modes": {"sampled_10240": {"seconds": [1.6826657399997202, 1.6598674800006847, 1.6503831900008663, 1.648640429999432], "mean_seconds": 1.6603892100001758, "tokens_per_second": 9867.565930519548, "peak_allocated_GiB": 2.4716248512268066, "peak_reserved_GiB": 2.982421875}, "sampled_14336": {"seconds": [1.69125146999977, 1.66279607999968, 1.6911454500004766, 1.6458857099987654], "mean_seconds": 1.672769677499673, "tokens_per_second": 9794.534310598898, "peak_allocated_GiB": 2.47756290435791, "peak_reserved_GiB": 2.982421875}, "full": {"seconds": [1.6893258300005982, 1.6867754099985177, 1.6977065400005813, 1.6968995099996391], "mean_seconds": 1.692676822499834, "tokens_per_second": 9679.343264004317, "peak_allocated_GiB": 2.5275964736938477, "peak_reserved_GiB": 2.982421875}}, "weighted_seconds": 1.6716849545250079, "weighted_tokens_per_second": 9800.889788264767}
+COMPARISON_JSON {"hard_tf32_time_reduction_pct": -0.36159538552558157, "soft_tf32_time_reduction_pct": -0.8704652191629414, "strict_soft_overhead_vs_a5_pct": 22.37065808879215, "tf32_soft_overhead_vs_a5_pct": 23.4358521059159, "schedule_weights": {"sampled_10240": 0.57, "sampled_14336": 0.13, "full": 0.3}}
+TF32 PERFORMANCE BENCHMARK COMPLETE — diagnostic only; actual kernels not profiled; no training authorization.
