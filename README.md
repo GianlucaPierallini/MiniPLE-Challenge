@@ -6,6 +6,5 @@ This project investigates architectural and training modifications to MiniPLE un
 
 ## Repository structure
 
-- `Baseline 1/` — Baseline analysis and individual experiments A1–A5.
-- `experimental_artifacts/` — Modified source code, experimental results, training logs and source code differences.
-
+- `Baseline 1/notebooks/` — Baseline analysis and individual experiments A1–A5.
+- `Baseline 1/experimental_artifacts/` — Modified source code, experimental results, training logs and source code differences.
