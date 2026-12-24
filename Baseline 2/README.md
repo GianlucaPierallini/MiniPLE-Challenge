@@ -45,16 +45,13 @@ results index without training. Expected: 65 completed quality pilots
 (56 local, 2 matched remote controls, 4 local Soft-MTP pilots, 3 remote
 Soft-MTP pilots), 1,208,483,840 ordinary tokens across these runs.
 Diagnostic smoke and resume checks are not quality pilots. The 3B run is
-listed separately. Preserve the original strict resume audit and final
-exposure audit as separate pieces of evidence.
+listed separately.
 
 Datasets, weights and environments are not part of this Git directory.
 Final checkpoint SHA-256:
 `54e8ef3699c3a3584b27f072824b69e76c22307ad68e0b4d1746cb22b8665b3f`.
 The checkpoint binary must be retained separately and supplied via the
 course-approved storage/delivery mechanism. The stored training and
-evaluation metadata give its provenance; this repository does not provide
-a checkpoint download URL.
+evaluation metadata give its provenance.
 
-Historical code and logs are preserved as executed; grouping them into
-this directory does not constitute a new training or evaluation.
+Historical code and logs are preserved as executed.
