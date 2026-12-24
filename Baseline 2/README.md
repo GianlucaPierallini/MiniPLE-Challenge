@@ -1,57 +1,41 @@
 # Baseline 2 — MiniPLE Track A follow-up
 
-This directory contains the second experimental stage, including Hard-MTP
-(dynamic loss-weight schedules and attention-window pilots), the Soft-MTP
-exploration, matched remote controls and the selected A5-D3 3B run with
-selective gradient checkpointing (GC12). The previous screening phase is in
-the sibling `Baseline 1` directory and is not copied here.
+This directory contains the second experimental stage, including Hard-MTP, Soft-MTP, attention-window pilots, matched remote controls and the selected A5-D3 training run at 3B tokens with selective gradient checkpointing (GC12).
+
+The initial screening experiments are documented in [Baseline 1](../Baseline%201/).
 
 ## Layout
 
-- `code/hard_mtp/modified_source/`: exact modified overlay (model, trainer,
-  schedule, new tests and local launchers).
-- `code/hard_mtp/integration/`: original A5, A5D and A4 integration bundles,
-  kept intact because their patch applicators use their original payloads
-  and expected-before checks.
-- `code/soft_mtp/`: the local lab, phases 1–8.
-- `code/soft_mtp_remote/`: the original phase 9 package including its frozen
-  phase 3 dependency.
-- `code/remote/`: original remote preparation, CUDA smoke, GC and GC12 tools.
-- `results/pilots/`: 56 completed local pilots, including their provenance.
-- `results/remote/`: two matched 50M remote controls.
-- `results/soft_mtp/`: exploratory pilot results and separate diagnostic runs.
-- `results/final_3b/`: complete final evaluation, historical audit evidence,
-  training log, metrics, command, source patch and source/checkpoint hashes.
-- `results/index.csv`: index generated from the saved JSONL metrics.
-- `docs/`: final report and (if supplied) final presentation.
+- `code/hard_mtp/modified_source/`: modified model, trainer, schedules, tests and launch scripts.
+- `code/hard_mtp/integration/`: original A5, A5D and A4 integration bundles.
+- `code/soft_mtp/`: local Soft-MTP experiments (phases 1–8).
+- `code/soft_mtp_remote/`: remote Soft-MTP experiments (phase 9), including the frozen phase 3 dependency.
+- `code/remote/`: remote training preparation, CUDA smoke tests and gradient checkpointing tools.
+- `results/pilots/`: 56 completed local pilots.
+- `results/remote/`: two matched 50M-token remote controls.
+- `results/soft_mtp/`: Soft-MTP pilots and diagnostic runs.
+- `results/final_3b/`: final training and evaluation results, metrics, audits, source patch and provenance.
+- `results/index.csv`: experimental results index.
+- `docs/`: project report and presentation materials.
 
 ## Reproducibility
 
-Use the original MiniPLE-Challenge Track A repository at commit
-`ab78ea34b49edc000e8dc05128857ce6b036c721`, not a duplicate of the
-unchanged upstream baseline. Prepare the prescribed datasets/dependencies
-using the original course instructions. The overlay contains the changed
-files and the tests, not a standalone copy of the upstream repository.
-Copy overlay files to the corresponding paths in a separate checkout.
-The original launchers retain their historical paths and safety guards;
-review their README files and configure the appropriate environment before
-running any command. The source patch, source hashes and recorded command
-for the exact 3B training are under its results directory. The remote
-preparation and GC12 installers document the additional files required
-for the final run. See the report for the experimental conclusions.
+The experiments build on the original MiniPLE-Challenge Track A repository at commit `ab78ea34b49edc000e8dc05128857ce6b036c721`.
 
-Run `python3 rebuild_results_index.py` from this directory to rebuild the
-results index without training. Expected: 65 completed quality pilots
-(56 local, 2 matched remote controls, 4 local Soft-MTP pilots, 3 remote
-Soft-MTP pilots), 1,208,483,840 ordinary tokens across these runs.
-Diagnostic smoke and resume checks are not quality pilots. The 3B run is
-listed separately.
+The source overlays are not standalone implementations. Prepare the datasets and dependencies according to the original course instructions, apply the relevant modifications to a separate checkout and configure the launchers for the execution environment.
 
-Datasets, weights and environments are not part of this Git directory.
+The recorded training command, source patch and hashes for the final 3B run are provided in `results/final_3b/`, together with the strict resume and final exposure audits.
+
+The results index can be regenerated without training:
+
+`python3 rebuild_results_index.py`
+
+The index covers 65 completed quality pilots, totalling 1,208,483,840 ordinary tokens, excluding diagnostic runs and the final 3B training run.
+
+Datasets, checkpoints and training environments are not included. The final checkpoint is retained separately through the course-approved delivery mechanism.
+
 Final checkpoint SHA-256:
-`54e8ef3699c3a3584b27f072824b69e76c22307ad68e0b4d1746cb22b8665b3f`.
-The checkpoint binary must be retained separately and supplied via the
-course-approved storage/delivery mechanism. The stored training and
-evaluation metadata give its provenance.
 
-Historical code and logs are preserved as executed.
+`54e8ef3699c3a3584b27f072824b69e76c22307ad68e0b4d1746cb22b8665b3f`
+
+Source code and experimental logs are preserved as executed.
