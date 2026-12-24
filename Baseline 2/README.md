@@ -27,7 +27,7 @@ the sibling `Baseline 1` directory and is not copied here.
 
 ## Reproducibility
 
-Use the professor's original MiniPLE-Challenge Track A repository at commit
+Use the original MiniPLE-Challenge Track A repository at commit
 `ab78ea34b49edc000e8dc05128857ce6b036c721`, not a duplicate of the
 unchanged upstream baseline. Prepare the prescribed datasets/dependencies
 using the original course instructions. The overlay contains the changed
